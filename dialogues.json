@@ -1,0 +1,249 @@
+{
+  "dialogues": {
+    "xiaohua-welcome": {
+      "id": "xiaohua-welcome",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "歡迎回來！陪孩子長大有時真的不容易。今天最想先聊聊哪件事呢？",
+      "choices": [
+        { "label": "容易生氣、寫功課崩潰", "nextId": "xiaohua-to-calm" },
+        { "label": "總是頂嘴、講不聽", "nextId": "xiaohua-to-dialogue" },
+        { "label": "交友困擾或不想上學", "nextId": "xiaohua-to-safe-friend" },
+        { "label": "遇困難就放棄、輸不起", "nextId": "xiaohua-to-courage" },
+        { "label": "其實我自己也好累", "nextId": "xiaohua-to-energy" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "xiaohua-to-calm": {
+      "id": "xiaohua-to-calm",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "孩子一不如意或寫功課就情緒爆炸，真的非常消耗大人的心力。推薦你走過西北方的木橋去「情緒降溫站」找暖暖聊聊，那裡有情緒溫度計、呼吸練習與當下就能用的陪伴步驟！",
+      "choices": [
+        { "label": "前往「情緒降溫站」找暖暖", "action": "travelToIsland", "targetIsland": "calm-station" },
+        { "label": "直接看「寫功課寫到崩潰」引導", "action": "openScenario", "scenarioId": "homework-meltdown" },
+        { "label": "先回上一步看其他選項", "nextId": "xiaohua-welcome" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "xiaohua-to-dialogue": {
+      "id": "xiaohua-to-dialogue",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "明明出於關心卻演變成頂嘴或對立，心裡一定很委屈。去「對話翻譯社」找郵務長言言吧，那裡有「好好說話翻譯機」與不同年級的「我訊息」練習！",
+      "choices": [
+        { "label": "前往「對話翻譯社」找言言", "action": "travelToIsland", "targetIsland": "dialogue-studio" },
+        { "label": "直接看「孩子總是頂嘴」引導", "action": "openScenario", "scenarioId": "talking-back" },
+        { "label": "先回上一步看其他選項", "nextId": "xiaohua-welcome" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "xiaohua-to-safe-friend": {
+      "id": "xiaohua-to-safe-friend",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "聽孩子說沒人跟他玩或不想去上學，大人心裡一定七上八下。你可以去「人際交友港」找小帆，或到「安心陪伴灣」找月月一起看看怎麼溫柔陪伴喔！",
+      "choices": [
+        { "label": "前往「安心陪伴灣」找月月", "action": "travelToIsland", "targetIsland": "safe-bay" },
+        { "label": "前往「人際交友港」找小帆", "action": "travelToIsland", "targetIsland": "friendship-harbor" },
+        { "label": "直接看「孩子早上哭著不想上學」", "action": "openScenario", "scenarioId": "refusing-school" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "xiaohua-to-courage": {
+      "id": "xiaohua-to-courage",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "面對輸不起或一遇到困難就說「我不會」，陪孩子一步一步建立挫折耐受力很重要。歡迎去「勇氣挑戰島」的登山小木屋找阿岳聊聊！",
+      "choices": [
+        { "label": "前往「勇氣挑戰島」找阿岳", "action": "travelToIsland", "targetIsland": "courage-island" },
+        { "label": "直接看「孩子輸了遊戲就非常生氣」", "action": "openScenario", "scenarioId": "losing-game" },
+        { "label": "先回上一步看其他選項", "nextId": "xiaohua-welcome" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "xiaohua-to-energy": {
+      "id": "xiaohua-to-energy",
+      "npcId": "xiaohua",
+      "roomId": "welcome-room",
+      "text": "辛苦你了，願意承認自己累了本身就非常勇敢。先去「家長能量站」的玻璃溫室咖啡館找沐沐歇口氣吧，那裡有 3 分鐘喘息練習與專業支持資源。",
+      "choices": [
+        { "label": "前往「家長能量站」找沐沐", "action": "travelToIsland", "targetIsland": "parent-energy" },
+        { "label": "直接看「忍不住吼孩子」修復引導", "action": "openScenario", "scenarioId": "cant-stop-yelling" },
+        { "label": "查看官方免費諮詢專線", "action": "openSupport" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+
+    "calm-welcome": {
+      "id": "calm-welcome",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "歡迎來到情緒降溫站！我是暖暖，今天想先試玩哪一樣降溫小道具，還是看看陪伴做法呢？",
+      "choices": [
+        { "label": "🌡️ 量量看「情緒溫度計」", "action": "openProp", "propId": "thermometer" },
+        { "label": "⏳ 一起做「4-6 呼吸沙漏」", "action": "openProp", "propId": "breathing" },
+        { "label": "🎡 轉轉看「安心行動轉盤」", "action": "openProp", "propId": "calm-wheel" },
+        { "label": "📖 看孩子生氣哭鬧怎麼辦", "nextId": "calm-anger" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+    "calm-anger": {
+      "id": "calm-anger",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "孩子一不如意就大哭大鬧時，大腦理性煞車暫時離線，先別急著講長篇道理喔！可以先蹲下來穩住安全、用 3 次慢呼吸降溫。",
+      "choices": [
+        { "label": "查看「一不如意就大哭大鬧」步驟", "action": "openScenario", "scenarioId": "crying-tantrum" },
+        { "label": "查看「寫功課寫到崩潰」引導", "action": "openScenario", "scenarioId": "homework-meltdown" },
+        { "label": "查看「生氣打人或摔東西」做法", "action": "openScenario", "scenarioId": "hitting-throwing" },
+        { "label": "先回上一步看道具", "nextId": "calm-welcome" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+    "calm-homework": {
+      "id": "calm-homework",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "傍晚寫功課真的很容易變成親子戰場！先合上作業本休息 3 分鐘喝口水，把卡關的題目切小塊，能讓情緒降溫一大半。我幫你準備好依年級分流的陪伴步驟與對話範例了：",
+      "choices": [
+        { "label": "打開「寫功課寫到崩潰」八大引導", "action": "openScenario", "scenarioId": "homework-meltdown" },
+        { "label": "一起做「4-6 呼吸沙漏」降溫練習", "action": "openProp", "propId": "breathing" },
+        { "label": "換個困擾繼續聊", "nextId": "calm-welcome" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "calm-hitting": {
+      "id": "calm-hitting",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "看到孩子動手或摔東西，大人一定又急又擔心。第一步請平靜而堅定地保護安全（「可以生氣，但不打人、不丟東西」），等完全降溫後再練習安全的宣洩方法。",
+      "choices": [
+        { "label": "查看「打人或摔東西」陪伴方向", "action": "openScenario", "scenarioId": "hitting-throwing" },
+        { "label": "試轉「安心行動轉盤」找替代宣洩法", "action": "openProp", "propId": "calm-wheel" },
+        { "label": "如果孩子是輸了遊戲才摔東西", "action": "openScenario", "scenarioId": "losing-game" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "calm-parent-tired": {
+      "id": "calm-parent-tired",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "能覺察到「我自己也快生氣了」，其實已經是非常了不起的第一步！大人先暫離現場喝口水 30 秒完全沒關係。要不要去「家長能量站」找沐沐充個電？",
+      "choices": [
+        { "label": "前往「家長能量站」找沐沐", "action": "travelToIsland", "targetIsland": "parent-energy" },
+        { "label": "先看「忍不住吼孩子」急救與修復", "action": "openScenario", "scenarioId": "cant-stop-yelling" },
+        { "label": "先在這裡做 1 分鐘慢呼吸", "action": "openProp", "propId": "breathing" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+    "calm-practice": {
+      "id": "calm-practice",
+      "npcId": "nuannuan",
+      "roomId": "calm-room",
+      "text": "平時心情平穩時陪孩子一起練習，情緒來襲時才用得出來喔！你可以點點看房間裡的「情緒溫度計」、「情緒辨識卡」、「呼吸沙漏」或「安心行動轉盤」來體驗！",
+      "choices": [
+        { "label": "體驗「情緒溫度計」", "action": "openProp", "propId": "thermometer" },
+        { "label": "翻翻「情緒辨識卡」", "action": "openProp", "propId": "emotion-cards" },
+        { "label": "轉動「安心行動轉盤」", "action": "openProp", "propId": "calm-wheel" },
+        { "label": "查看本島全部教材", "action": "openIslandMaterials", "islandId": "calm-station" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+
+    "dialogue-welcome": {
+      "id": "dialogue-welcome",
+      "npcId": "yanyan",
+      "roomId": "dialogue-room",
+      "text": "歡迎來到對話翻譯社！我是郵務長言言，要不要試試用「三明治溝通法」把心急的話變成溫柔提醒呢？",
+      "choices": [
+        { "label": "🥪 玩玩「三明治溝通法翻譯機」", "action": "openProp", "propId": "speech-translator" },
+        { "label": "📖 看「孩子總是頂嘴」怎麼回", "action": "openScenario", "scenarioId": "talking-back" },
+        { "label": "📖 看「每天都要一直催」怎麼辦", "action": "openScenario", "scenarioId": "daily-nagging" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+    "dialogue-talking-back": {
+      "id": "dialogue-talking-back",
+      "npcId": "yanyan",
+      "roomId": "dialogue-room",
+      "text": "被頂嘴真的很容易讓大人一秒心寒或冒火！其實頂嘴背後常藏著「我也想被聽見」的心情。來看看怎麼用「我訊息」穩住尊重界線吧：",
+      "choices": [
+        { "label": "打開「孩子總是頂嘴」八大引導", "action": "openScenario", "scenarioId": "talking-back" },
+        { "label": "試用「好好說話翻譯機」", "action": "openProp", "propId": "speech-translator" },
+        { "label": "回上一步", "nextId": "dialogue-welcome" }
+      ],
+      "allowTextInput": true,
+      "allowVoiceInput": true
+    },
+
+    "friendship-welcome": {
+      "id": "friendship-welcome",
+      "npcId": "xiaofan",
+      "roomId": "friendship-room",
+      "text": "嗨！我是領航員小帆，歡迎來航海工作室。今天想抽一張友誼小卡，還是看看交友引導呢？",
+      "choices": [
+        { "label": "⛵ 抽張「友誼情境小卡」", "action": "openProp", "propId": "friendship-cards" },
+        { "label": "🧭 看看「人際界線小羅盤」", "action": "openProp", "propId": "boundary-compass" },
+        { "label": "📖 看「沒人要跟他玩」怎麼陪", "action": "openScenario", "scenarioId": "no-one-to-play" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+
+    "courage-welcome": {
+      "id": "courage-welcome",
+      "npcId": "ayue",
+      "roomId": "courage-room",
+      "text": "歡迎進小木屋歇歇腳！我是嚮導阿岳，要一起翻張想法轉彎卡，還是看看面對挫折的方法呢？",
+      "choices": [
+        { "label": "⛰️ 翻一張「想法轉彎卡」", "action": "openProp", "propId": "mindset-cards" },
+        { "label": "🚩 打開「勇氣小任務本」", "action": "openProp", "propId": "courage-log" },
+        { "label": "📖 看「輸了遊戲就生氣」引導", "action": "openScenario", "scenarioId": "losing-game" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+
+    "safe-welcome": {
+      "id": "safe-welcome",
+      "npcId": "yueyue",
+      "roomId": "safe-room",
+      "text": "歡迎來到星光樹屋，我是月月。要不要把擔心的事放進月亮擔心盒，或一起練習讓身體安定下來呢？",
+      "choices": [
+        { "label": "🌙 打開「安心擔心盒」", "action": "openProp", "propId": "worry-box" },
+        { "label": "✨ 玩玩「五感安定練習」", "action": "openProp", "propId": "five-senses" },
+        { "label": "📖 看「早上哭著不想上學」引導", "action": "openScenario", "scenarioId": "refusing-school" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    },
+
+    "energy-welcome": {
+      "id": "energy-welcome",
+      "npcId": "mumu",
+      "roomId": "energy-room",
+      "text": "辛苦了，先坐下來喝口熱茶吧！我是沐沐，這裡不講大道理，先幫自己充充電好嗎？",
+      "choices": [
+        { "label": "🍵 做「三分鐘喘息呼吸」", "action": "openProp", "propId": "parent-breathe" },
+        { "label": "🌷 抽一張「給大人的打氣卡」", "action": "openProp", "propId": "self-care-cards" },
+        { "label": "📖 看「忍不住吼完好自責」修復", "action": "openScenario", "scenarioId": "cant-stop-yelling" }
+      ],
+      "allowTextInput": false,
+      "allowVoiceInput": false
+    }
+  }
+}

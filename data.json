@@ -1,223 +1,4283 @@
 {
+  "version": "2.1.0",
+  "disclaimer": "本網站目前呈現之示範情境文字為原型展示與架構測試用途，尚未經新北市政府家庭教育中心正式審定；正式教材、影片與學習單將於後續由編輯團隊直接更新於 data.json。",
   "site": {
-    "title": "情緒教育與親職探索群島",
-    "subtitle": "跟著小花老師，陪孩子一起認識情緒、練習好好說話",
+    "title": "《當我們童在一起》情緒教育親職群島",
+    "subtitle": "陪孩子認識情緒，也陪自己走過教養的每一天。",
+    "curriculumNote": "配合新北市政府家庭教育中心《當我們童在一起》情緒教育教材第二版規劃（2.0 原型示範版）",
     "guideName": "小花老師",
-    "welcomeHint": "點選任一座島嶼，或點擊下方傳送門，讓小花老師帶你去探索！"
+    "centerDockLabel": "🌸 小花老師｜我該去哪裡？",
+    "searchPlaceholder": "試試輸入：不想上學、輸不起、寫功課、頂嘴……",
+    "welcomeHint": "點選任一座島嶼探索，或點擊中央「小花老師」幫你找到適合的情境建議。"
+  },
+  "gradeLabels": {
+    "all": "全部",
+    "low": "低年級（1–2）",
+    "mid": "中年級（3–4）",
+    "high": "高年級（5–6）"
+  },
+  "gradeShortLabels": {
+    "all": "全部",
+    "low": "低年級",
+    "mid": "中年級",
+    "high": "高年級"
+  },
+  "navigator": {
+    "greeting": "嗨，我是小花老師！陪伴孩子長大的過程，有時候真的很不容易。最近，你遇到了什麼困擾呢？",
+    "nonDiagnosticNote": "小提醒：這裡的引導是為了幫您快速找到生活中的親職陪伴方法，並非心理評估、診斷或對孩子貼標籤。若您持續感到擔心，隨時都可以和導師、學校輔導室或專業人員聊聊。",
+    "options": [
+      {
+        "id": "nav-anger",
+        "label": "孩子常常生氣、哭鬧或失控。",
+        "icon": "🌿",
+        "islandId": "calm-station",
+        "recommendedScenarios": [
+          "crying-tantrum",
+          "homework-meltdown",
+          "hitting-throwing"
+        ]
+      },
+      {
+        "id": "nav-conflict",
+        "label": "我和孩子總是說不到幾句就吵架。",
+        "icon": "💬",
+        "islandId": "dialogue-studio",
+        "recommendedScenarios": [
+          "talking-back",
+          "daily-nagging",
+          "impatient-lecturing"
+        ]
+      },
+      {
+        "id": "nav-friends",
+        "label": "孩子在學校的人際關係讓我擔心。",
+        "icon": "⛵",
+        "islandId": "friendship-harbor",
+        "recommendedScenarios": [
+          "no-one-to-play",
+          "friend-fight",
+          "teased-excluded"
+        ]
+      },
+      {
+        "id": "nav-courage",
+        "label": "孩子遇到困難就放棄、沒有自信。",
+        "icon": "⛰️",
+        "islandId": "courage-island",
+        "recommendedScenarios": [
+          "losing-game",
+          "give-up-easily",
+          "fear-of-mistakes"
+        ]
+      },
+      {
+        "id": "nav-anxiety",
+        "label": "孩子很容易緊張、害怕或不想上學。",
+        "icon": "🌙",
+        "islandId": "safe-bay",
+        "recommendedScenarios": [
+          "refusing-school",
+          "separation-anxiety",
+          "worry-future"
+        ]
+      },
+      {
+        "id": "nav-parent",
+        "label": "其實，我自己也感到很疲累。",
+        "icon": "☀️",
+        "islandId": "parent-energy",
+        "recommendedScenarios": [
+          "cant-stop-yelling",
+          "exhausted-parenting",
+          "guilt-after-anger"
+        ]
+      },
+      {
+        "id": "nav-unsure",
+        "label": "我不確定孩子怎麼了。",
+        "icon": "🔍",
+        "isFollowUp": true
+      }
+    ],
+    "followUpPrompt": "沒關係，有時候孩子的訊號很細微。先試著想想最近一兩週，你在日常生活中最常觀察到哪一種變化呢？",
+    "followUpOptions": [
+      {
+        "id": "obs-cry",
+        "label": "最近常常哭或發脾氣。",
+        "islandId": "calm-station",
+        "recommendedScenarios": [
+          "crying-tantrum",
+          "homework-meltdown"
+        ]
+      },
+      {
+        "id": "obs-quiet",
+        "label": "最近變得安靜、不太說話。",
+        "islandId": "safe-bay",
+        "recommendedScenarios": [
+          "withdrawn-quiet",
+          "hide-after-anger",
+          "school-dont-know"
+        ]
+      },
+      {
+        "id": "obs-school",
+        "label": "最近不太願意上學。",
+        "islandId": "safe-bay",
+        "recommendedScenarios": [
+          "refusing-school",
+          "separation-anxiety",
+          "no-one-to-play"
+        ]
+      },
+      {
+        "id": "obs-friends",
+        "label": "最近和朋友相處有變化。",
+        "islandId": "friendship-harbor",
+        "recommendedScenarios": [
+          "no-one-to-play",
+          "friend-fight",
+          "teased-excluded"
+        ]
+      },
+      {
+        "id": "obs-self",
+        "label": "最近常常否定自己。",
+        "islandId": "courage-island",
+        "recommendedScenarios": [
+          "losing-game",
+          "poor-grade-self-doubt",
+          "give-up-easily"
+        ]
+      },
+      {
+        "id": "obs-conflict",
+        "label": "最近親子衝突增加。",
+        "islandId": "dialogue-studio",
+        "recommendedScenarios": [
+          "talking-back",
+          "daily-nagging",
+          "cant-stop-yelling"
+        ]
+      },
+      {
+        "id": "obs-help",
+        "label": "我想找專業人員討論。",
+        "islandId": "parent-energy",
+        "recommendedScenarios": [
+          "where-to-get-help"
+        ],
+        "openSupport": true
+      }
+    ]
+  },
+  "searchSynonyms": {
+    "不想上學": [
+      "拒學",
+      "抗拒上學",
+      "不肯上學",
+      "不去學校",
+      "每天早上哭",
+      "不敢進教室",
+      "肚子痛不想上學",
+      "賴床不想去"
+    ],
+    "輸不起": [
+      "怕輸",
+      "不能接受失敗",
+      "輸了就生氣",
+      "比賽輸了",
+      "挫折",
+      "玩遊戲生氣",
+      "得失心",
+      "桌遊翻桌"
+    ],
+    "寫功課": [
+      "作業",
+      "功課",
+      "拖拖拉拉",
+      "不肯寫",
+      "寫作業生氣",
+      "一直催",
+      "寫功課崩潰",
+      "橡皮擦",
+      "考卷"
+    ],
+    "交不到朋友": [
+      "沒朋友",
+      "沒人跟我玩",
+      "被孤立",
+      "被排擠",
+      "同學不理我",
+      "孤單",
+      "下課一個人",
+      "被笑"
+    ],
+    "頂嘴": [
+      "回嘴",
+      "態度不好",
+      "不耐煩",
+      "講不聽",
+      "親子衝突",
+      "翻白眼",
+      "唱反調",
+      "吵架"
+    ],
+    "生氣": [
+      "暴怒",
+      "崩潰",
+      "失控",
+      "大哭大鬧",
+      "發脾氣",
+      "摔東西",
+      "打人",
+      "尖叫",
+      "冷靜"
+    ],
+    "3C": [
+      "平板",
+      "手機",
+      "電動",
+      "看電視",
+      "關掉",
+      "時間到",
+      "網路",
+      "群組",
+      "LINE"
+    ],
+    "沒自信": [
+      "放棄",
+      "不會",
+      "做不到",
+      "害怕犯錯",
+      "不敢嘗試",
+      "考不好",
+      "比較",
+      "自卑"
+    ],
+    "焦慮": [
+      "害怕",
+      "擔心",
+      "緊張",
+      "分離焦慮",
+      "上台",
+      "新環境",
+      "退縮",
+      "沉默"
+    ],
+    "家長累": [
+      "撐不住",
+      "吼小孩",
+      "自責",
+      "教養不同",
+      "夫妻吵架",
+      "喘息",
+      "輔導室",
+      "求助"
+    ]
   },
   "islands": [
     {
       "id": "calm-station",
       "name": "情緒降溫站",
       "icon": "🌿",
-      "themeTag": "孩子生氣與哭鬧陪伴",
+      "themeTag": "情緒覺察與調節",
+      "coreSkills": [
+        "情緒覺察",
+        "情緒辨識",
+        "情緒調節",
+        "衝動控制"
+      ],
+      "entryPrompt": "「孩子動不動就生氣、哭鬧，怎麼辦？」",
+      "guideQuestion": "最近孩子最常在哪個時刻情緒像小火山一樣爆發呢？點一個最貼近的情境看看可以怎麼陪他降溫：",
       "themeColor": "#E8845C",
       "grassColor": "#89BA7F",
       "sandColor": "#F5E7CB",
       "position": {
-        "x": -10.5,
-        "z": -5.5
+        "x": -8.8,
+        "z": -11.6
       },
-      "radius": 4.4,
+      "radius": 4.0,
       "buildingType": "pavilion",
-      "quote": "「情緒像一陣海浪，我們不需要急著擋住它，而是陪孩子一起安穩地等浪退去。」",
-      "summary": "面對孩子生氣尖叫或崩潰大哭時，用「停、陪、說」3 個溫和步驟幫助彼此先降溫，再引導表達。",
-      "sections": [
-        {
-          "heading": "當孩子生氣與哭鬧時，可以這樣做（3 個陪伴步驟）",
-          "body": "當孩子處於情緒風暴時，負責理性思考的大腦前額葉會暫時離線，此時講道理往往會火上加油。試著依序走過這三個步驟：",
+      "recommendedRoutes": [
+        "dialogue-studio",
+        "courage-island",
+        "parent-energy"
+      ],
+      "legacyGrades": {
+        "low": {
+          "focus": "1–2 年級｜從身體訊號認識情緒，用具體動作降溫（1.0 保留示範）",
+          "quote": "「低年級孩子常還說不出『我好生氣』，陪他用身體慢下來，就是最溫柔的情緒第一課。」",
+          "summary": "針對小一、小二容易哭鬧尖叫或身體僵硬的情境，透過「抱一抱、吹吹氣、說出來」具體降溫。",
           "steps": [
             {
-              "title": "步驟一：先保安全、暫停說教",
-              "detail": "蹲下來與孩子視線齊平，用平穩低沉的語氣說：「我看見你現在非常生氣，我會在這裡陪你，我們先不丟東西。」先穩住自己，就能穩住孩子。"
+              "title": "步驟一：蹲下來穩住安全",
+              "detail": "先放下手邊事，蹲下與孩子平視並輕聲說：「我看見你很生氣，手握得好緊，爸媽在這裡陪你，我們不打人也不丟東西。」"
             },
             {
-              "title": "步驟二：陪孩子幫身體降溫",
-              "detail": "邀請孩子做一個具體的小動作，例如「一起吹涼一杯熱可可（深呼吸 3 次）」、「喝兩口溫水」或「緊緊抱一下大抱枕」，讓緊繃的身體慢下來。"
+              "title": "步驟二：玩「吹涼熱湯」深呼吸",
+              "detail": "把手掌當成一碗熱呼呼的湯，帶孩子一起「鼻子聞香香、嘴巴慢慢吹涼」做 3 次，或喝一口溫水讓身體降溫。"
             },
             {
-              "title": "步驟三：風暴過後，再一起命名與練習",
-              "detail": "等呼吸平穩後，幫孩子把感受說出來：「剛才積木倒了，你覺得很挫敗對嗎？下次覺得快爆炸時，我們可以一起比『暫停手勢』喔。」"
+              "title": "步驟三：幫情緒貼上簡單標籤",
+              "detail": "平靜後用繪本或顏色幫忙說出來：「剛才積木倒了，心裡是不是像一顆冒煙的小火山？下次快冒煙時，可以拉拉我的手喔。」"
             }
+          ],
+          "reminder": "可在家裡一起布置一個「小小冷靜角」（放一顆柔軟抱枕與情緒臉譜卡），平時心情好時先一起演練怎麼去冷靜角休息，而不是把它當成處罰。",
+          "materialIds": [
+            "mat-ref-video-comm",
+            "mat-draft-calm-low"
           ]
         },
-        {
-          "heading": "小花老師的溫馨提醒",
-          "body": "陪伴降溫並不是「順從孩子的所有要求」，而是「接納所有情緒，溫柔堅定地守住行為界線」。即使這次沒能完美做到，事後向孩子說一聲「剛才大人也有點急，我們再試一次」，本身就是最棒的情緒示範。"
+        "mid": {
+          "focus": "3–4 年級｜覺察情緒強度，練習按下「暫停鍵」（1.0 保留示範）",
+          "quote": "「中年級孩子開始在意公平與輸贏，陪他看見『怒氣有幾分』，就能提早在爆炸前煞車。」",
+          "summary": "協助三、四年級孩子覺察生氣背後的挫敗與委屈，建立自己的「降溫工具箱」而非事後懊悔。",
+          "steps": [
+            {
+              "title": "步驟一：先按暫停，給彼此 5 分鐘冷靜空間",
+              "detail": "告訴孩子：「我們現在火氣都有點大，先各自去喝水冷靜 5 分鐘，等一下再好好聽你說發生什麼事。」"
+            },
+            {
+              "title": "步驟二：用 1–10 分幫情緒量溫度",
+              "detail": "等聲音降下來後問問看：「剛才生氣如果有 1 到 10 分，你大概是幾分？現在降到幾分了？」幫助孩子練習自我覺察。"
+            },
+            {
+              "title": "步驟三：一起找出「下次的降溫法寶」",
+              "detail": "讓孩子自己挑選 2–3 種有用的方式（洗把臉、塗鴉、聽一首歌、捏壓力球），寫成屬於他的情緒降溫卡。"
+            }
+          ],
+          "reminder": "生氣常常是「失望、擔心或覺得丟臉」的保護殼。等情緒降到 3 分以下時，再溫和好奇，往往能讓孩子卸下防備。",
+          "materialIds": [
+            "mat-ref-video-comm",
+            "mat-draft-calm-mid"
+          ]
+        },
+        "high": {
+          "focus": "5–6 年級｜尊重自我尊嚴，練習情緒界線與修復（1.0 保留示範）",
+          "quote": "「高年級孩子甩門或沉默，往往不是討厭你，而是正在用笨拙的方式保護自己快撐不住的情緒。」",
+          "summary": "面對青春期前兆的頂嘴、摔門或冷戰，守住關係尊嚴、避免硬碰硬，並在冷靜後引導情緒修復。",
+          "steps": [
+            {
+              "title": "步驟一：保住面子，不追打也不翻舊帳",
+              "detail": "如果孩子口氣衝或回房間關門，先穩住自己：「我看得出你現在很煩，我先不打擾你，準備好時可以來找我聊聊。」"
+            },
+            {
+              "title": "步驟二：承認情緒背後的壓力源",
+              "detail": "平靜時表達理解：「我知道這陣子考試和分組讓你壓力很大，難怪情緒容易繃緊。」"
+            },
+            {
+              "title": "步驟三：討論行為界線與關係修復",
+              "detail": "溫柔堅定約定底線：「你可以生氣，但不能用傷人的話或摔東西表達。下次快受不了時，可以說『我需要靜一靜』。」"
+            }
+          ],
+          "reminder": "有時「肩並肩」比「面對面」更好談心——試著在散步、搭車或吃點心時開啟話題，能大幅降低孩子的防禦感。",
+          "materialIds": [
+            "mat-ref-video-imsg",
+            "mat-draft-calm-high"
+          ]
         }
-      ],
-      "videoTitle": "情緒陪伴與親子溝通練習參考影片",
-      "videoUrl": "https://www.youtube.com/embed/BznWwV0JKXM",
-      "pdfLabel": "下載教材 / 學習單：情緒降溫三步驟海報（PDF）",
-      "pdfUrl": "./materials/01-calm-station-worksheet.pdf"
+      }
     },
     {
       "id": "dialogue-studio",
       "name": "對話翻譯社",
       "icon": "💬",
-      "themeTag": "把指責變成同理的我訊息",
-      "themeColor": "#679DC2",
+      "themeTag": "親子溝通與同理對話",
+      "coreSkills": [
+        "親子溝通",
+        "我訊息",
+        "傾聽",
+        "同理",
+        "界線表達"
+      ],
+      "entryPrompt": "「為什麼我說什麼，孩子都聽不進去？」",
+      "guideQuestion": "在每天的對話裡，哪一種互動最常讓你覺得講到心累？挑一個情境一起練習「把指責翻譯成同理」：",
+      "themeColor": "#72A7CC",
       "grassColor": "#93C28E",
       "sandColor": "#F6E9CE",
       "position": {
-        "x": 9.5,
-        "z": -6.5
+        "x": 8.8,
+        "z": -11.6
       },
-      "radius": 4.3,
+      "radius": 4.0,
       "buildingType": "postoffice",
-      "quote": "「把『你怎麼又……』換成『我看見……我覺得……』，就能把對立的牆，變成理解的橋。」",
-      "summary": "練習把日常脫口而出的責備，翻譯成不傷關係又能清楚表達需求的「我訊息（I-Message）」句型。",
-      "sections": [
-        {
-          "heading": "什麼是「我訊息」三段式公式？",
-          "body": "以「你」開頭的指責容易讓孩子立刻啟動防衛或反擊；改用「我」開頭描述客觀事實與真實感受，能幫助孩子聽見大人的在意與期待：",
+      "recommendedRoutes": [
+        "calm-station",
+        "friendship-harbor",
+        "parent-energy"
+      ],
+      "legacyGrades": {
+        "low": {
+          "focus": "1–2 年級｜短句正向指令，把「不要」換成「可以這樣做」（1.0 保留示範）",
+          "quote": "「把『你怎麼又弄亂』換成『我們一起把玩具送回家』，低年級孩子聽得懂，也更願意合作。」",
+          "summary": "用簡單、具體且有畫面感的「我訊息」短句，取代重複碎念與恐嚇。",
           "steps": [
             {
-              "title": "1. 我看見（不帶評價的事實）",
-              "detail": "只描述觀察到的現象，例如：「我看見書包和外套還放在客廳地板上。」"
+              "title": "1. 說出我看見（簡短事實）",
+              "detail": "「我看見積木還在客廳地板上喔。」"
             },
             {
-              "title": "2. 我覺得（說出真實感受）",
-              "detail": "誠實分享自己的心情，例如：「我會覺得有點擔心大家走過去絆倒，也覺得有點累。」"
+              "title": "2. 說出我的感覺",
+              "detail": "「我會擔心大家走過去踩到會痛痛。」"
             },
             {
-              "title": "3. 我希望／我們可以（具體可行的邀請）",
-              "detail": "給出明確且正向的下一步，例如：「我希望在晚餐前，我們一起把東西放回定位好嗎？」"
+              "title": "3. 給出正向小選擇",
+              "detail": "「你想先收紅色的積木，還是先收藍色的積木呢？」"
             }
+          ],
+          "dialogueExamples": [
+            {
+              "before": "講幾次了不要在客廳亂跑，跌倒不要哭！",
+              "after": "我看見你在客廳跑得很快，我好擔心你撞到桌角，我們用慢慢走的到沙發好嗎？"
+            },
+            {
+              "before": "動作這麼慢，每次出門都要等妳！",
+              "after": "現在快到上學時間了，我有點著急。你先穿左腳還是右腳鞋子？"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-imsg",
+            "mat-draft-dialogue-low"
           ]
         },
-        {
-          "heading": "日常親子對話翻譯對照表",
-          "body": "試著在下次快要忍不住碎念時，套用看看這些溫和又有力量的翻譯句型：",
-          "examples": [
+        "mid": {
+          "focus": "3–4 年級｜完整我訊息三步驟，兼顧規則與感受（1.0 保留示範）",
+          "quote": "「把『你怎麼又……』換成『我看見……我覺得……』，就能把對立的牆，變成理解的橋。」",
+          "summary": "練習完整「我看見、我覺得、我希望」三段式溝通，處理作業拖延與 3C 規則衝突。",
+          "steps": [
+            {
+              "title": "1. 我看見（客觀描述不貼標籤）",
+              "detail": "「我看見現在已經八點半，聯絡簿和數學作業還沒打開。」"
+            },
+            {
+              "title": "2. 我覺得（真誠表達擔心或疲憊）",
+              "detail": "「我會覺得有點焦急，擔心你等一下寫不完、太晚睡明天會很累。」"
+            },
+            {
+              "title": "3. 我們可以（共同商量具體方案）",
+              "detail": "「你是想先休息 5 分鐘再寫，還是先寫完國語再休息？」"
+            }
+          ],
+          "dialogueExamples": [
             {
               "before": "你怎麼每次講都講不聽，書桌亂成這樣！",
               "after": "我看見桌上堆滿了課本和文具，我擔心你寫作業會找不到東西，我們花五分鐘一起收好嗎？"
             },
             {
-              "before": "手機再不關掉，我就直接沒收！",
-              "after": "時間已經到八點半了，我很在意你的眼睛和睡眠，請你在這回合結束後把平板交給我喔。"
+              "before": "平板再不關掉，這週全部都別想玩！",
+              "after": "我們約好的 30 分鐘已經到了，我很在意你的眼睛健康，請你在這回合結束後把平板交給我喔。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-imsg",
+            "mat-draft-dialogue-mid"
+          ]
+        },
+        "high": {
+          "focus": "5–6 年級｜平等協商式對話，聽見句話背後的需要（1.0 保留示範）",
+          "quote": "「對高年級孩子來說，被當成『可以討論的夥伴』，比被提醒一百次『為你好』更有力量。」",
+          "summary": "避免權威命令與說教，結合「我訊息」與開放式協商，陪五、六年級孩子為決定負責。",
+          "steps": [
+            {
+              "title": "1. 先肯認孩子的自主空間",
+              "detail": "「我知道你已經是大孩子，有自己安排時間的想法，我也想聽聽你的規劃。」"
             },
             {
-              "before": "不要一直哭，這有什麼好哭的？",
-              "after": "我看見你眼淚一直掉，感覺這件事對你很重要。等你準備好了，可以慢慢告訴我嗎？"
+              "title": "2. 誠實分享家長的擔心（我訊息）",
+              "detail": "「當我看到你半夜還在回訊息時，我其實很擔心你的睡眠，也會忍不住想碎念。」"
+            },
+            {
+              "title": "3. 邀請共同制定可檢核的約定",
+              "detail": "「我們一起訂一個雙方都能接受的手機充電時間，試試看一週後再一起調整，你覺得幾點合理？」"
             }
+          ],
+          "dialogueExamples": [
+            {
+              "before": "整天只知道滑手機，段考考這樣你都不緊張嗎？",
+              "after": "我看見這次數學分數比上次低了不少，我有點擔心你是不是哪個單元卡住了，需要我們一起看看怎麼準備嗎？"
+            },
+            {
+              "before": "問你學校的事都說『還好』，你到底有沒有把我當爸媽？",
+              "after": "我很關心你在學校過得開不開心，但如果你現在累了不想講沒關係，等你願意聊的時候我都在。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-comm",
+            "mat-draft-dialogue-high"
           ]
         }
-      ],
-      "videoTitle": "跟爸媽好好說話有可能嗎？試試「我訊息」",
-      "videoUrl": "https://www.youtube.com/embed/8a-YZfKEMHY",
-      "pdfLabel": "下載教材 / 學習單：親子「我訊息」翻譯練習卡（PDF）",
-      "pdfUrl": "./materials/02-dialogue-studio-cards.pdf"
+      }
     },
     {
       "id": "friendship-harbor",
       "name": "人際交友港",
       "icon": "⛵",
-      "themeTag": "同儕吵架與排擠引導提問",
-      "themeColor": "#E3B14C",
+      "themeTag": "同理心與同儕互動",
+      "coreSkills": [
+        "同理心",
+        "人際互動",
+        "衝突處理",
+        "社交技巧",
+        "人際界線"
+      ],
+      "entryPrompt": "「孩子在學校跟同學相處遇到困難。」",
+      "guideQuestion": "聽到孩子在學校受委屈或和同學起爭執，家長心裡一定既心疼又擔心。先選一個最符合的狀況：",
+      "themeColor": "#E5B447",
       "grassColor": "#9BC77D",
       "sandColor": "#F7E9C9",
       "position": {
-        "x": -9.0,
-        "z": 7.5
+        "x": 15.2,
+        "z": 0.2
       },
-      "radius": 4.5,
+      "radius": 4.1,
       "buildingType": "lighthouse",
-      "quote": "「大人不必替孩子掃平每一場人際風浪，而是當他的燈塔，陪他長出面對衝突的勇氣。」",
-      "summary": "當孩子回家說「同學都不跟我玩」或和好朋友吵架時，透過 4 類開放式引導提問，陪孩子釐清感受並練習人際界線。",
-      "sections": [
-        {
-          "heading": "孩子遭遇同儕吵架或排擠時，可以這樣提問",
-          "body": "聽到孩子在學校受委屈，家長難免心疼又焦急。先暫停貼標籤（如「那個同學真壞」或「你一定也有錯」），用好奇與同理的提問陪孩子慢慢整理：",
+      "recommendedRoutes": [
+        "dialogue-studio",
+        "courage-island",
+        "safe-bay"
+      ],
+      "legacyGrades": {
+        "low": {
+          "focus": "1–2 年級｜練習輪流分享、說出「我不喜歡」與求助（1.0 保留示範）",
+          "quote": "「低年級的友誼常從搶玩具與吵架開始，陪孩子演練怎麼好好說，他就在一次次練習中學會交朋友。」",
+          "summary": "針對低年級常見的搶玩具、遊戲起爭執或被說「不跟你玩」，用角色扮演陪孩子學會表達與輪流。",
           "steps": [
             {
-              "title": "先同理受傷的感覺",
-              "detail": "「聽起來你那時候一定很難過／很孤單，被說『不要跟你玩』真的會讓人心裡刺刺的。」"
+              "title": "1. 先接住委屈的心情",
+              "detail": "「同學說不跟你一起玩，你一定覺得好孤單、好難過對不對？先讓爸媽抱一下。」"
             },
             {
-              "title": "還原現場，聽見多元視角",
-              "detail": "「可以跟我說說，當時大家正在玩什麼嗎？在吵架之前發生了什麼事呢？」"
+              "title": "2. 用具體問題幫孩子拼湊經過",
+              "detail": "「當時你們在玩什麼遊戲？是你先拿到的，還是大家都在排隊呢？」"
             },
             {
-              "title": "一起發想下一次的應對選項",
-              "detail": "「如果明天再遇到類似的情況，你覺得有哪兩種方法可以試試看？我們來演練一下！」"
-            },
-            {
-              "title": "確認求助訊號與支持網絡",
-              "detail": "「如果覺得事情靠自己解決不了，或者有人一直讓你不舒服，你可以找哪位老師幫忙？爸媽也一定會和你一起和老師討論。」"
+              "title": "3. 一起用玩偶演練「魔術小句子」",
+              "detail": "「你可以說『我可以排在下一個嗎？』，如果被推到，要大聲說『我不喜歡這樣，請停下來！』並告訴老師。」"
             }
+          ],
+          "materialIds": [
+            "mat-ref-video-comm",
+            "mat-draft-friendship-low"
           ]
         },
-        {
-          "heading": "什麼時候需要大人進一步介入？",
-          "body": "若孩子出現連續多日拒學、身體不適（肚子痛、失眠）、物品破損或明顯被長期孤立與欺負，請溫柔記錄事件時間與細節，並主動聯繫班級導師與學校輔導室，讓親師成為孩子的共同後盾。"
+        "mid": {
+          "focus": "3–4 年級｜面對小團體與誤會，練習換位思考與澄清（1.0 保留示範）",
+          "quote": "「大人不必替孩子掃平每一場人際風浪，而是當他的燈塔，陪他長出面對衝突的勇氣。」",
+          "summary": "中年級開始出現固定好朋友與小團體，透過開放式引導提問，陪孩子釐清誤會並建立人際彈性。",
+          "steps": [
+            {
+              "title": "同理受傷感受",
+              "detail": "「好朋友突然跑去跟別人玩、沒揪你，心裡一定會覺得刺刺的、很失落。」"
+            },
+            {
+              "title": "練習多元視角與澄清",
+              "detail": "「你覺得他當時在想什麼？有沒有可能是誤會，還是你們想玩的遊戲不一樣呢？」"
+            },
+            {
+              "title": "一起發想行動選項並確認求助訊號",
+              "detail": "討論 2–3 種溫和應對方式，並提醒若持續被孤立或欺負一定要告訴老師與爸媽。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-comm",
+            "mat-draft-friendship-mid"
+          ]
+        },
+        "high": {
+          "focus": "5–6 年級｜建立自我價值、網路交友界線與被討厭的勇氣（1.0 保留示範）",
+          "quote": "「真正健康的友誼不需要委屈自己去討好；陪孩子站穩自我價值，他就能分辨誰值得靠近。」",
+          "summary": "面對高年級關係排擠、班級群組訊息焦慮與同儕壓力，陪孩子練習界線保護與理性求助。",
+          "steps": [
+            {
+              "title": "肯定願意說出來的勇氣",
+              "detail": "「謝謝你願意告訴我這件事，我知道面對同學的冷淡或群組裡的話，心裡一定承受了很大壓力。」"
+            },
+            {
+              "title": "區分別人的評價與自己的價值",
+              "detail": "「如果一段關係需要你一直迎合或被開不舒服的玩笑才能留下來，你覺得那算是真正的朋友嗎？」"
+            },
+            {
+              "title": "練習線上與線下的情緒界線",
+              "detail": "遇到不友善訊息時先不急著回嗆、保留紀錄、暫時靜音離開螢幕，並共同討論是否需要聯繫導師與輔導室。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-imsg",
+            "mat-draft-friendship-high"
+          ]
         }
-      ],
-      "videoTitle": "陪孩子練習溝通與面對衝突",
-      "videoUrl": "https://www.youtube.com/embed/BznWwV0JKXM",
-      "pdfLabel": "下載教材 / 學習單：同儕困擾親子對話引導單（PDF）",
-      "pdfUrl": "./materials/03-friendship-harbor-guide.pdf"
+      }
     },
     {
       "id": "parent-energy",
       "name": "家長能量站",
       "icon": "☀️",
-      "themeTag": "照顧者喘息練習與輔導資源",
-      "themeColor": "#E68A82",
+      "themeTag": "照顧者自我照顧與支持",
+      "coreSkills": [
+        "照顧者情緒調節",
+        "自我照顧",
+        "教養壓力調適",
+        "親子關係修復"
+      ],
+      "entryPrompt": "「其實，我自己也快撐不住了。」",
+      "guideQuestion": "在照顧孩子之前，先給辛苦的自己留一點喘息的空間。此刻哪一句最貼近你的心情？",
+      "themeColor": "#E98989",
       "grassColor": "#98C38A",
       "sandColor": "#F6E8CE",
       "position": {
-        "x": 10.5,
-        "z": 6.5
+        "x": 8.8,
+        "z": 11.4
       },
-      "radius": 4.3,
+      "radius": 4.0,
       "buildingType": "greenhouse",
-      "quote": "「你不需要當一百分的完美父母，先照顧好疲憊的自己，才有餘裕接住孩子。」",
-      "summary": "專為照顧者留白的小歇空間：3 分鐘正念喘息練習，以及學校輔導室與官方親職諮詢資源總整理。",
-      "sections": [
-        {
-          "heading": "給照顧者的 3 分鐘正念喘息練習",
-          "body": "當你覺得內心電量見底、快要理智斷線時，允許自己暫離現場三分鐘，幫自己充一點電：",
+      "recommendedRoutes": [
+        "calm-station",
+        "dialogue-studio",
+        "safe-bay"
+      ],
+      "legacyGrades": {
+        "low": {
+          "focus": "1–2 年級家長｜從頻繁生活照料中留白，放過「完美育兒」（1.0 保留示範）",
+          "quote": "「低年級每天像陀螺一樣轉個不停，你已經很努力了，允許自己先喘一口氣，才能溫柔接住孩子。」",
+          "summary": "面對小一銜接適應與高密度陪伴疲勞，用 3 分鐘正念呼吸快速回充。",
           "steps": [
             {
-              "title": "第 1 分鐘：覺察此刻的自己",
-              "detail": "找個安靜角落坐下或站穩，輕輕把雙肩往下放，在心裡誠實對自己說：「我現在真的好累／好焦慮，這都是很正常的。」"
+              "title": "第 1 分鐘：先放下標準，承認自己累了",
+              "detail": "把手輕放胸口，溫柔對自己說：「今天聯絡簿晚一點簽也沒關係，我現在需要喘口氣。」"
             },
             {
-              "title": "第 2 分鐘：回到溫柔的呼吸",
-              "detail": "吸氣默數 4 秒，感受腹部微微鼓起；吐氣默數 6 秒，想像把緊繃和自責慢慢吐出來，重複 5 次。"
+              "title": "第 2 分鐘：4-6 舒壓吐氣法",
+              "detail": "鼻子吸氣默數 4 秒，嘴巴慢慢吐氣 6 秒，重複 5 次，讓緊繃的肩膀自然下沉。"
             },
             {
-              "title": "第 3 分鐘：給自己一句肯定",
-              "detail": "把手輕放在胸口，告訴自己：「今天我也已經很努力了，我可以慢慢來，也可以尋求幫忙。」"
+              "title": "第 3 分鐘：肯定一件今天做得不錯的小事",
+              "detail": "哪怕只是有忍住沒吼出來 10 秒鐘，都值得肯定自己的用心。"
             }
+          ],
+          "materialIds": [
+            "mat-ref-video-mindful-1",
+            "mat-draft-energy-low"
           ]
         },
+        "mid": {
+          "focus": "3–4 年級家長｜卸下課業與比較焦慮，找回親子鬆弛感（1.0 保留示範）",
+          "quote": "「你不需要當一百分的完美父母，先照顧好疲憊的自己，才有餘裕接住正在長大的孩子。」",
+          "summary": "練習區分「我的焦慮」與「孩子的課題」，給彼此喘息空間。",
+          "steps": [
+            {
+              "title": "第 1 分鐘：辨識內心的擔心來源",
+              "detail": "問自己：「我現在這麼生氣，是因為眼前的事，還是因為我擔心他未來跟不上？」"
+            },
+            {
+              "title": "第 2 分鐘：身體掃描與深呼吸",
+              "detail": "放鬆緊咬的牙關與皺起的眉頭，專注感受三次完整的腹式呼吸。"
+            },
+            {
+              "title": "第 3 分鐘：預約每週專屬的 Me Time",
+              "detail": "和家人分工，每週保留至少 30 分鐘不被打擾的獨處散步或喝咖啡時間。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-mindful-2",
+            "mat-draft-energy-mid"
+          ]
+        },
+        "high": {
+          "focus": "5–6 年級家長｜陪伴青春期前奏，安頓自己的失落與擔心（1.0 保留示範）",
+          "quote": "「孩子開始需要獨立空間，並不代表不再需要你；穩住自己的內在力量，就能成為他永遠安心回航的港口。」",
+          "summary": "面對高年級孩子漸漸疏離或情緒起伏，練習自我同理並連結支持網絡。",
+          "steps": [
+            {
+              "title": "第 1 分鐘：允許自己感到無力或受傷",
+              "detail": "誠實承認：「剛才那句話讓我有點難過，這是正常的，不代表我是失敗的父母。」"
+            },
+            {
+              "title": "第 2 分鐘：回到穩定的呼吸錨點",
+              "detail": "雙腳平穩踏在地面，提醒自己：「我能控制的是我的平靜，而不是孩子的每一個反應。」"
+            },
+            {
+              "title": "第 3 分鐘：連結同溫層與專業資源",
+              "detail": "和信任的朋友、其他家長或輔導老師聊聊，你不必獨自硬撐。"
+            }
+          ],
+          "materialIds": [
+            "mat-ref-video-mindful-1",
+            "mat-draft-energy-high"
+          ]
+        }
+      }
+    },
+    {
+      "id": "courage-island",
+      "name": "勇氣挑戰島",
+      "icon": "⛰️",
+      "themeTag": "挫折容忍與自信建立",
+      "coreSkills": [
+        "挫折容忍",
+        "自我效能",
+        "自信建立",
+        "問題解決",
+        "成長型思維"
+      ],
+      "entryPrompt": "「孩子遇到困難就放棄，總說自己做不到。」",
+      "guideQuestion": "一步一步爬上小山丘，都需要有人在旁邊加油。最近孩子在哪種挑戰前面停住了腳步呢？",
+      "themeColor": "#83B879",
+      "grassColor": "#8FC47E",
+      "sandColor": "#F5E8CD",
+      "position": {
+        "x": -8.8,
+        "z": 11.4
+      },
+      "radius": 4.1,
+      "buildingType": "mountain",
+      "recommendedRoutes": [
+        "calm-station",
+        "friendship-harbor",
+        "safe-bay"
+      ]
+    },
+    {
+      "id": "safe-bay",
+      "name": "安心陪伴灣",
+      "icon": "🌙",
+      "themeTag": "焦慮調適與安全感",
+      "coreSkills": [
+        "焦慮調適",
+        "害怕與擔心",
+        "安全感",
+        "分離困難",
+        "環境適應",
+        "壓力調節"
+      ],
+      "entryPrompt": "「孩子常常擔心、害怕，甚至不想去上學。」",
+      "guideQuestion": "在安心陪伴灣裡，我們不急著叫孩子「不要怕」，而是陪他找到安心的靠岸。最近讓他不安的是哪件事？",
+      "themeColor": "#A99BD8",
+      "grassColor": "#98C29B",
+      "sandColor": "#F6EBD8",
+      "position": {
+        "x": -15.2,
+        "z": 0.2
+      },
+      "radius": 4.0,
+      "buildingType": "lakeside",
+      "recommendedRoutes": [
+        "calm-station",
+        "courage-island",
+        "friendship-harbor",
+        "parent-energy"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-ref-video-comm",
+      "type": "video",
+      "title": "參考延伸影片：跟爸媽溝通總是讓你心很累嗎？來試試溝通練習吧！（公視青春發言人）",
+      "description": "公開影音參考範例，未來可直接替換為新北市《當我們童在一起》第二版正式影音。",
+      "url": "https://www.youtube.com/embed/BznWwV0JKXM",
+      "status": "reference"
+    },
+    {
+      "id": "mat-ref-video-imsg",
+      "type": "video",
+      "title": "參考延伸影片：跟爸媽好好說話有可能嗎？試試「我訊息」（公視青春發言人）",
+      "description": "公開影音參考範例，示範如何以「我訊息」表達感受並減少衝突。",
+      "url": "https://www.youtube.com/embed/8a-YZfKEMHY",
+      "status": "reference"
+    },
+    {
+      "id": "mat-ref-video-mindful-1",
+      "type": "video",
+      "title": "參考延伸影片：正念靜心三分鐘（短練習引導）",
+      "description": "照顧者快速喘息與呼吸放鬆參考影片。",
+      "url": "https://www.youtube.com/embed/XvUJl71hHhM",
+      "status": "reference"
+    },
+    {
+      "id": "mat-ref-video-mindful-2",
+      "type": "video",
+      "title": "參考延伸影片：3 分鐘正念喘息練習",
+      "description": "協助照顧者在壓力緊繃時回到呼吸與當下。",
+      "url": "https://www.youtube.com/embed/9XzRNDLlSSQ",
+      "status": "reference"
+    },
+    {
+      "id": "mat-draft-calm-low",
+      "type": "worksheet",
+      "title": "情緒降溫練習單（低年級）— 待正式教材上架",
+      "description": "保留給《當我們童在一起》第二版正式低年級學習單 PDF 檔案掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-calm-mid",
+      "type": "worksheet",
+      "title": "我的情緒降溫工具箱（中年級）— 待正式教材上架",
+      "description": "保留給《當我們童在一起》第二版正式中年級學習單 PDF 檔案掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-calm-high",
+      "type": "worksheet",
+      "title": "情緒界線與關係修復單（高年級）— 待正式教材上架",
+      "description": "保留給《當我們童在一起》第二版正式高年級學習單 PDF 檔案掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-dialogue-low",
+      "type": "worksheet",
+      "title": "親子溫柔說話句型卡（低年級）— 待正式教材上架",
+      "description": "保留給正式低年級親子溝通練習單 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-dialogue-mid",
+      "type": "worksheet",
+      "title": "「我訊息」對話翻譯卡（中年級）— 待正式教材上架",
+      "description": "保留給正式中年級「我訊息」練習單 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-dialogue-high",
+      "type": "worksheet",
+      "title": "親子平等協商約定單（高年級）— 待正式教材上架",
+      "description": "保留給正式高年級溝通協商學習單 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-friendship-low",
+      "type": "worksheet",
+      "title": "友善交友小句型圖卡（低年級）— 待正式教材上架",
+      "description": "保留給正式低年級同儕互動教材 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-friendship-mid",
+      "type": "worksheet",
+      "title": "同儕衝突親子提問單（中年級）— 待正式教材上架",
+      "description": "保留給正式中年級人際引導學習單 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-friendship-high",
+      "type": "worksheet",
+      "title": "人際界線與網路相處指南（高年級）— 待正式教材上架",
+      "description": "保留給正式高年級人際界線教材 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-courage-all",
+      "type": "worksheet",
+      "title": "面對失敗與成長型思維家庭練習單 — 待正式教材上架",
+      "description": "保留給《當我們童在一起》第二版挫折容忍與自信建立正式 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-safebay-all",
+      "type": "worksheet",
+      "title": "安心上學與焦慮調適陪伴單 — 待正式教材上架",
+      "description": "保留給《當我們童在一起》第二版焦慮與安心陪伴正式 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-energy-low",
+      "type": "worksheet",
+      "title": "照顧者自我照顧小卡（低年級）— 待正式教材上架",
+      "description": "保留給照顧者喘息與自我關懷正式 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-energy-mid",
+      "type": "worksheet",
+      "title": "照顧者壓力調適手冊（中年級）— 待正式教材上架",
+      "description": "保留給照顧者減壓手冊正式 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    },
+    {
+      "id": "mat-draft-energy-high",
+      "type": "worksheet",
+      "title": "青春期前奏家長關懷指南（高年級）— 待正式教材上架",
+      "description": "保留給高年級家長支持手冊正式 PDF 掛載位置。",
+      "url": "",
+      "status": "pending"
+    }
+  ],
+  "supportResources": [
+    {
+      "id": "sup-ntpc-family",
+      "category": "general",
+      "title": "📘 新北市家庭教育中心",
+      "description": "提供新北市親職教育講座、課程訊息與家庭教育諮詢服務。",
+      "url": "https://ntpc.familyedu.moe.edu.tw/"
+    },
+    {
+      "id": "sup-school-counsel",
+      "category": "school",
+      "title": "🏫 學校班級導師與輔導室",
+      "description": "孩子在校情緒、人際或學習適應持續卡關時，可主動聯繫班級導師或學校輔導室，討論親師合作與專任輔導教師／駐校心理師資源。",
+      "url": ""
+    },
+    {
+      "id": "sup-4128185",
+      "category": "general",
+      "title": "📞 教育部全國家庭教育諮詢專線：412-8185",
+      "description": "手機撥打請加區碼（如 02-412-8185），提供免費親子教養與家庭關係電話諮詢。",
+      "url": "https://familyedu.moe.edu.tw/"
+    },
+    {
+      "id": "sup-1925",
+      "category": "general",
+      "title": "💛 衛生福利部 24 小時安心專線：1925（依舊愛我）",
+      "description": "當照顧者或家人情緒低落、壓力過載需要傾訴陪伴時，提供 24 小時免費心理支持。",
+      "url": "https://dep.mohw.gov.tw/domhaoh/"
+    },
+    {
+      "id": "sup-113",
+      "category": "safety",
+      "title": "🛡️ 衛生福利部 113 保護專線（24 小時免費）",
+      "description": "若涉及兒少安全、家庭暴力或需要立即保護協助，可隨時撥打 113 尋求專業諮詢與保護。",
+      "url": "https://ecare.mohw.gov.tw/"
+    },
+    {
+      "id": "sup-110-119",
+      "category": "safety",
+      "title": "🚨 立即人身安全或緊急危機：請撥打 110 或 119",
+      "description": "若現場出現立即自我傷害、嚴重肢體危險或緊急醫療需求，請優先確保安全並直接撥打 110（報警）或 119（救護）。",
+      "url": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "crying-tantrum",
+      "title": "孩子一不如意就大哭大鬧",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "dialogue-studio",
+        "parent-energy"
+      ],
+      "keywords": [
+        "生氣",
+        "哭鬧",
+        "失控",
+        "尖叫",
+        "不如意",
+        "發脾氣",
+        "情緒爆發"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "當孩子因為小事不如意而瞬間崩潰大哭時，先穩住安全與身體降溫，再引導說出真正需求。",
+      "generalGuide": {
+        "overview": "孩子劇烈哭鬧時，大腦理性區域暫時離線，此時講道理或威脅處罰往往讓情緒更升級。先接住情緒、守住行為界線，等身體降溫後再談解決方法。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：需要具體身體安撫（深呼吸、喝水、抱抱）與簡單情緒詞彙。",
+          "mid": "中年級（3–4）：開始在意公平與面子，適合用 1–10 分量情緒溫度並給短暫暫停空間。",
+          "high": "高年級（5–6）：自尊心強，需先保住面子、避免當眾訓斥，待冷靜後平等討論界線。"
+        }
+      },
+      "grades": {
+        "low": {
+          "situation": "才因為拼圖少一塊、點心不是想要的口味或遊戲時間結束，孩子就突然倒地大哭、拍桌或尖叫。",
+          "understanding": "低年級孩子的情緒調節與語言表達仍在發展中，當內心沮喪或生氣滿出來時，身體與哭聲會比語言更快出現。",
+          "immediateAction": "先蹲下來與孩子平視，放慢語速與呼吸，穩穩說：「我看見你現在很難過又生氣，我在這裡陪你，我們先不丟東西。」",
+          "steps": [
+            {
+              "title": "1. 確保安全，暫停講道理",
+              "detail": "移開可能受傷的物品，不急著說「這有什麼好哭的」，先讓孩子知道情緒是被允許的。"
+            },
+            {
+              "title": "2. 用身體動作幫情緒降溫",
+              "detail": "邀請孩子一起「聞花香、吹蠟燭」深呼吸 3 次、喝兩口溫水，或用力抱緊大抱枕 5 秒再放開。"
+            },
+            {
+              "title": "3. 平靜後幫感受命名並練習下次說法",
+              "detail": "「剛才拼圖卡住你覺得好急對嗎？下次快哭出來的時候，可以跟我說『幫幫我』或比暫停手勢喔。」"
+            }
+          ],
+          "dialogueExamples": [
+            {
+              "before": "這一點小事有什麼好哭的？再哭今天就什麼都不要玩！",
+              "after": "我看見你真的很想要那個口味，沒有拿到覺得好失望對不對？我們先抱一下，哭完一起看看怎麼辦。"
+            }
+          ],
+          "commonMistakes": [
+            "在孩子哭到最高點時連珠炮講道理或要求立刻回答「你為什麼哭」。",
+            "因為怕丟臉或太吵而立刻妥協答應所有要求，或改用大吼壓制。"
+          ],
+          "familyPractice": "平時心情好時，和孩子一起畫一張「我的情緒溫度計」，貼在客廳牆上，每天睡前聊聊今天最高溫和最舒服的時刻。",
+          "parentReminder": "陪孩子度過哭鬧需要很大的耐心，如果大人也快受不了，可以先請家人接手或自己在旁邊深呼吸 10 秒。",
+          "support": "若孩子幾乎每天多次長時間劇烈崩潰、伴隨自傷或明顯影響上學與睡眠，建議與班級導師及學校輔導室討論。"
+        },
+        "mid": {
+          "situation": "安排好的計畫臨時改動、覺得家人偏心或事情不如預期，孩子大聲哭喊、跺腳甚至把東西掃到地上。",
+          "understanding": "中年級孩子開始有強烈的「應該要這樣」與公平感，當現實和期待落差太大時，內心的委屈常會轉成強烈憤怒。",
+          "immediateAction": "先按下暫停鍵：「我看見你現在火氣很大，我們先各自去喝口水冷靜 5 分鐘，等聲音降下來我一定好好聽你說。」",
+          "steps": [
+            {
+              "title": "1. 給短暫冷靜空間，避免硬碰硬",
+              "detail": "約定明確回來談的時間（例如 5 分鐘），讓孩子知道暫停不是被冷落。"
+            },
+            {
+              "title": "2. 用 1–10 分幫情緒量溫度",
+              "detail": "「剛才生氣如果有 10 分，你大概到幾分？現在降到幾分了？」幫助孩子從情緒風暴拉回觀察者視角。"
+            },
+            {
+              "title": "3. 看見情緒背後的期待並約定修復",
+              "detail": "先同理他的期待落空，再一起收拾現場並討論下次不如意時可以怎麼表達。"
+            }
+          ],
+          "dialogueExamples": [
+            {
+              "before": "都三、四年級了還像小寶寶一樣哭，丟不丟臉！",
+              "after": "原本說好要去公園卻下雨了，你期待那麼久一定超失望。我們先冷靜一下，等等一起想一個雨天備案好嗎？"
+            }
+          ],
+          "commonMistakes": [
+            "拿「你已經幾歲了」或拿兄弟姊妹、同學來羞辱比較。",
+            "只處理外在行為（罰站、沒收），卻從未聽孩子說完心裡的委屈。"
+          ],
+          "familyPractice": "和孩子共同列出 4 個「我的降溫法寶」（如洗臉、畫塗鴉、聽一首歌、散步），寫在卡片上放在書桌旁。",
+          "parentReminder": "接納情緒不等於同意所有行為——可以同理「失望生氣很正常」，同時溫和堅持「東西弄亂要一起收好」。",
+          "support": "若情緒失控頻繁出現在學校與家裡，可主動和導師交換觀察，必要時聯繫輔導室尋求親職諮詢。"
+        },
+        "high": {
+          "situation": "事情不順心或覺得不被理解時，高年級孩子可能先眼眶泛紅、提高音量反駁，接著摔門躲進房間大哭或完全拒談。",
+          "understanding": "五、六年級孩子自尊心極強，往往對自己「失控哭出來」感到尷尬，於是常用生氣或關門來掩飾脆弱與壓力。",
+          "immediateAction": "先退一步保住尊嚴，不在門外大聲質問：「我知道你現在很不好受，我先不催你，等你靜下來想聊聊或傳訊息跟我說都可以。」",
+          "steps": [
+            {
+              "title": "1. 給情緒緩衝與隱私空間",
+              "detail": "避免在手足或外人面前指責，讓孩子有機會自己消化第一波激動。"
+            },
+            {
+              "title": "2. 溫和開啟非審判式對話",
+              "detail": "過一會兒端杯溫水或寫張小紙條，表達關心而不急著追問對錯。"
+            },
+            {
+              "title": "3. 一起拆解壓力源與界線修復",
+              "detail": "肯定他願意說出來，同時清楚約定「可以生氣，但不摔門或用傷人的話」的尊重界線。"
+            }
+          ],
+          "dialogueExamples": [
+            {
+              "before": "你有什麼資格甩門？出來把話講清楚！",
+              "after": "我看得出你今天真的撐不住了。我不喜歡摔門的聲音，但我更想知道你發生了什麼事，晚一點我們散步聊聊好嗎？"
+            }
+          ],
+          "commonMistakes": [
+            "立刻強行推開房門逼孩子道歉，或翻出過去好幾件事一起算總帳。"
+          ],
+          "familyPractice": "與孩子約定一個專屬的「情緒暗號」（例如貼圖或一句「我需要 15 分鐘」），讓彼此在衝突升溫前有體面的下台階。",
+          "parentReminder": "當高年級孩子還願意在你面前落淚，代表在他心裡家仍是安全的地方。",
+          "support": "若孩子長期情緒低落、易怒且持續超過兩週，建議聯繫學校輔導室或專業心理諮詢資源。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-comm",
+        "mat-draft-calm-low",
+        "mat-draft-calm-mid",
+        "mat-draft-calm-high"
+      ],
+      "relatedScenarios": [
         {
-          "heading": "你不是一個人：輔導室與親職支持資源",
-          "body": "教養路上遇到卡關時，主動尋求協助是愛自己也愛孩子的表現。歡迎善用以下學校與官方免費支持資源："
+          "scenarioId": "talking-back",
+          "prompt": "孩子冷靜不下來的時候，也常常對我頂嘴"
+        },
+        {
+          "scenarioId": "losing-game",
+          "prompt": "特別是輸了遊戲或受挫時最容易爆炸"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "其實剛才我也忍不住對孩子吼出來了"
+        }
+      ]
+    },
+    {
+      "id": "hitting-throwing",
+      "title": "孩子生氣時會打人或摔東西",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "dialogue-studio",
+        "friendship-harbor"
+      ],
+      "keywords": [
+        "打人",
+        "摔東西",
+        "動手",
+        "衝動",
+        "暴力",
+        "推人",
+        "破壞"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）第一時間守住人身安全、溫柔堅定設界線，事後教導替代的情緒表達方式。",
+      "generalGuide": {
+        "overview": "面對動手或摔物，大人需先平靜而堅定地保護安全（「手是用來保護不是用來打人的」），待情緒完全冷靜後，再一起修復物品並練習安全的宣洩方法。",
+        "gradeDifferences": {
+          "low": "低年級：立即溫和攔住雙手確保安全，事後示範可以握拳頭、拍枕頭或說「我很生氣」。",
+          "mid": "中年級：冷靜後練習承擔自然結果（修復或整理物品），並回顧衝動前身體的警訊。",
+          "high": "高年級：尊重自尊的前提下嚴肅討論尊重與安全底線，探索背後是否累積了過大壓力。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-calm-low"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "crying-tantrum",
+          "prompt": "想先看看一般生氣哭鬧時的降溫步驟"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "看到孩子動手時我也快理智斷線了"
+        }
+      ]
+    },
+    {
+      "id": "screen-time-explosion",
+      "title": "平板或手機時間到了就情緒爆炸",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "dialogue-studio",
+        "parent-energy"
+      ],
+      "keywords": [
+        "平板",
+        "手機",
+        "3C",
+        "電動",
+        "時間到",
+        "關掉",
+        "看影片",
+        "遊戲"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）透過事前預告、視覺計時與共同約定收尾節點，減少關掉螢幕時的拉扯衝突。",
+      "generalGuide": {
+        "overview": "突然搶走裝置容易讓大腦瞬間受挫。事前共同確認結束點（例如這局結束或倒數 5 分鐘提醒），能幫助孩子更有心理準備交還裝置。",
+        "gradeDifferences": {
+          "low": "低年級：善用看得到的計時器與「倒數 5 分鐘預告」，結束後立刻銜接下一個有趣的過渡活動。",
+          "mid": "中年級：事前一起寫下 3C 使用約定，以「我訊息」溫和堅定執行，不臨時改變標準。",
+          "high": "高年級：將重點轉向自主時間管理與睡眠健康協商，約定固定的充電放置位置。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "talking-back",
+          "prompt": "一講到手機時間孩子就開始頂嘴"
+        },
+        {
+          "scenarioId": "crying-tantrum",
+          "prompt": "時間一到孩子就大哭大鬧怎麼辦"
+        }
+      ]
+    },
+    {
+      "id": "unfair-anger",
+      "title": "孩子覺得不公平就非常生氣",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "friendship-harbor",
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "不公平",
+        "偏心",
+        "手足吵架",
+        "計較",
+        "為什麼他可以"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）看見孩子在「不公平」背後渴望被重視與被公平對待的心情，而不只是爭辯誰對誰錯。",
+      "generalGuide": {
+        "overview": "孩子喊「不公平」時，往往是在確認「你是不是也一樣重視我」。先回應他在意的感受，再說明「公平不是每個人都一模一樣，而是照顧每個人不同的需要」。",
+        "gradeDifferences": {
+          "low": "低年級：具體說出每個人的輪流順序與專屬陪伴時間，讓孩子安心。",
+          "mid": "中年級：正值規則與正義感強烈期，邀請孩子一起討論規則如何讓大家都安心。",
+          "high": "高年級：引導練習從多元角度看事情，並肯認他表達立場的能力。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-calm-mid"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "losing-game",
+          "prompt": "玩遊戲覺得不公平或輸了就翻臉"
+        },
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "在學校也常因規則和同學起衝突"
+        }
+      ]
+    },
+    {
+      "id": "homework-meltdown",
+      "title": "寫功課寫到崩潰",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "courage-island",
+        "dialogue-studio",
+        "parent-energy"
+      ],
+      "keywords": [
+        "寫功課",
+        "作業",
+        "功課",
+        "拖拖拉拉",
+        "橡皮擦",
+        "不會寫",
+        "崩潰",
+        "擦破作業本"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "寫作業擦到破紙、卡關大哭或一催就爆炸時，先拆解壓力、暫停戰場，把焦點拉回「陪孩子一起過關」。",
+      "generalGuide": {
+        "overview": "寫功課崩潰常結合了「放學後的疲勞」、「害怕寫錯被罵」與「任務看起來太大」。先讓大腦休息 5 分鐘、把作業拆成一小段一小段，能有效降低抗拒。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：專注力短、手部小肌肉易痠，需要分段休息與具體陪伴起步。",
+          "mid": "中年級（3–4）：作業量與難度變高，適合一起排順序（先易後難）並練習遇到不會時求助。",
+          "high": "高年級（5–6）：強調自主安排時間與檢視卡關點，家長退居支持顧問而非監工。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "放學回到家才寫了兩行國字，孩子因為字歪了一點，用橡皮擦越擦越用力，不小心把作業本擦破一個洞。下一秒他把鉛筆一丟、整個人趴在桌上大哭大喊：「我就是不會寫！我不要寫了！」大人在旁邊忙著準備晚餐，心裡也跟著急了起來。",
+          "comicFrames": [
+            "格 1：放學剛坐上書桌，小小手握緊鉛筆努力寫國字",
+            "格 2：反覆擦拭不小心把作業本擦破一小角",
+            "格 3：眼淚瞬間掉下來，把筆推開喊著不要寫",
+            "格 4：大人先陪他喝口水、貼好紙，再一起從這一行重新開始"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先停筆 3 分鐘，讓身體降溫",
+              "action": "先把作業本輕輕合上移開視線，不急著檢討字好不好看，陪孩子站起來喝口溫水、甩甩手腕。",
+              "say": "「寫字手好痠、紙擦破了好難過對不對？我們先休息三分鐘喝口水，等等再看。」"
+            },
+            {
+              "title": "接住挫敗，守住不丟東西的界線",
+              "action": "蹲下來與孩子平視，先回應心裡著急的感受，同時溫和把筆撿回桌上。",
+              "say": "「你可以覺得很生氣、很沮喪，但鉛筆不丟地上。我們一起把破掉的地方用膠帶貼好。」"
+            },
+            {
+              "title": "把作業切小塊，陪他跨出第一步",
+              "action": "拿一張白紙遮住還沒寫的格子，只露出三格或一行，降低眼前看起來「寫不完」的壓迫感。",
+              "say": "「我們先只看這三個字，寫完就蓋一個休息章，剩下的等一下再說。」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子的手部小肌肉與視覺協調都還在練習，寫一頁生字對他們來說其實非常耗體力。加上剛放學大腦已經有點累，擦破紙或被糾正時，身體的緊繃很容易一口氣化成眼淚。",
+            "deepDive": [
+              "有時候孩子喊「我不要寫」，背後可能不是偷懶，而是「我很想寫漂亮卻控制不好筆」的挫敗感。",
+              "可以先觀察孩子是否總是集中在放學剛回家的疲累時段崩潰，或是對特定筆畫、認字特別吃力。",
+              "在低年級階段，大人平穩地陪著一起把呼吸放慢（共同調節），比立刻要求把每一個字擦掉重寫，更能幫孩子留住願意再試一次的意願。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "這才寫兩行就哭，等一下還有數學怎麼辦？別哭了趕快寫！",
+              "alternative": "我看見紙擦破了你超沮喪的，手也很痠對嗎？我們先抱一下、喝兩口水，等眼睛擦乾我陪你把這行完成。"
+            },
+            {
+              "habitual": "字寫這麼歪怎麼交給老師？全部擦掉重寫！",
+              "alternative": "你看這兩個字站得好穩喔！這個字有點歪沒關係，我們留著當作練功紀錄，下一個我們慢慢寫看看。"
+            },
+            {
+              "habitual": "這麼簡單昨天才寫過，怎麼又忘了？",
+              "alternative": "這個筆畫真的很容易記混耶，我們來一起用手指在桌上寫一次，幫小腦袋提醒一下好嗎？"
+            }
+          ],
+          "familyActivity": {
+            "name": "小小手暖身＋三格挑戰卡",
+            "gradeLabel": "低年級（1–2 年級）",
+            "prep": "一張小紙卡（遮住多餘格子用）、計時器或小貼紙",
+            "steps": [
+              "寫作業前先花 30 秒玩「手指抓抓放放」與甩手操，幫小肌肉暖身。",
+              "把作業分成 2–3 小段，每段只露出要寫的那幾行，完成一小段就起來伸懶腰或貼一張小貼紙。",
+              "最後請孩子自己圈出今天最滿意的一個「冠軍字」，分享他覺得哪裡寫得不錯。"
+            ],
+            "discussionQuestions": [
+              "剛才哪一個動作讓你的手覺得比較輕鬆？",
+              "下次擦紙快破掉前，你想怎麼叫大人一起幫忙？"
+            ],
+            "interactiveHint": "預留互動小工具／圖片／學習單展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・低年級情緒覺察與身體調節相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "認識生氣、挫折等身體訊號，練習用安全且具體的方式讓身體冷靜下來。",
+            "schoolSkills": [
+              "辨識手握緊、想哭等身體警訊",
+              "練習深呼吸與暫停動作",
+              "用簡單句子說出「我需要幫忙」"
+            ],
+            "homeExtension": "在家裡可以沿用孩子在學校學過的呼吸口訣或冷靜小動作，在寫功課卡關前先一起暖身。",
+            "relatedActivity": "結合「小小手暖身＋三格挑戰卡」，把學校練過的身體降溫步驟帶進每天書桌日常。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-calm-low"
+          },
+          "parentReminder": "傍晚一邊忙家務一邊盯功課，真的非常耗神。如果你剛才已經忍不住催促或動氣，請不要太責怪自己——先給自己一口喘息的空間，明天放學後我們還有機會再調整節奏。",
+          "helpGuide": {
+            "observableSigns": [
+              "連續數週幾乎每天寫功課都超過合理時間且劇烈崩潰。",
+              "頻繁出現抄寫跳行漏字、極度抗拒握筆或看字明顯吃力。",
+              "因為功課壓力開始影響睡眠、食慾或早上不想上學。"
+            ],
+            "whenToSeek": "以上單一現象不代表孩子有特定問題，但若持續造成親子極大壓力，非常建議先和班級導師聊聊孩子在學校的書寫與理解狀況，或諮詢學校輔導室與家庭教育中心。",
+            "safetyNote": "若情緒衝突中出現立即人身安全疑慮，請優先確保現場安全並撥打 110、119 或 113 保護專線。"
+          }
+        },
+        "mid": {
+          "story": "已經晚上七點半，中年級的數學應用題卻卡在同一題二十分鐘。孩子咬著筆桿、越看越煩躁，突然把課本往前一推大喊：「老師幹嘛出這麼難！我根本聽不懂啦！」大人走過去看了一眼，忍不住覺得才剛教過怎麼又卡住，兩個人瞬間僵在書桌旁。",
+          "comicFrames": [
+            "格 1：書桌攤開數學應用題，孩子皺眉盯著題目發呆",
+            "格 2：試算兩次都不對，煩躁地把課本推開",
+            "格 3：大人先不急著解題，約定暫停 5 分鐘量一下情緒溫度",
+            "格 4：平靜後用畫圖拆解題意，把難題標記起來一步步處理"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先量情緒溫度，暫停解題 5 分鐘",
+              "action": "情緒超過 7 分時大腦很難思考數學。先離開書桌去喝水或洗把臉，約定 5 分鐘後回來。",
+              "say": "「卡在同一題這麼久真的很阿雜，你現在煩躁大概有幾分？我們先各自休息五分鐘再回來看看。」"
+            },
+            {
+              "title": "把卡關題打星號，先做有把握的部分",
+              "action": "避免整晚耗在同一題上，先完成其他會寫的作業累積掌控感，再回頭處理星號題。",
+              "say": "「這題我們先畫一顆星星標記起來，先寫後面你拿手的兩題，頭腦換個跑道再回來看。」"
+            },
+            {
+              "title": "陪孩子把「我都不會」拆成具體卡點",
+              "action": "請孩子先唸出他已經看懂的線索，只針對卡住的那一句一起畫圖或舉生活例子。",
+              "say": "「這題有兩三個條件真的很容易搞混，你先指給我看看懂哪一句，剩下卡住的地方我們一起拆。」"
+            }
+          ],
+          "understanding": {
+            "summary": "三、四年級的課業開始從模仿抄寫轉向抽象理解與多步驟思考。孩子卡關時大喊「好煩、老師出太多」，有時候其實是在消化「我是不是不夠聰明」的擔心。",
+            "deepDive": [
+              "中年級孩子已能感覺到「事件（題目不會）→ 想法（我一定寫不完／會被罵）→ 情緒（煩躁生氣）→ 行為（推開課本）」的連鎖反應。",
+              "可以先觀察孩子卡住的是讀題理解、計算步驟，還是放學後安排太滿已經沒有專注電力。",
+              "若大人在旁邊焦急地立刻講解三遍，孩子可能因為壓力更大而腦袋一片空白；先幫想法鬆綁，比多講解一次更有效。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "這題昨天才練過類似的，你上課到底有沒有專心聽？",
+              "alternative": "換個數字跟說法真的很容易卡住耶。你剛剛已經試了兩種算法很認真了，我們一起畫個線段圖看看這句話的意思好嗎？"
+            },
+            {
+              "habitual": "一直坐在這裡發呆，是要寫到半夜嗎？",
+              "alternative": "我看見你在這題停了十幾分鐘，好像有點累也有點卡住。你是想先洗把臉休息五分鐘，還是先跳過去寫國語？"
+            },
+            {
+              "habitual": "算了你讓開，我直接算給你看比較快！",
+              "alternative": "這題真的有點繞，我們一起當偵探把已知的數字先圈起來，第一步交給你試試看，我在旁邊當你的小助手。"
+            }
+          ],
+          "familyActivity": {
+            "name": "作業排班表＋星號求助卡",
+            "gradeLabel": "中年級（3–4 年級）",
+            "prep": "三張便利貼、一支螢光筆",
+            "steps": [
+              "寫功課前，讓孩子自己把今天的作業寫在便利貼上，依序排成「暖身題 → 大魔王題 → 輕鬆收尾」。",
+              "約定一張「星號求助規則」：自己想 3 分鐘仍卡住，就畫星號並說出「我卡在第＿＿步」。",
+              "完成後一起檢視哪一種排序讓今天寫得最順手，作為明天的參考。"
+            ],
+            "discussionQuestions": [
+              "先寫簡單的還是先寫難的，哪一種讓你比較不會煩躁？",
+              "下次覺得煩躁升到 6 分時，你最想用哪一個降溫小策略？"
+            ],
+            "interactiveHint": "預留互動計時器／星號求助卡圖片展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・中年級情緒強度與問題解決相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "覺察情緒溫度變化，理解想法如何影響心情，並練習列出多種解決卡關的策略。",
+            "schoolSkills": [
+              "幫情緒強度打分數",
+              "覺察「我一定不行」的負向想法",
+              "練習具體開口求助而非直接放棄"
+            ],
+            "homeExtension": "把學校練習的「情緒溫度計」與「多選題解決法」用在寫功課卡關時刻，讓孩子體會自己有選擇權。",
+            "relatedActivity": "搭配「作業排班表＋星號求助卡」，練習事前規劃與中途調整策略。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-calm-mid"
+          },
+          "parentReminder": "中年級課業變難時，家長常同時背負著「怕他跟不上」與「不想每天吵架」的雙重壓力。偶爾把教學與訂正交回學校老師，把家裡留給安穩的陪伴，並不是放任，而是保護親子關係的智慧。",
+          "helpGuide": {
+            "observableSigns": [
+              "長期每晚寫作業超過兩小時，親子幾乎天天因作業起激烈衝突。",
+              "孩子在特定科目出現明顯落差，並伴隨強烈自我否定（「我很笨」）。",
+              "開始出現逃避交作業、藏聯絡簿或抗拒到校的情況。"
+            ],
+            "whenToSeek": "若持續數週難以改善，建議先平靜記錄在家書寫時間與卡關題型，與班級導師溝通調整方式，必要時聯繫學校輔導室討論學習與情緒支持。",
+            "safetyNote": "若現場出現立即安全風險，請優先保護彼此安全並撥打 110、119 或 113 保護專線。"
+          }
+        },
+        "high": {
+          "story": "高年級的評量與報告變多，孩子放學後一直說「再休息一下」，拖到晚上九點多才打開書包。眼看寫不完又好累，大人提醒了兩句「早叫你先寫」，孩子立刻臉一沉摔筆回嘴：「不要一直管我！煩死了！」氣氛瞬間降到冰點。",
+          "comicFrames": [
+            "格 1：晚上九點多書桌上堆滿評量與筆記，孩子眉頭深鎖",
+            "格 2：大人焦急提醒時間晚了，孩子語氣衝地回頂",
+            "格 3：大人先收起責備，改以夥伴語氣討論今晚最急的優先順序",
+            "格 4：隔天平靜時一起協商放學後的自主時間安排"
+          ],
+          "immediateSteps": [
+            {
+              "title": "今晚先滅火，不在疲累時翻舊帳",
+              "action": "收起「早就跟你說過」的責備，先協助降低眼前的時間恐慌，讓今晚能安全收尾。",
+              "say": "「現在這麼晚了，寫不完你一定也很焦慮。我們先不檢討早上有沒有寫，先看哪兩項明天一定要交。」"
+            },
+            {
+              "title": "尊重自主，給孩子決定今晚優先順序",
+              "action": "避免替孩子全盤接管，改用討論口吻讓他決定先處理哪一科、以及最晚幾點停筆睡覺。",
+              "say": "「你打算先解決哪一項？如果十點半真的寫不完，需要我陪你想怎麼跟老師說明嗎？」"
+            },
+            {
+              "title": "把時間管理討論留到隔天平靜時刻",
+              "action": "情緒退去後再約定隔天輕鬆的 10 分鐘，共同調整放學後的休息與寫作業節奏。",
+              "say": "「明天放學吃點心時，我們花十分鐘一起調整看看怎麼排才不會讓你這麼趕、我也比較放心，好嗎？」"
+            }
+          ],
+          "understanding": {
+            "summary": "五、六年級孩子其實很清楚作業沒寫完的後果，拖延的背後有時候不是不在乎，而是「怕做不好、覺得任務太龐大，乾脆先逃避一下」的焦慮循環。",
+            "deepDive": [
+              "高年級孩子非常看重自主性與面子，在已經自責又焦急的時刻被念「早叫你先寫」，很容易立刻用頂嘴或關門來保護自尊。",
+              "可以先觀察孩子拖延是因為課後行程太滿、睡眠不足、對特定科目感到無力，還是手機通知頻頻打斷專注。",
+              "把角色從「盯進度的監工」微調為「一起看清困難的合作夥伴」，往往更能讓高年級孩子願意為自己的進度負責。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "早叫你放學就先寫，現在寫不完活該，不要找我幫忙！",
+              "alternative": "我看得出你現在又累又趕，壓力很大。今天我們先一起把最急的處理完去睡覺，明天再來想想怎麼排時間比較不會這麼緊繃。"
+            },
+            {
+              "habitual": "整天只會滑手機，難怪功課永遠寫不完！",
+              "alternative": "放學想先滑一下手機放鬆我很理解，只是看到九點多還沒開工我會很擔心你睡不夠。你覺得我們怎麼約定手機休息時間比較可行？"
+            },
+            {
+              "habitual": "你這個態度還想上國中？以後怎麼辦？",
+              "alternative": "你剛才語氣很衝讓我有點難過，不過我知道你是被作業追著跑才這麼煩。我們先各自冷靜五分鐘，再好好講可以嗎？"
+            }
+          ],
+          "familyActivity": {
+            "name": "一週「學習與充電」自主協商表",
+            "gradeLabel": "高年級（5–6 年級）",
+            "prep": "一張週計畫紙或白板、不同顏色的筆",
+            "steps": [
+              "在週末輕鬆時刻，請孩子先填上自己想保留的「放鬆與充電時段」（運動、追劇、玩遊戲）。",
+              "再請孩子填入預估的作業、複習與就寢時間，大人只在睡眠與健康底線上提出「我訊息」建議。",
+              "試行一週後不批評對錯，一起複盤哪裡排得太緊、需要怎麼微調。"
+            ],
+            "discussionQuestions": [
+              "放學後哪一個時段你覺得腦袋最清醒、效率最高？",
+              "當你快被時間追著跑時，你希望大人怎麼提醒你比較不會覺得煩？"
+            ],
+            "interactiveHint": "預留自主時間規劃單與討論提問卡展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級壓力管理與自主協商相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "覺察拖延背後的壓力與焦慮，練習為自己安排節奏並與重要他人進行平等協商。",
+            "schoolSkills": [
+              "辨識壓力源與拖延循環",
+              "練習提出具體需求與協商方案",
+              "在衝突後進行關係修復"
+            ],
+            "homeExtension": "以「試行一週再一起檢討」取代單向規定，把學校所學的自我管理延伸到家庭作息。",
+            "relatedActivity": "搭配「一週學習與充電自主協商表」，讓孩子練習為自己的時間選擇負責。",
+            "videoMaterialId": "mat-ref-video-imsg",
+            "worksheetMaterialId": "mat-draft-calm-high"
+          },
+          "parentReminder": "看著高年級孩子一邊追求獨立、一邊又在時間裡手忙腳亂，家長心裡又急又無力是很自然的。你不需要替他扛下所有進度，穩住關係與界線，就是給他最好的成長空間。",
+          "helpGuide": {
+            "observableSigns": [
+              "長期失眠、嚴重熬夜或早上起不來，伴隨明顯情緒低落與易怒。",
+              "對課業出現強烈自我貶抑或完全放棄、拒絕到校。",
+              "親子幾乎無法平靜對話，每次談到課業都演變成激烈衝突或長期冷戰。"
+            ],
+            "whenToSeek": "若上述情形持續超過兩週，建議主動與班級導師及學校輔導室聯繫，也可撥打全國家庭教育諮詢專線 412-8185 一起討論合適的陪伴策略。",
+            "safetyNote": "若出現立即自我傷害或人身安全危機，請立即撥打 110、119 或 1925／113 尋求協助。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg",
+        "mat-draft-calm-mid",
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "give-up-easily",
+          "prompt": "孩子只要遇到不會的題目就立刻放棄"
+        },
+        {
+          "scenarioId": "talking-back",
+          "prompt": "一提醒他寫功課就開始不耐煩頂嘴"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "陪寫功課真的讓我常常忍不住破功大吼"
         }
       ],
-      "videoTitle": "照顧者 3 分鐘正念靜心與喘息練習",
-      "videoUrl": "https://www.youtube.com/embed/XvUJl71hHhM",
-      "pdfLabel": "下載教材 / 學習單：照顧者自我照顧小手冊（PDF）",
-      "pdfUrl": "./materials/04-parent-energy-handbook.pdf",
-      "resources": [
+      "hasEightBlocks": true
+    },
+    {
+      "id": "hide-after-anger",
+      "title": "孩子生氣後不說話、躲起來",
+      "primaryIsland": "calm-station",
+      "relatedIslands": [
+        "safe-bay",
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "冷戰",
+        "不說話",
+        "躲起來",
+        "關房門",
+        "悶不吭聲",
+        "生悶氣"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）理解沉默有時是孩子自我保護的方式，不急著逼問，用溫柔的存在感陪他慢慢走出殼裡。",
+      "generalGuide": {
+        "overview": "有些孩子生氣不會大吼，而是躲進角落或完全沉默。這往往表示他正在努力壓住情緒或害怕說錯話被責備。保持不催促的陪伴，比逼他立刻開口更有效。",
+        "gradeDifferences": {
+          "low": "低年級：安靜坐在附近說「我知道你需要一下下，準備好可以拉拉我的衣服」。",
+          "mid": "中年級：提供非口語表達工具（畫畫、傳便條紙、比手勢），降低開口門檻。",
+          "high": "高年級：尊重獨處需求，約定好稍微平靜後的交流時間，避免當場追逼。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-calm-high"
+      ],
+      "relatedScenarios": [
         {
-          "title": "🏫 學校輔導室親職諮詢預約",
-          "description": "可聯繫班級導師轉介或直接致電本校輔導室預約一對一親職晤談。",
-          "url": "https://familyedu.moe.edu.tw/"
+          "scenarioId": "withdrawn-quiet",
+          "prompt": "孩子最近不只生氣時沉默，平時也變得安靜退縮"
         },
         {
-          "title": "📞 全國家庭教育諮詢專線：412-8185",
-          "description": "手機請加區碼（如 02-412-8185），提供免費親子教養與家庭關係電話諮詢。",
-          "url": "https://familyedu.moe.edu.tw/"
+          "scenarioId": "talking-back",
+          "prompt": "有時不說話，一開口就語氣很衝"
+        }
+      ]
+    },
+    {
+      "id": "daily-nagging",
+      "title": "每天都要催促很多次",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "calm-station",
+        "parent-energy"
+      ],
+      "keywords": [
+        "催促",
+        "拖拉",
+        "叫不動",
+        "寫功課",
+        "出門慢",
+        "洗澡拖",
+        "講十遍",
+        "碎念"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）把重複催促轉成看得到的日常流程表、具體「我訊息」與有限選擇，減少大人喊破喉嚨。",
+      "generalGuide": {
+        "overview": "當「快點」變成背景音，孩子反而容易自動過濾。把提醒視覺化（流程卡、計時器），並清楚說出「做完之後的安排」，比反覆催促更省力。",
+        "gradeDifferences": {
+          "low": "低年級：用圖卡清單與遊戲化倒數，把「快點穿鞋」變成清楚的小任務。",
+          "mid": "中年級：邀請孩子參與設計放學與睡前順序，並用溫和的「我訊息」提醒時間。",
+          "high": "高年級：討論時間自主權與自然後果，減少事無鉅細的提醒。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg",
+        "mat-draft-dialogue-low"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "homework-meltdown",
+          "prompt": "特別是每天催寫功課最容易爆發"
         },
         {
-          "title": "💛 衛福部 24 小時安心專線：1925（依舊愛我）",
-          "description": "當情緒低落、壓力過載需要傾訴時，隨時都有專業人員傾聽陪伴。",
-          "url": "https://dep.mohw.gov.tw/domhaoh/"
+          "scenarioId": "talking-back",
+          "prompt": "多提醒兩句孩子就開始頂嘴不耐煩"
+        }
+      ]
+    },
+    {
+      "id": "talking-back",
+      "title": "孩子總是頂嘴",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "calm-station",
+        "parent-energy"
+      ],
+      "keywords": [
+        "頂嘴",
+        "回嘴",
+        "態度不好",
+        "不耐煩",
+        "講不聽",
+        "親子衝突",
+        "唱反調",
+        "翻白眼"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "孩子回嘴語氣很衝時，先不陷入權威拉扯，聽懂頂嘴背後想表達的「我也想被聽見」，用「我訊息」穩住界線。",
+      "generalGuide": {
+        "overview": "頂嘴往往不是孩子故意不孝或針對大人，而是他覺得「被指責、沒被聽完、或想爭取一點自主權」時的防衛反應。先穩住語氣、把焦點拉回原本要討論的事，能避免小事吵成大戰。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：常是模仿語氣或想表達「我不要」，適合溫和示範更有禮貌的說法。",
+          "mid": "中年級（3–4）：開始想辯論公平與理由，先聽完他的想法再用「我訊息」表達界線。",
+          "high": "高年級（5–6）：進入自主與自尊敏感期，放下說教姿態改以平等協商，最能減少硬碰硬。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "晚餐前請低年級的孩子收好客廳積木去洗手，他正蓋到一半被打斷，突然鼓起臉頰大聲回嘴：「我就是不要！你好煩！你每次都管我！」大人一聽火氣差點上來，原本只是要洗手吃飯，眼看就要變成一場訓話大戰。",
+          "comicFrames": [
+            "格 1：孩子正專心蓋積木城堡，大人喊著要收起來洗手",
+            "格 2：孩子突然大聲頂回「你好煩、我不要！」",
+            "格 3：大人先停三秒深呼吸，平靜說出自己的感受並幫他翻譯心意",
+            "格 4：約定再蓋兩塊就暫停保留城堡，開開心心去洗手"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先停 3 秒，不被一句氣話拉進戰場",
+              "action": "深吸一口氣，提醒自己低年級常只是借用重話表達「我還沒玩完」，先穩住語氣不回吼。",
+              "say": "「我聽到你說我很煩，心裡有點難過喔；我知道你正蓋得開心不想停下來。」"
+            },
+            {
+              "title": "幫孩子翻譯真正想說的話",
+              "action": "示範一句溫和又有力量的替換句，讓孩子知道除了大喊「你好煩」，還能怎麼說。",
+              "say": "「下次可以跟我說『請再等我兩分鐘』，我們來練習說一次看看好嗎？」"
+            },
+            {
+              "title": "給小選擇，同時溫和守住原本約定",
+              "action": "保住吃飯洗手的界線，但給孩子一點決定權（例如城堡先放旁邊不用拆）。",
+              "say": "「城堡先不用拆掉，我們把它移到餐桌旁保管；你想先洗左手還是先數十秒衝去洗手？」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子的語言庫還在累積，當專注的事情突然被打斷，心裡又急又捨不得，有時候就會直接吐出聽過的氣話，並不是真的討厭大人。",
+            "deepDive": [
+              "孩子頂嘴的當下，內心可能正在經歷「失去掌控感」的挫折，只是還不會禮貌地請求緩衝時間。",
+              "可以先觀察孩子是否特別容易在「轉換活動」（關電視、收玩具、出門、洗澡）時回嘴。",
+              "事前給予 3–5 分鐘的轉換預告，往往能減少一半以上的突然反彈。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "你怎麼敢這樣跟大人說話？再頂嘴就去罰站！",
+              "alternative": "說「你好煩」會讓我聽了有點受傷，不過我看得出來你好不想把城堡收起來。我們倒數兩分鐘，時間到就一起去洗手喔。"
+            },
+            {
+              "habitual": "每次叫你做什麼都意見一堆，講都講不聽！",
+              "alternative": "你現在正忙著把屋頂蓋好對嗎？我們可以把城堡先留在小桌上，吃完飯再繼續蓋，現在先去洗手好不好？"
+            }
+          ],
+          "familyActivity": {
+            "name": "好聽的話翻譯機小劇場",
+            "gradeLabel": "低年級（1–2 年級）",
+            "prep": "兩隻家裡的布偶或手偶（沒有也可用雙手扮演）",
+            "steps": [
+              "平時心情好時，讓布偶故意演一段「氣呼呼說你好煩」的誇張小劇。",
+              "請孩子當「翻譯小超人」，幫忙把布偶的話翻譯成「大家聽了都舒服的說法」。",
+              "輪流交換角色演一次，最後給彼此一個大大的擊掌。"
+            ],
+            "discussionQuestions": [
+              "布偶說哪一句話的時候，你聽起來覺得比較舒服？",
+              "如果下次大人講話太急讓你不開心，你可以怎麼告訴我？"
+            ],
+            "interactiveHint": "預留繪本對話小卡與角色扮演示範圖區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・低年級友善表達與傾聽相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "練習分辨傷人的氣話與清楚的請求句，學會用溫和語氣說出自己的需要。",
+            "schoolSkills": [
+              "辨識語氣帶給別人的感受",
+              "練習說出「請等我一下」等請求句",
+              "學習輪流聽對方把話說完"
+            ],
+            "homeExtension": "在轉換活動前先給視覺倒數預告，並多肯定孩子「剛才你有好好說」的瞬間。",
+            "relatedActivity": "搭配「好聽的話翻譯機小劇場」，在遊戲中累積替換句型的記憶。",
+            "videoMaterialId": "mat-ref-video-imsg",
+            "worksheetMaterialId": "mat-draft-dialogue-low"
+          },
+          "parentReminder": "整天忙下來還要接住孩子的氣話，真的很容易瞬間心累。大人偶爾也會語氣太急，願意事後輕聲說一句「剛才我也講太快了」，對孩子來說就是最溫暖的溝通示範。",
+          "helpGuide": {
+            "observableSigns": [
+              "孩子幾乎對所有日常提醒都出現強烈對立，伴隨頻繁摔物或攻擊行為。",
+              "大人覺得自己長期處於緊繃與內耗，親子之間很難有輕鬆相處時刻。"
+            ],
+            "whenToSeek": "若親子日常互動長期緊繃，可與班級導師了解孩子在團體中的合作情形，或撥打全國家庭教育諮詢專線 412-8185 與專業人員討論溝通調整方向。",
+            "safetyNote": "若家庭互動出現立即人身安全疑慮，請撥打 113 保護專線或 110。"
+          }
+        },
+        "mid": {
+          "story": "才剛提醒中年級的孩子書桌很亂、作業還沒寫，他立刻拉高音量反駁：「你又沒有看清楚，我剛剛明明已經寫完國語了！反正我做什麼你都不滿意！」大人覺得好心提醒卻被頂回來，委屈跟怒氣瞬間湧上來。",
+          "comicFrames": [
+            "格 1：大人看見桌上散落文具，順口念了一句還沒寫完",
+            "格 2：孩子覺得努力沒被看見，立刻拉高聲音反駁",
+            "格 3：大人先肯認他已完成的部分，再用「我訊息」說出在意點",
+            "格 4：雙方語氣放軟，一起確認剩下的作業安排"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先跳出「爭誰對誰錯」的拉扯",
+              "action": "暫停辯論細節，先回應孩子覺得被誤會的心情，讓雙方防禦立刻降溫。",
+              "say": "「原來你已經寫完國語了，我剛才沒先看清楚就急著念，讓你覺得被誤會對不對？」"
+            },
+            {
+              "title": "用「我訊息」穩穩說出尊重界線",
+              "action": "不貼標籤、不翻舊帳，只平靜表達大聲頂嘴讓自己不好受，以及希望怎麼對話。",
+              "say": "「你大聲喊的時候我會覺得有點受傷，也沒辦法專心聽你說；我們先把音量放小，我聽你講。」"
+            },
+            {
+              "title": "把焦點拉回接下來要做的事",
+              "action": "肯定已完成的部分後，邀請孩子自己說出剩下的安排。",
+              "say": "「國語已經完成很棒耶，剩下數學跟收拾書桌，你打算先處理哪一樣？」"
+            }
+          ],
+          "understanding": {
+            "summary": "三、四年級孩子開始非常在意「公平」與「我的努力有沒有被看見」。當大人的句子裡出現「你怎麼又……」「你每次都……」，孩子的大腦很容易自動啟動反擊模式。",
+            "deepDive": [
+              "這個階段的孩子正在練習表達不同立場，頂嘴有時候其實是「我也有自己的理由，希望你先聽我說完」的笨拙表達。",
+              "可以先觀察每次衝突前，是不是都從「急著糾正缺點」開場，而跳過了先肯定孩子已經做到的地方。",
+              "當大人示範不帶指責地說出感受（「我擔心……我覺得……」），孩子也更有機會學會用道理而不是音量溝通。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "講一句頂十句，現在翅膀硬了是不是？",
+              "alternative": "我聽得出來你覺得我剛才口氣太急、沒看見你寫完的部分。我想聽你說你的安排，但我也希望我們用平穩的聲音對話。"
+            },
+            {
+              "habitual": "你每次書桌都亂成這樣，講一百遍也沒用！",
+              "alternative": "我看見桌上堆了課本跟剪刀，我擔心等一下寫作業找不到東西。你寫完這科後，我們花五分鐘一起收好嗎？"
+            },
+            {
+              "habitual": "不要找藉口！大人講話就是聽話照做！",
+              "alternative": "我知道你有自己的想法，先把你的理由說給我聽，聽完之後我們一起看看怎麼兼顧你的想法跟時間約定。"
+            }
+          ],
+          "familyActivity": {
+            "name": "餐桌「我訊息」三段句接龍",
+            "gradeLabel": "中年級（3–4 年級）",
+            "prep": "無須特別道具，可在晚餐或點心時間進行 3–5 分鐘",
+            "steps": [
+              "大人先示範用「我看見……我覺得……我希望……」分享今天一件生活小事（例如覺得客廳很安靜很舒服，或有點累希望幫忙收碗）。",
+              "邀請孩子也用同樣三段句型說一件這週「希望大人調整」或「覺得很開心」的事。",
+              "彼此不立刻反駁，只先複述一次「我聽到你在意的是……」，練習被聽見的感覺。"
+            ],
+            "discussionQuestions": [
+              "當別人用「我訊息」跟你說話時，心裡的感覺跟被命令有什麼不一樣？",
+              "我們家可以約定哪一個「降溫暗號」，提醒彼此現在語氣太衝了？"
+            ],
+            "interactiveHint": "預留「我訊息」練習卡與影音示範區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・中年級同理傾聽與「我訊息」相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "練習區分「指責對方的你訊息」與「表達自身感受的我訊息」，學習換位思考。",
+            "schoolSkills": [
+              "描述客觀事實不貼標籤",
+              "清楚說出自己的感受與需求",
+              "聽完對方立場再回應"
+            ],
+            "homeExtension": "大人在日常生活中主動使用「我訊息」，孩子會在真實互動裡自然學會這套溝通工具。",
+            "relatedActivity": "搭配「餐桌我訊息三段句接龍」，把學校學的句型變成全家共用的溫柔暗號。",
+            "videoMaterialId": "mat-ref-video-imsg",
+            "worksheetMaterialId": "mat-draft-dialogue-mid"
+          },
+          "parentReminder": "被孩子頂嘴時，心裡覺得委屈或不受尊重是非常真實的感受。願意先停下來不硬碰硬，並不代表家長失去界線，而是你在用更成熟的方式守住親子信任。",
+          "helpGuide": {
+            "observableSigns": [
+              "親子對話幾乎每天演變成互相指責或情緒失控。",
+              "孩子同時在學校出現頻繁與師長或同學起口角的情形。"
+            ],
+            "whenToSeek": "若覺得溝通陷入僵局，歡迎聯繫學校輔導室預約親職晤談，或善用新北市家庭教育中心課程與 412-8185 諮詢專線。",
+            "safetyNote": "若衝突升級出現肢體危險或安全疑慮，請優先確保安全並撥打 113 或 110。"
+          }
+        },
+        "high": {
+          "story": "放學剛關心一句「今天小考還好嗎？手機不要滑太久」，高年級的孩子連頭都沒抬，皺著眉回了一句：「煩死了不要一直問，我自己會看時間啦！」說完轉身就想回房間關門。大人心裡既錯愕又受傷，覺得明明出於關心卻被當成敵人。",
+          "comicFrames": [
+            "格 1：大人一進門連問課業與手機，孩子露出防備神情",
+            "格 2：孩子語氣冷淡地頂回「不要一直問、我自己會管」",
+            "格 3：大人先收住情緒，誠實說出關心與尊重語氣的底線",
+            "格 4：飯後並肩散步聊天，孩子主動分享了今天在學校的煩惱"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先退半步，不追進房門硬碰硬",
+              "action": "高年級孩子在壓力大時最怕被步步緊逼，先停止連續追問，讓彼此都有體面的空間。",
+              "say": "「我聽出來你現在剛回來很累，不想被一直問。我先給你空間休息一下。」"
+            },
+            {
+              "title": "簡短且平靜地表達互相尊重的底線",
+              "action": "不情緒勒索（不說「我這麼辛苦你還這樣」），只誠實說出被兇的感受與期待的說法。",
+              "say": "「你可以告訴我『我晚一點再聊』，但用『煩死了』回我我也會難過，我們還是互相尊重好嗎？」"
+            },
+            {
+              "title": "改在「肩並肩」的輕鬆時刻重啟連結",
+              "action": "避開盤問式對話，在散步、搭車或喝飲料時輕鬆聊起他有興趣的話題。",
+              "say": "「等一下要不要一起去買杯飲料？不談考試，單純走一走透透氣。」"
+            }
+          ],
+          "understanding": {
+            "summary": "五、六年級孩子正站在青春期門檻，渴望證明「我已經能自己做決定」。大人的反覆叮嚀，有時候在他耳裡會被自動翻譯成「你不相信我管得好自己」。",
+            "deepDive": [
+              "高年級的頂嘴或冷淡，往往是一種「練習劃出心理自主界線」的訊號，並不代表他不再需要家人的愛。",
+              "可以先觀察他最近是否在學校面臨同儕評價、課業排名或外貌自信等壓力，回家只剩最後一點點耐心。",
+              "尊重他的隱私與節奏、把「單向提醒」改成「事前一起協商」，通常能讓孩子更願意主動打開房門找你聊。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "我關心你還有錯喔？你對同學態度有這麼差嗎？",
+              "alternative": "我剛才一連問了兩件事可能讓你覺得很有壓力。我很在意你，但如果你現在不想聊，可以直接說『讓我先靜一下』，我會尊重你。"
+            },
+            {
+              "habitual": "把門打開！在這個家不准關門！",
+              "alternative": "我知道你需要一點自己的空間冷靜，我不會隨便闖進去；等你準備好出來吃水果，我們再平心靜氣討論手機時間好嗎？"
+            },
+            {
+              "habitual": "你自己會管？每次還不是滑到忘記時間！",
+              "alternative": "我想試著相信你的規劃，只是看到太晚睡我真的會擔心。我們來約定一個你覺得合理、我也能放心的提醒方式好不好？"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「溝通使用說明書」交換",
+            "gradeLabel": "高年級（5–6 年級）",
+            "prep": "兩張小卡片或手機備忘錄",
+            "steps": [
+              "各自寫下 2 件「我最容易覺得不被尊重的說話方式」與 2 件「這樣提醒我會最願意配合的方式」。",
+              "像交換合作夥伴手冊一樣讀給對方聽，過程只發問澄清、不批評。",
+              "選出彼此最在意的一條放進本週家庭默契中，一週後看看衝突有沒有減少。"
+            ],
+            "discussionQuestions": [
+              "剛才聽到對方寫的項目時，有沒有哪一點其實出乎你意料？",
+              "當我們其中一方不小心踩到地雷時，可以用什麼幽默或溫和的方式喊停？"
+            ],
+            "interactiveHint": "預留高年級親子溝通協商單與影音討論區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級尊重界線與雙向溝通相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "在堅持自我想法與尊重他人感受之間取得平衡，練習成熟協商與關係修復。",
+            "schoolSkills": [
+              "覺察語氣與非語言訊號的影響",
+              "用尊重方式表達拒絕或不同意見",
+              "練習為共同約定負責"
+            ],
+            "homeExtension": "把家庭規則從「大人宣布」升級為「共同討論與檢核」，讓孩子在家裡練出真實的溝通成熟度。",
+            "relatedActivity": "搭配「溝通使用說明書交換」，建立高年級最需要的尊重與信任感。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-dialogue-high"
+          },
+          "parentReminder": "面對高年級孩子突然豎起的刺，覺得失落、委屈是很正常的事。記得他之所以敢在家裡展現脆弱與脾氣，往往因為心底深處知道你是他最安全的靠山。",
+          "helpGuide": {
+            "observableSigns": [
+              "親子長期處於冷戰或高度敵對，完全無法就基本生活安全溝通。",
+              "孩子同時出現嚴重情緒低落、睡眠混亂或拒學訊號。"
+            ],
+            "whenToSeek": "若覺得彼此卡住太久，可先由大人單獨聯繫學校輔導室或撥打 412-8185 家庭教育諮詢專線，找專業人員一起梳理對話切入點。",
+            "safetyNote": "若涉及立即人身安全或緊急危機，請撥打 110、119 或 113 保護專線。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg",
+        "mat-draft-dialogue-low",
+        "mat-draft-dialogue-mid",
+        "mat-draft-dialogue-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "homework-meltdown",
+          "prompt": "大多是在寫功課或催促時開始頂嘴"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "聽到頂嘴我也常常忍不住回吼"
+        },
+        {
+          "scenarioId": "crying-tantrum",
+          "prompt": "頂嘴吵起來後孩子就情緒失控大哭"
+        }
+      ],
+      "hasEightBlocks": true
+    },
+    {
+      "id": "school-dont-know",
+      "title": "問孩子學校的事情都說不知道",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "safe-bay",
+        "friendship-harbor"
+      ],
+      "keywords": [
+        "不知道",
+        "還好",
+        "沒事",
+        "不愛講學校的事",
+        "問不出話"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）把「今天在學校好不好」的考題式提問，換成具體輕鬆的選擇題或先分享大人自己的一天。",
+      "generalGuide": {
+        "overview": "「今天過得怎樣」對孩子來說範圍太大，放學大腦已經疲憊，最省力的回答就是「不知道／還好」。換成具體小問題，或先聊聊大人今天發生的趣事，更容易打開話匣子。",
+        "gradeDifferences": {
+          "low": "低年級：問具體畫面（例如「今天營養午餐哪一道最好吃？下課跟誰玩？」）。",
+          "mid": "中年級：善用二選一或「今天最開心與最無聊的一件事」，避免聽起來像抽考。",
+          "high": "高年級：先給予休息緩衝，在散步、搭車或睡前自然聊起共同興趣，不急著追問細節。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-comm"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "withdrawn-quiet",
+          "prompt": "擔心孩子是不是在學校遇到困擾才變得沉默"
+        },
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "怕孩子其實在學校沒有朋友不好意思說"
+        }
+      ]
+    },
+    {
+      "id": "impatient-lecturing",
+      "title": "一講道理孩子就不耐煩",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "calm-station",
+        "parent-energy"
+      ],
+      "keywords": [
+        "講道理",
+        "說教",
+        "不耐煩",
+        "聽不進去",
+        "左耳進右耳出"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）先連結感受再談事情，把長篇大道理縮短成 30 秒重點與好奇提問。",
+      "generalGuide": {
+        "overview": "當孩子覺得大人又要開始長篇大論時，耳朵會自動關起來。先說一句同理，再把重點濃縮成 1–2 句，並把麥克風交給孩子問「你覺得怎麼辦比較好」。",
+        "gradeDifferences": {
+          "low": "低年級：一次只說一個重點，搭配故事或繪本比抽象大道理更容易吸收。",
+          "mid": "中年級：少用「早就跟你說過」，改問「這件事如果重來一次，你想調整哪一步？」。",
+          "high": "高年級：尊重孩子的思考能力，把單向說教換成交換意見的討論。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "talking-back",
+          "prompt": "越講道理孩子越容易回嘴反彈"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "看到孩子不耐煩我也忍不住提高音量"
+        }
+      ]
+    },
+    {
+      "id": "rule-disagreement",
+      "title": "家長和孩子對生活規則有不同意見",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "parent-energy",
+        "calm-station"
+      ],
+      "keywords": [
+        "規則",
+        "約定",
+        "生活習慣",
+        "意見不同",
+        "不配合",
+        "手機時間",
+        "睡覺時間"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）區分「安全底線（不可妥協）」與「可討論區（一起協商）」，建立讓雙方都願意遵守的家庭約定。",
+      "generalGuide": {
+        "overview": "規則如果是單方面規定，孩子容易只看到限制；如果邀請孩子一起討論「為什麼需要這個規則、怎麼執行最合理」，配合度會高出許多。",
+        "gradeDifferences": {
+          "low": "低年級：規則簡單明確（最多 3 條），並以正面說法呈現。",
+          "mid": "中年級：召開簡短家庭會議，把雙方的需要寫下來一起簽名約定。",
+          "high": "高年級：給予試行與定期檢討的彈性，讓孩子在負責任中換取更多自主權。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-dialogue-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "screen-time-explosion",
+          "prompt": "最常起爭議的是手機或平板規則"
+        },
+        {
+          "scenarioId": "talking-back",
+          "prompt": "討論規則時總是演變成吵架頂嘴"
+        }
+      ]
+    },
+    {
+      "id": "reconcile-after-fight",
+      "title": "吵架後不知道如何和好",
+      "primaryIsland": "dialogue-studio",
+      "relatedIslands": [
+        "parent-energy",
+        "calm-station"
+      ],
+      "keywords": [
+        "和好",
+        "修復",
+        "冷戰",
+        "道歉",
+        "吵架後",
+        "關係修復"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）親子吵架不可怕，重要的是吵完後的修復——由大人先示範溫和破冰，教孩子關係是可以修補的。",
+      "generalGuide": {
+        "overview": "完美的父母不是從不生氣，而是願意在失控後修復關係。簡短說出「剛才我太急了，對不起，我還是很愛你」，能為孩子示範最珍貴的情感修復能力。",
+        "gradeDifferences": {
+          "low": "低年級：一個擁抱加上溫柔說明「剛才媽媽聲音太大聲嚇到你了」，孩子很快能重拾安全感。",
+          "mid": "中年級：彼此說出剛才各自難過的地方，約定下次衝突時的暫停方式。",
+          "high": "高年級：可先透過紙條、訊息或一杯飲料自然遞出橄欖枝，不強迫立刻長談。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-comm"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "guilt-after-anger",
+          "prompt": "罵完孩子後我心裡其實充滿自責"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "想練習下次別再那麼快吼出來"
+        }
+      ]
+    },
+    {
+      "id": "no-one-to-play",
+      "title": "孩子說沒有人要跟他玩",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "safe-bay",
+        "courage-island"
+      ],
+      "keywords": [
+        "交不到朋友",
+        "沒朋友",
+        "沒人跟我玩",
+        "孤單",
+        "下課一個人",
+        "被拒絕",
+        "同儕"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "聽到孩子落寞說「大家都不要跟我玩」時，先接住孤單與受傷，再用好奇提問釐清狀況、陪他演練加入團體的方法。",
+      "generalGuide": {
+        "overview": "孩子說沒人跟他玩時，家長最容易心疼而急著怪同學或急著檢討孩子。先給他滿滿的同理與安全感，再一起分辨是「一時誤會、不知道怎麼加入，還是長期被排擠」。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：友誼變動快，適合透過故事與玩偶練習「我可以一起玩嗎？」與輪流技巧。",
+          "mid": "中年級（3–4）：開始形成小團體，陪孩子釐清誤會並拓展多元交友圈（社團、不同興趣夥伴）。",
+          "high": "高年級（5–6）：重視歸屬與自我價值，陪孩子區分「暫時落單」與「關係排擠」，穩住自信並確認支持網絡。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "放學牽著孩子走出校門，他低著頭小聲說：「今天下課同學都不要跟我玩，他們說人數滿了，我都只能自己一個人坐在走廊。」大人聽了心裡一陣心疼，既想幫他出頭，又擔心是不是孩子在學校受了委屈。",
+          "comicFrames": [
+            "格 1：下課鐘響，孩子看著幾位同學聚在一起玩鬼抓人",
+            "格 2：鼓起勇氣靠近卻被說滿了，失落地走回座位",
+            "格 3：放學後大人先緊緊擁抱，傾聽而不急著怪任何人",
+            "格 4：在家用玩偶演練加入遊戲的小句子與下課備案"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先張開雙手接住孤單與失落",
+              "action": "不急著追問「是不是你做錯什麼」也先不罵同學，先給孩子一個安心的擁抱。",
+              "say": "「想一起玩卻被說滿了，一個人坐著心裡一定覺得好孤單、好難過對不對？先讓我抱一下。」"
+            },
+            {
+              "title": "用溫和好奇拼湊下課現場",
+              "action": "問具體的小問題，幫低年級孩子釐清是遊戲剛好額滿、不知道怎麼開口，還是有衝突。",
+              "say": "「可以跟我說說當時大家在玩什麼遊戲嗎？你是怎麼走過去問他們的呢？」"
+            },
+            {
+              "title": "一起想好明天的「加入句＋備案」",
+              "action": "教一句簡單有禮貌的開場白，再一起想好如果剛好沒玩到可以做什麼，讓孩子心裡有底。",
+              "say": "「明天可以試著笑笑問『下一輪可以加我嗎？』，如果真的滿了，你也可以去圖書角找別的同學喔。」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子剛學習在團體中互動，有時候只是還不熟悉怎麼加入正在進行的遊戲；被拒絕一次，心裡的失落很容易讓他們覺得「永遠都沒有人要跟我玩」。",
+            "deepDive": [
+              "小一、小二的友誼變動很快，今天這一節下課沒玩在一起，明天可能又手牽手去操場。",
+              "可以先觀察這種情況是偶爾一兩天，還是持續一兩週都固定獨自一人。",
+              "大人保持冷靜與信任，能幫助孩子明白「一時沒加入成功」不代表「我是不受歡迎的小孩」。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "怎麼可能沒人跟你玩？是不是你自己太霸道不借別人東西？",
+              "alternative": "一個人看著大家玩心裡真的會酸酸的。你願意跟我說說剛才發生了什麼事嗎？我們一起想想明天怎麼試試看。"
+            },
+            {
+              "habitual": "他們不跟你玩算了，下課就自己看書不要理他們！",
+              "alternative": "被說人數滿了好可惜喔！你想交朋友是很棒的事，我們在家先練習怎麼開口問，也一起想兩個好玩的下課備案好嗎？"
+            }
+          ],
+          "familyActivity": {
+            "name": "玩偶交友魔術句小劇場",
+            "gradeLabel": "低年級（1–2 年級）",
+            "prep": "2–3 隻小玩偶或積木人偶",
+            "steps": [
+              "用兩隻玩偶演正在玩傳接球，請孩子拿第三隻玩偶練習先觀察 5 秒、再微笑說「你們玩得好有趣，下一輪可以加我嗎？」。",
+              "也刻意演一次「對方說這輪先滿了」，陪孩子練習說「好喔，那我等一下再來，我先去玩別的」。",
+              "最後互相稱讚勇氣，讓孩子體會被拒絕也可以不難過太久。"
+            ],
+            "discussionQuestions": [
+              "你覺得哪一句開場白聽起來最友善？",
+              "如果這節下課剛好沒玩到，還有哪兩件讓你開心的事可以做？"
+            ],
+            "interactiveHint": "預留低年級友善交友圖卡與故事影片區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・低年級友善互動與輪流分享相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "學習主動打招呼、禮貌邀請加入遊戲，以及輪流與分享的基本人際技巧。",
+            "schoolSkills": [
+              "觀察他人表情與遊戲規則",
+              "用微笑與禮貌短句邀請互動",
+              "面對暫時被拒絕時安撫自己"
+            ],
+            "homeExtension": "週末在公園或社區遊戲場時，在旁適度鼓勵孩子使用練習過的開場白，累積真實成功經驗。",
+            "relatedActivity": "搭配「玩偶交友魔術句小劇場」，把課堂所學變成開得了口的真實語句。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-friendship-low"
+          },
+          "parentReminder": "聽到孩子說沒人跟他玩，幾乎所有照顧者的心都會揪在一起。你願意先停下來陪他傾聽與演練，而不是急著替他焦慮，正是給孩子最踏實的人際底氣。",
+          "helpGuide": {
+            "observableSigns": [
+              "連續兩週以上幾乎每天獨自一人，且孩子顯得明顯難過或退縮。",
+              "伴隨被取笑、推打、東西莫名不見或早上哭著不想上學。"
+            ],
+            "whenToSeek": "建議溫和聯繫班級導師了解孩子下課與分組時的互動狀況，請老師自然協助搭橋；若有持續排擠疑慮，可同步與學校輔導室討論。",
+            "safetyNote": "若發現孩子遭受嚴重暴力或有立即人身安全疑慮，請立刻通知校方並視需要撥打 113 或 110。"
+          }
+        },
+        "mid": {
+          "story": "回家後孩子悶悶不樂地丟下書包說：「原本最好的朋友今天跑去跟別組玩，下課也沒叫我，我覺得班上根本沒有人要跟我玩。」大人聽了很心疼，卻又不知道該不該私下聯絡老師或對方家長。",
+          "comicFrames": [
+            "格 1：原本常一起走的好朋友今天和另一群同學有說有笑",
+            "格 2：孩子站在不遠處覺得被丟下，心裡酸酸的",
+            "格 3：大人先同理失落感，用開放提問幫他釐清是否為誤會",
+            "格 4：一起畫出「我的多元交友地圖」，練習主動澄清與拓展夥伴"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先同理被好朋友忽略的刺痛感",
+              "action": "不急著評斷那個朋友好不好，先把空間留給孩子說完心裡的委屈。",
+              "say": "「平常最要好的朋友突然沒找你，心裡一定刺刺的、覺得被丟下了對不對？」"
+            },
+            {
+              "title": "陪孩子換個角度看看有沒有誤會",
+              "action": "用好奇語氣陪孩子整理前因後果，分辨是一時玩不同遊戲、小誤會，還是刻意疏遠。",
+              "say": "「這兩天你們之間有發生什麼小爭執嗎？還是他們剛好在玩你平常不太玩的球賽？」"
+            },
+            {
+              "title": "一起發想 2–3 個明天可以試的做法",
+              "action": "不替孩子出面理論，而是陪他討論「主動溫和問問看」與「找其他合拍同學」的選項。",
+              "say": "「明天你想試著主動問他一下，還是也順便找社團或坐旁邊的同學聊聊看？」"
+            }
+          ],
+          "understanding": {
+            "summary": "三、四年級孩子開始出現固定的小團體與「最好朋友」概念，對被忽略特別敏感。這時候陪他看見友誼可以流動、也不只限於單一對象，能大大降低人際焦慮。",
+            "deepDive": [
+              "中年級孩子常把「今天他跟別人玩」解讀成「他不要我這個朋友了」，容易因猜測而先冷戰或退縮。",
+              "可以先觀察這是一次性的互動變化，還是存在持續性的故意排除或嘲笑。",
+              "大人太早直接介入質問對方家長，有時候反而會讓孩子在班上更尷尬；先幫孩子長出澄清與求助的能力更重要。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "他那麼現實就不要跟他玩了，少一個朋友又怎樣！",
+              "alternative": "你很珍惜這段友誼，所以今天被忽略才會這麼難過。你想先了解他為什麼沒揪你，還是先讓自己冷靜一下再決定？"
+            },
+            {
+              "habitual": "你平常就太害羞了，要主動一點別人才會找你啊！",
+              "alternative": "走過去問別人其實本來就需要一點勇氣。我們來一起想一句最自然、不尷尬的開場白，明天當作小實驗試試看？"
+            }
+          ],
+          "familyActivity": {
+            "name": "畫一張「我的多元朋友星系」",
+            "gradeLabel": "中年級（3–4 年級）",
+            "prep": "一張白紙、彩色筆",
+            "steps": [
+              "在紙中央畫上孩子自己，周圍畫出不同軌道：班上聊得來的、社團／補習班的、親戚或鄰居夥伴。",
+              "一起看看原來「喜歡打球的朋友」跟「喜歡畫畫的朋友」可以是不同人，不需要全押在同一個人身上。",
+              "挑出一位「平常覺得很友善、但還沒深聊過」的同學，想想下週可以跟他聊什麼共同話題。"
+            ],
+            "discussionQuestions": [
+              "你覺得一個讓人相處起來舒服的好朋友，通常有哪些特質？",
+              "如果好朋友今天想玩別的遊戲，你會怎麼照顧自己的心情？"
+            ],
+            "interactiveHint": "預留人際星系圖學習單與情境引導區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・中年級同理心與同儕衝突處理相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "練習站在他人立場思考、釐清人際誤會，並學會多種溫和面對同儕變化的方式。",
+            "schoolSkills": [
+              "區分事實與內心猜測",
+              "練習用溫和語氣向朋友澄清感受",
+              "建立多元且有彈性的交友圈"
+            ],
+            "homeExtension": "多肯定孩子在日常中展現的貼心與友善特質，讓他相信自己本來就是值得被喜歡的人。",
+            "relatedActivity": "搭配「我的多元朋友星系」，幫助孩子打破「只能依附一個好朋友」的壓力。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-friendship-mid"
+          },
+          "parentReminder": "看著孩子經歷友誼波動，大人常比孩子還心疼。你穩穩地站在身後當他的燈塔，不替他急著捲起風浪，就是陪他長出人際韌性最好的方式。",
+          "helpGuide": {
+            "observableSigns": [
+              "出現長期被刻意孤立、被起難聽綽號、物品受損或多人聯合排擠。",
+              "孩子開始抗拒上學、經常喊肚子痛或明顯失去笑容。"
+            ],
+            "whenToSeek": "請冷靜記錄事件時間、人物與具體經過，主動聯繫班級導師與學校輔導室，共同評估與協助保護孩子。",
+            "safetyNote": "若涉及校園霸凌、肢體傷害或立即安全疑慮，請立即通報學校並視需要撥打 113 或 110。"
+          }
+        },
+        "high": {
+          "story": "五、六年級的孩子最近回家比平常安靜，晚餐後終於小聲透露：「分組的時候大家很快都找好人了，每次都剩我不知道要去哪一組，我覺得自己好像融不進班上。」說完趕緊補一句「其實也沒關係啦」，眼眶卻微微泛紅。",
+          "comicFrames": [
+            "格 1：教室分組時同學迅速圍成小圈，孩子拿著課本有些不知所措",
+            "格 2：回家努力裝作沒事，最後在安心時刻輕輕說出孤單",
+            "格 3：大人先感謝他願意信任分享，不急著給建議或否定感受",
+            "格 4：並肩討論如何守住自我價值，找到讓自己舒服的歸屬與支持"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先感謝孩子願意把脆弱說出來",
+              "action": "高年級孩子很怕被覺得「沒人緣、很丟臉」，先肯定他願意信任你說出口。",
+              "say": "「謝謝你願意告訴我這件事，分組時覺得落單真的會讓人心裡很孤單，你願意說出來很不容易。」"
+            },
+            {
+              "title": "把「暫時落單」和「個人價值」分開",
+              "action": "不否定他的難過，也溫柔提醒：找不到同頻小圈圈，不代表他不夠好。",
+              "say": "「班上小圈圈本來就會變來變去，一時沒找到頻率相同的夥伴，不代表你這個人不值得被喜歡。」"
+            },
+            {
+              "title": "確認是否安全，並尊重孩子的步調討論下一步",
+              "action": "溫和確認有沒有被嘲笑或網路群組排擠，並詢問他希望大人怎麼陪伴。",
+              "say": "「除了分組尷尬，有沒有人對你說不友善的話或群組排擠？你希望我先聽你說，還是需要一起想想怎麼跟導師聊聊？」"
+            }
+          ],
+          "understanding": {
+            "summary": "高年級孩子把同儕認同看得非常重，表面說「沒關係、不在乎」，有時候只是為了保護自尊。此時最需要的是不評價的傾聽，以及「你不用委屈討好才能被接受」的價值支撐。",
+            "deepDive": [
+              "五、六年級的人際關係常牽涉網路群組、共同興趣與小團體認同，動態比低中年級細膩得多。",
+              "可以先觀察孩子的孤單感是「慢熟還沒找到合拍夥伴」，還是「遭遇關係排擠或網路冷暴力」。",
+              "未經孩子商量就直接衝去跟老師或同學理論，可能讓高年級孩子更不敢說真話；先取得共識再合作，才能同時守護安全與信任。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "你不要整天悶著頭，多去迎合大家聊流行話題啊！",
+              "alternative": "硬要聊自己沒興趣的話題其實很消耗力氣。你不需要勉強改變自己去討好所有人，我們可以一起看看有沒有一兩位步調相近、相處起來舒服的同學？"
+            },
+            {
+              "habitual": "快畢業了忍一下就過去了，不要想那麼多！",
+              "alternative": "每天都要待在教室好幾個小時，覺得格格不入真的會很累。雖然快畢業了，但你現在的感受還是很重要，我們一起想辦法讓這段時間舒服一點。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「舒服關係檢核」小對話",
+            "gradeLabel": "高年級（5–6 年級）",
+            "prep": "散步或喝飲料的輕鬆片刻",
+            "steps": [
+              "和孩子聊聊「什麼樣的相處讓你覺得很放鬆、可以做自己？」以及「什麼樣的互動會讓你很消耗？」。",
+              "大人也可以真誠分享一個自己求學或工作時，曾經短暫落單、後來找到合拍朋友的經驗。",
+              "一起想一個「能讓孩子展現興趣、認識校內外新夥伴」的小舞台（社團、運動、創作）。"
+            ],
+            "discussionQuestions": [
+              "如果一段友誼需要一直委屈自己才能維持，你會怎麼看待它？",
+              "當你在學校覺得孤單時，回家做哪一件事最能幫自己補充能量？"
+            ],
+            "interactiveHint": "預留高年級人際界線與安心求助卡展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級自我價值與人際界線相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "建立穩定自我價值、分辨健康與不健康的同儕互動，並練習安全求助與界線保護。",
+            "schoolSkills": [
+              "區分他人評價與自我價值",
+              "辨識關係排擠與網路不友善互動",
+              "善用信任的大人與輔導資源"
+            ],
+            "homeExtension": "家裡穩定且不評價的接納，能讓孩子更有底氣拒絕不舒服的同儕壓力。",
+            "relatedActivity": "搭配「舒服關係檢核小對話」，陪孩子練出健康擇友與自我保護眼光。",
+            "videoMaterialId": "mat-ref-video-imsg",
+            "worksheetMaterialId": "mat-draft-friendship-high"
+          },
+          "parentReminder": "陪高年級孩子面對孤單時，大人常會覺得無力——因為我們無法替他交朋友。但請相信，你願意不急著說教、安穩接住他，已經給了他走過這段低潮最重要的力量。",
+          "helpGuide": {
+            "observableSigns": [
+              "明顯出現關係排擠、網路群組嘲諷截圖或被刻意孤立。",
+              "孩子持續情緒低落、自我貶低、失眠或抗拒上學。"
+            ],
+            "whenToSeek": "請保存相關網路截圖或事件紀錄，尊重孩子感受的同時明確傳達安全第一，並主動與班級導師及學校輔導室合作處理。",
+            "safetyNote": "若涉及霸凌威脅、自傷風險或立即人身危險，請立刻聯繫校方並撥打 110、113 或 1925 尋求協助。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-comm",
+        "mat-draft-friendship-low",
+        "mat-draft-friendship-mid",
+        "mat-draft-friendship-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "孩子因為擔心交不到朋友而不想去上學"
+        },
+        {
+          "scenarioId": "teased-excluded",
+          "prompt": "感覺不只是沒玩在一起，而是被同學排擠或取笑"
+        },
+        {
+          "scenarioId": "losing-game",
+          "prompt": "有時是因為玩遊戲太在意輸贏和同學起衝突"
+        }
+      ],
+      "hasEightBlocks": true
+    },
+    {
+      "id": "friend-fight",
+      "title": "孩子和好朋友吵架了",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "dialogue-studio",
+        "calm-station"
+      ],
+      "keywords": [
+        "吵架",
+        "好朋友",
+        "絕交",
+        "誤會",
+        "和好",
+        "同儕衝突"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）陪孩子整理衝突經過、看見雙方的立場，並練習如何道歉、表達界線或自然和好。",
+      "generalGuide": {
+        "overview": "和好朋友吵架是學習人際修復的重要練習。先聽完孩子的委屈，再溫和引導他思考「對方的角度」與「我想怎麼跟他說」。",
+        "gradeDifferences": {
+          "low": "低年級：練習說「剛才我太急了」或「我們可以再一起玩嗎？」。",
+          "mid": "中年級：練習用「我訊息」向朋友表達不舒服的地方，避免只用冷戰處理。",
+          "high": "高年級：思考這段友誼是否彼此尊重，練習成熟溝通或保持健康距離。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-friendship-mid"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "吵完架後覺得沒有人要跟他玩"
+        },
+        {
+          "scenarioId": "reconcile-after-fight",
+          "prompt": "也想練習怎麼在吵架後好好和好"
+        }
+      ]
+    },
+    {
+      "id": "teased-excluded",
+      "title": "孩子被同學取笑或排擠",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "safe-bay",
+        "courage-island"
+      ],
+      "keywords": [
+        "取笑",
+        "綽號",
+        "排擠",
+        "霸凌",
+        "孤立",
+        "嘲笑",
+        "欺負"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）第一時間讓孩子知道「被取笑不是你的錯」，冷靜紀錄具體經過並與學校親師合作保護孩子。",
+      "generalGuide": {
+        "overview": "面對取笑或排擠，首要原則是「不檢討受害者」，給孩子安全感與清楚的求助步驟；若屬於持續性、重複性的不友善對待，務必保留紀錄並主動聯繫班級導師與學校輔導室。",
+        "gradeDifferences": {
+          "low": "低年級：教孩子清楚大聲說「我不喜歡你這樣叫我」，並立刻告訴老師。",
+          "mid": "中年級：區分無心玩笑與持續惡意，協助整理事件時間、人物與經過以便親師溝通。",
+          "high": "高年級：尊重孩子的擔心，共同擬定安全求助計畫，不讓孩子獨自承擔。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-friendship-mid",
+        "mat-draft-friendship-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "孩子回到家說沒人願意跟他一組"
+        },
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "因為害怕被笑而抗拒去學校"
+        }
+      ]
+    },
+    {
+      "id": "bossy-with-peers",
+      "title": "孩子總是要別人聽他的",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "calm-station",
+        "courage-island"
+      ],
+      "keywords": [
+        "控制",
+        "霸道",
+        "要別人聽他的",
+        "輸不起",
+        "輪流",
+        "主導",
+        "不配合"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）看見孩子「想掌控規則」背後的焦慮與怕輸，在日常互動中練習輪流當隊長與傾聽別人點子。",
+      "generalGuide": {
+        "overview": "總想當老大、要求大家都照自己規則走的孩子，內心常隱藏著對失控或失敗的不安。肯定他的領導熱忱，同時練習「好的隊長也會聽隊友的想法」。",
+        "gradeDifferences": {
+          "low": "低年級：在家玩桌遊或角色扮演時練習「輪流當決定者」。",
+          "mid": "中年級：討論如果每個人都堅持己見遊戲會怎麼樣，練習妥協與多數決。",
+          "high": "高年級：引導覺察「影響力來自尊重而非命令」，練習團體分工。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-friendship-low"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "losing-game",
+          "prompt": "孩子同時也很在意遊戲輸贏、輸不起"
+        },
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "擔心這樣下去同學會漸漸不想跟他玩"
+        }
+      ]
+    },
+    {
+      "id": "hard-to-say-no",
+      "title": "孩子不懂得拒絕別人",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "courage-island",
+        "safe-bay"
+      ],
+      "keywords": [
+        "不會拒絕",
+        "討好",
+        "委屈",
+        "不敢說不",
+        "界線",
+        "答應別人"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）讓孩子知道「說不」不會讓他失去真正的朋友，在家裡先練習安全地表達自己的不同想法。",
+      "generalGuide": {
+        "overview": "不敢拒絕別人的孩子常擔心「如果說不要，對方就會生氣或不跟我玩」。從家裡開始尊重孩子合理的「不要」，能幫他長出說界線的勇氣。",
+        "gradeDifferences": {
+          "low": "低年級：練習溫和堅定的短句「我現在不想借，等我玩完再輪你」。",
+          "mid": "中年級：區分「幫忙朋友」與「委屈自己」，演練禮貌婉拒的方法。",
+          "high": "高年級：練習面對同儕壓力時守住底線，辨識健康的互動關係。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-friendship-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "太害怕沒朋友而一直委屈配合同學"
+        },
+        {
+          "scenarioId": "online-group-boundary",
+          "prompt": "在班級群組裡也不敢拒絕不合理的要求"
+        }
+      ]
+    },
+    {
+      "id": "online-group-boundary",
+      "title": "網路聊天、班級群組與人際界線",
+      "primaryIsland": "friendship-harbor",
+      "relatedIslands": [
+        "dialogue-studio",
+        "safe-bay"
+      ],
+      "keywords": [
+        "網路",
+        "班級群組",
+        "LINE",
+        "已讀不回",
+        "踢出群組",
+        "網路交友",
+        "訊息焦慮",
+        "3C"
+      ],
+      "applicableGrades": [
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材・適用中高年級）協助孩子處理文字誤會、已讀不回焦慮與群組界線，建立安全求助習慣。",
+      "generalGuide": {
+        "overview": "純文字聊天少了表情與語氣，非常容易引發誤解與焦慮。陪孩子建立「不即時回覆沒關係、不在情緒上頭時打字、遇到不舒服訊息立刻留存並找大人討論」的安全守則。",
+        "gradeDifferences": {
+          "mid": "中年級（3–4）：初次接觸班級或遊戲聊天室，需要家長一起認識網路禮儀與隱私保護。",
+          "high": "高年級（5–6）：面對群組互動與已讀壓力，重點在練習數位界線、不跟風轉傳與信任求助。"
+        }
+      },
+      "notApplicableFallback": {
+        "low": "低年級孩子通常尚未獨立使用班級通訊群組，建議優先從面對面的交友表達與日常界線開始練習喔！",
+        "recommendedForLow": [
+          "no-one-to-play",
+          "hard-to-say-no"
+        ]
+      },
+      "materialIds": [
+        "mat-draft-friendship-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "teased-excluded",
+          "prompt": "群組裡出現排擠或取笑同學的狀況"
+        },
+        {
+          "scenarioId": "screen-time-explosion",
+          "prompt": "同時也在煩惱手機使用時間的約定"
+        }
+      ]
+    },
+    {
+      "id": "losing-game",
+      "title": "孩子輸了遊戲就非常生氣",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "calm-station",
+        "friendship-harbor"
+      ],
+      "keywords": [
+        "輸不起",
+        "怕輸",
+        "不能接受失敗",
+        "輸了就生氣",
+        "比賽輸了",
+        "挫折",
+        "得失心",
+        "桌遊翻桌"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "孩子玩桌遊、比賽或體育活動一輸就翻臉大哭或怪別人時，先幫情緒降溫，再陪他把「輸贏」轉化成「再試一次的能力」。",
+      "generalGuide": {
+        "overview": "「輸不起」的背後，往往藏著「輸了就代表我很爛／大家會笑我」的擔心。不要急著說「玩遊戲而已幹嘛生氣」，也不要總是故意讓孩子贏；陪他經歷「輸了很難過，但我撐得過去」，才是建立挫折容忍力的關鍵。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：事前先約定遊戲規則與「輸了可以做什麼」，輸了先同理再鼓勵玩下一局。",
+          "mid": "中年級（3–4）：開始重視能力與同儕眼光，引導從「怪運氣／怪別人」轉向「下次可以換什麼策略」。",
+          "high": "高年級（5–6）：將輸贏與自我價值脫鉤，練習欣賞對手優點並以成長型思維檢視過程。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "週末全家開開心心玩大富翁，才落後兩步，低年級的孩子眼淚突然掉下來，伸手把棋盤上的棋子全部推倒大喊：「你們都作弊！我不要玩了！」原本溫馨的親子時間瞬間變調，大人既無奈又擔心他以後在學校輸不起。",
+          "comicFrames": [
+            "格 1：全家圍著桌遊笑嘻嘻地擲骰子",
+            "格 2：孩子抽到退後三格，眼眶一紅把棋子推倒",
+            "格 3：大人先平靜收好棋子，擁抱並接住不甘心的感覺",
+            "格 4：平靜後約定好玩家口訣，重新享受一起玩的樂趣"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先收好棋盤，穩穩守住不推東西的界線",
+              "action": "不笑孩子愛哭，也不立刻為了安撫而偷偷放水讓他贏，先平靜把現場整理好。",
+              "say": "「差一點點就贏了，心裡一定超不甘心對不對？輸了可以難過，但我們不把棋子掃到地上。」"
+            },
+            {
+              "title": "陪身體降溫 1 分鐘再決定要不要繼續",
+              "action": "帶孩子做三次吹泡泡深呼吸或抱抱大抱枕，等眼淚停下來。",
+              "say": "「我們先抱一下把胸口熱熱的氣吹出來，等一下再決定要休息還是再玩一局。」"
+            },
+            {
+              "title": "大人大方示範「輸了也可以笑笑說好可惜」",
+              "action": "平時大人輸掉時，刻意演給孩子看如何優雅面對落敗並稱讚對手。",
+              "say": "「你看上次我輸給你時也好可惜喔，不過我還是拍拍手說再來一局，你也可以慢慢練！」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子常把「贏」和「我很棒、大家喜歡我」畫上等號。輸掉的那一刻，對他們來說不只是遊戲結束，還帶著一股很真實的羞愧與委屈。",
+            "deepDive": [
+              "有時候為了避免孩子哭鬧而每次故意讓他贏，反而會讓他更沒機會練習「輸了其實沒那麼可怕」。",
+              "可以先觀察孩子是不是在累了、或是規則太複雜的競爭遊戲裡特別容易崩潰。",
+              "從規則簡單、或全家合作對抗關卡的桌遊開始，能幫低年級孩子在安全氛圍裡慢慢練出挫折耐受力。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "玩個遊戲而已輸不起，以後誰敢跟你玩！",
+              "alternative": "那麼想贏卻抽到倒退卡真的會超氣的！輸掉覺得難過很正常，等呼吸平靜下來，我們一起撿好棋子再看要不要挑戰下一局。"
+            },
+            {
+              "habitual": "好啦好啦重擲一次，這局算你贏不要哭了！",
+              "alternative": "我知道你很想贏，不過規則大家都要一樣才好玩喔。這一局雖然沒贏，但你剛剛算步數超專心的，下一局我們再來試試看！"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「好玩家口訣」合作桌遊練習",
+            "gradeLabel": "低年級（1–2 年級）",
+            "prep": "任一款簡單猜拳、撲克牌或合作型桌遊",
+            "steps": [
+              "開始前先一起唸一遍「好玩家口訣」：贏了說「謝謝你陪我玩」，輸了說「好可惜，我還想再試一次」。",
+              "玩 1–2 局短遊戲，大人輪流示範輸掉時如何深呼吸並說出口訣。",
+              "結束時特別肯定孩子「遵守規則」與「輸了仍願意收好玩具」的勇敢表現。"
+            ],
+            "discussionQuestions": [
+              "你覺得輸的時候說哪一句話，心裡會覺得比較不難過？",
+              "除了贏之外，剛才玩遊戲還有哪一個地方讓你覺得很好玩？"
+            ],
+            "interactiveHint": "預留合作遊戲建議清單與好玩家圖卡區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・低年級面對挫折與情緒調節相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "認識輸掉時的生氣與失落感受，學習在規則下安全表達挫折並願意再次嘗試。",
+            "schoolSkills": [
+              "辨識不甘心與生氣的感覺",
+              "練習遵守團體遊戲規則",
+              "輸了之後運用降溫小動作"
+            ],
+            "homeExtension": "把家庭桌遊變成最安全的「輸贏練習場」，先訂口訣再開始玩。",
+            "relatedActivity": "搭配「好玩家口訣練習」，讓孩子在笑聲中建立面對落敗的心理肌肉。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-courage-all"
+          },
+          "parentReminder": "面對孩子玩個遊戲就大哭翻桌，大人心裡常會瞬間熄火不想再玩。別忘了這其實是很棒的練習機會——每一次陪他平安度過輸掉的 5 分鐘，他的挫折耐受力都在悄悄長大。",
+          "helpGuide": {
+            "observableSigns": [
+              "在學校體育課或分組比賽幾乎每次落敗都強烈攻擊他人或長時間無法平復。",
+              "因極度害怕輸而完全拒絕參加任何遊戲或團體活動。"
+            ],
+            "whenToSeek": "可與班級導師了解孩子在學校競賽活動中的表現，讓親師採用一致的鼓勵過程策略；需要時可聯繫學校輔導室諮詢。",
+            "safetyNote": "若現場出現嚴重攻擊或人身安全風險，請優先保護安全並撥打 110 或 113。"
+          }
+        },
+        "mid": {
+          "story": "學校躲避球賽或家裡競賽落敗後，中年級的孩子氣沖沖走回來，一邊踢鞋子一邊抱怨：「都是隊友太弱、裁判不公平啦！」整晚擺著臭臉，說下次再也不要報名參加了。",
+          "comicFrames": [
+            "格 1：比賽哨聲響起落敗，孩子眉頭緊鎖充滿不甘心",
+            "格 2：回到家氣呼呼地怪隊友、怪規則不公平",
+            "格 3：大人先同理他的投入，不急著當場指責他怪別人",
+            "格 4：平靜後一起複盤亮點與下次可以嘗試的新策略"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先接住投入後的失望，不急著揪錯",
+              "action": "先看見孩子很認真看待這場比賽，避免第一句就指責他「只會怪別人」。",
+              "say": "「我看得出來你為了這場比賽練習好久，結果輸了心裡一定超不甘心的。」"
+            },
+            {
+              "title": "幫孩子看見「怪別人」背後的保護機制",
+              "action": "等火氣稍微降下來，溫和肯定他的亮點，讓他安心不必靠責怪外界來保住面子。",
+              "say": "「其實你剛才接住那一球超帥的耶，輸球本來就會讓人想找理由，我們先喝口水喘口氣。」"
+            },
+            {
+              "title": "把焦點轉向「我能控制的一小步」",
+              "action": "引導孩子用「還沒」的成長型思維，選出下次想微調的一個具體策略。",
+              "say": "「拋開運氣跟隊友不談，下次比賽你最想先把哪一個小技巧練得更穩？」"
+            }
+          ],
+          "understanding": {
+            "summary": "三、四年級孩子非常重視同儕眼光與能力比較，當結果不如預期，內心可能藏著「輸了會被笑我很弱」的擔心，於是怪隊友或怪規則成了保護自尊的盾牌。",
+            "deepDive": [
+              "中年級正適合學習「結果不理想 ≠ 我沒有能力」，把單一結果拆解成可以練習的步驟。",
+              "可以先觀察孩子是對特定競賽特別緊張，還是平時對大人的稱讚與分數期待也很敏感。",
+              "多具體稱讚「策略、專注與團隊合作」，少只稱讚「你真聰明、拿第一」，能讓孩子更有勇氣面對挑戰。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "自己沒練好還一直怪隊友，輸了就認輸很難嗎？",
+              "alternative": "這麼認真投入卻輸球真的很嘔。等一下冷靜後，我們一起想想除了隊友之外，你自己最滿意哪一球？下次想先調整哪一步？"
+            },
+            {
+              "habitual": "這點挫折都受不了，以後遇到更大的事怎麼辦？",
+              "alternative": "輸球的時候覺得氣餒很正常，就連職業選手輸球也會難過一陣子。我們先給自己十分鐘生氣，再來看看這次經驗教會我們什麼。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「還沒有＋下次新策略」複盤卡",
+            "gradeLabel": "中年級（3–4 年級）",
+            "prep": "一張小紙卡與筆",
+            "steps": [
+              "在紙上畫三個小格子：① 今天做得不錯的 1 件事、② 還沒有練熟的 1 件事、③ 下次想試的新方法。",
+              "先讓孩子填寫 ①，大人也補充一個具體觀察到的亮點。",
+              "把原本的「我就是比不過他」改寫成「我現在還沒練熟＿＿，下次可以先試＿＿」。"
+            ],
+            "discussionQuestions": [
+              "這場比賽裡，有沒有哪個對手的方法值得我們偷偷學起來？",
+              "下次情緒衝到 8 分想怪別人時，你可以先對自己說哪一句話？"
+            ],
+            "interactiveHint": "預留成長型思維複盤卡與影片區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・中年級挫折容忍與成長型思維相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "練習將失敗視為修正策略的線索，建立面對挫折的彈性與多種解決方法。",
+            "schoolSkills": [
+              "覺察輸贏背後的想法與面子壓力",
+              "練習加上「還沒有」的成長型語句",
+              "從失敗中找出可控制的一小步"
+            ],
+            "homeExtension": "晚餐時偶爾由大人主動分享自己今天「沒一次成功但學到經驗」的小事，讓試錯變成家裡的日常。",
+            "relatedActivity": "搭配「還沒有＋下次新策略複盤卡」，把不甘心轉成下一步行動力。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-courage-all"
+          },
+          "parentReminder": "看到孩子一直抱怨別人時，大人很容易急著糾正他「要有風度」。先聽完他的不甘心，他才聽得進風度與策略——你的耐心正在幫他建立一輩子的抗挫力。",
+          "helpGuide": {
+            "observableSigns": [
+              "每次落敗都出現強烈自我貶抑或與同學爆發嚴重肢體衝突。",
+              "開始逃避所有需要評分、比賽或可能出錯的新挑戰。"
+            ],
+            "whenToSeek": "可與班級導師及體育／社團老師交流觀察，必要時聯繫學校輔導室一起協助孩子建立成功經驗與挫折調節策略。",
+            "safetyNote": "若出現立即安全疑慮，請撥打 110、119 或 113 保護專線。"
+          }
+        },
+        "high": {
+          "story": "高年級的孩子參加校內競賽或遊戲落敗後，嘴上淡淡說了一句「無所謂啦」，回到房間卻忍不住摔了水壺，過一會兒悶悶地說：「反正我不管怎麼練，都比不上人家，以後不想再參加了。」",
+          "comicFrames": [
+            "格 1：成績揭曉沒得名，孩子表面平靜收起書包",
+            "格 2：回到家獨自坐在書桌前，陷入「我很差勁」的自責",
+            "格 3：大人平靜陪伴在旁，協助把「這一次結果」和「我這個人」分開",
+            "格 4：重新肯定上場挑戰的勇氣，尊重他決定下一步節奏"
+          ],
+          "immediateSteps": [
+            {
+              "title": "安靜陪在身邊，不急著灌正能量",
+              "action": "高年級孩子落敗後最怕聽到敷衍的「沒關係」，先誠實回應這份失落真的很重。",
+              "say": "「你花了這麼多時間準備，沒拿到想要的結果一定超洩氣的。今天不用假裝沒事，難過一下沒關係。」"
+            },
+            {
+              "title": "溫柔把「一次輸贏」和「自我價值」拆開",
+              "action": "幫孩子跳脫「沒贏就是徹底失敗」的全有或全無思考。",
+              "say": "「這只代表這一次比賽的結果，完全不能代表你這個人不夠好，你這陣子的投入我都看在眼裡。」"
+            },
+            {
+              "title": "等心情平復後，再平等聊聊經驗與選擇",
+              "action": "尊重孩子想暫時休息的權利，過一兩天再一起回顧過程中的收穫。",
+              "say": "「要不要再參加下一場由你決定。等你心情好一點，我們再一起聊聊這趟準備過程裡你覺得自己進步最多的地方。」"
+            }
+          ],
+          "understanding": {
+            "summary": "五、六年級孩子把表現、排名與自我價值高度綁定，輸掉一場比賽有時候會瞬間觸發「我是不是一無是處」的自我懷疑，說「不想再參加」其實是在保護自己不再受傷。",
+            "deepDive": [
+              "高年級孩子特別在意同儕與師長怎麼評價自己，因此常在外面強裝鎮定，回到最安全的家才把壓力釋放出來。",
+              "可以先觀察孩子是否同時出現過度完美主義（還沒做到 100 分就寧可不交、不敢試）。",
+              "讓孩子確信「無論贏或輸，我在家裡的價值與被愛都不打折」，是幫他重拾勇氣最深的根基。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "這有什麼好洩氣的？以後考國中高中壓力更大怎麼辦？",
+              "alternative": "我知道你對自己要求很高，沒達到目標真的會讓人很沮喪。先把未來的事放一邊，今天先好好照顧一下失落的自己吧。"
+            },
+            {
+              "habitual": "不要說放棄啦！再多練幾次下次一定第一名！",
+              "alternative": "願意報名上場、承擔可能會輸的風險，這件事本身就需要很大勇氣了。至於下次要不要再挑戰，等你沉澱幾天我們再一起討論。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「英雄失誤檔案」共賞對談",
+            "gradeLabel": "高年級（5–6 年級）",
+            "prep": "一起搜尋一位孩子欣賞的運動員、創作者或選手的真實故事",
+            "steps": [
+              "找一段該位人物「曾經落敗、低潮或被淘汰，後來如何調整」的真實訪談或短文。",
+              "輕鬆聊聊：當他在低谷時，是什麼支撐他繼續留下來或轉換跑道？",
+              "最後問問孩子，如果把這趟經驗寫成一頁自己的成長紀錄，他想給這頁下什麼標題。"
+            ],
+            "discussionQuestions": [
+              "你覺得「輸了還願意面對」跟「從來沒輸過」，哪一種人比較有底氣？",
+              "當你對自己很嚴苛時，你希望家人怎麼陪在你旁邊？"
+            ],
+            "interactiveHint": "預留高年級自我效能探索卡與延伸影音區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級自我認同與抗挫力相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "將單次表現與自我價值區隔，練習接納不完美並建立內在穩定的自我效能感。",
+            "schoolSkills": [
+              "覺察全有或全無的負向思考",
+              "在挫折中肯定自身努力與特質",
+              "練習自主評估目標與調整步調"
+            ],
+            "homeExtension": "多談過程中的策略、感受與突破，減少只看名次與分數的單一評價。",
+            "relatedActivity": "搭配「英雄失誤檔案共賞對談」，用真實故事自然打開面對失敗的視野。",
+            "videoMaterialId": "mat-ref-video-comm",
+            "worksheetMaterialId": "mat-draft-courage-all"
+          },
+          "parentReminder": "當高年級孩子開始否定自己時，大人心裡常又著急又心疼。請記得你穩定的信任與不催促的陪伴，比任何激勵演講都更能幫他找回站起來的力量。",
+          "helpGuide": {
+            "observableSigns": [
+              "持續出現強烈自我貶抑（「我什麼都做不好、很沒用」）。",
+              "長期失眠、食慾明顯改變、失去原有興趣或抗拒上學。"
+            ],
+            "whenToSeek": "若自我否定與低落情緒持續超過兩週，建議主動與學校輔導老師討論，或聯繫專業心理諮詢資源提供支持。",
+            "safetyNote": "若孩子透露自我傷害念頭或立即安全危機，請立即陪伴在旁並撥打 1925、110 或 119。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-comm",
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "孩子一直說都是別人害的，也常跟同學起衝突"
+        },
+        {
+          "scenarioId": "poor-grade-self-doubt",
+          "prompt": "孩子覺得自己很笨、什麼都做不好"
+        },
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "其實剛才我也忍不住罵了孩子"
+        }
+      ],
+      "hasEightBlocks": true
+    },
+    {
+      "id": "give-up-easily",
+      "title": "遇到困難就說自己不會",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "calm-station",
+        "safe-bay"
+      ],
+      "keywords": [
+        "放棄",
+        "不會",
+        "做不到",
+        "不想試",
+        "懶得想",
+        "挫折",
+        "沒自信"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）把「還沒開始就說不會」拆解成最小的第一步，讓孩子體驗跨出 1 公分的成就感。",
+      "generalGuide": {
+        "overview": "孩子還沒試就說「我不會」，通常是為了保護自己免於「試了卻失敗」的難堪。把任務切小、先陪伴做第一步，能有效降低退縮。",
+        "gradeDifferences": {
+          "low": "低年級：把大任務變成「我們一起完成第一塊」的小遊戲。",
+          "mid": "中年級：引導說出「我是哪一步卡住」，加上「還沒學會」的成長型語句。",
+          "high": "高年級：一起盤點過去曾經從不會到學會的真實經驗，強化自我效能感。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "homework-meltdown",
+          "prompt": "最常發生在寫功課卡關的時候"
+        },
+        {
+          "scenarioId": "losing-game",
+          "prompt": "同時也很害怕比賽或遊戲落敗"
+        }
+      ]
+    },
+    {
+      "id": "fear-of-mistakes",
+      "title": "孩子害怕犯錯，不敢嘗試",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "safe-bay",
+        "parent-energy"
+      ],
+      "keywords": [
+        "怕錯",
+        "完美主義",
+        "不敢嘗試",
+        "橡皮擦",
+        "怕被笑",
+        "退縮"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）在家裡營造「犯錯是學習必經線索」的安全氛圍，降低孩子的表現焦慮。",
+      "generalGuide": {
+        "overview": "害怕犯錯的孩子往往很在意大人的評價。多讚美「願意嘗試新方法」而非只稱讚「一次就全對」，並讓孩子看到大人犯錯時也能自在修正。",
+        "gradeDifferences": {
+          "low": "低年級：用故事與生活示範「畫錯一筆也能變成新創意」。",
+          "mid": "中年級：把錯誤重新命名為「大腦升級的線索」，減少羞愧感。",
+          "high": "高年級：討論過度追求完美帶來的壓力，練習接受「夠好就可以出發」。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "losing-game",
+          "prompt": "因為太怕失敗而玩遊戲輸不起"
+        },
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "擔心在學校做錯或被笑而不敢去上學"
+        }
+      ]
+    },
+    {
+      "id": "poor-grade-self-doubt",
+      "title": "孩子考不好就否定自己",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "dialogue-studio",
+        "safe-bay"
+      ],
+      "keywords": [
+        "考不好",
+        "成績",
+        "我很笨",
+        "否定自己",
+        "段考",
+        "沒自信",
+        "自卑"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）把分數當成診斷學習的溫度計而非評斷孩子的標籤，先穩住心情再一起找策略。",
+      "generalGuide": {
+        "overview": "考卷發下來時，孩子往往已經對自己夠嚴苛了。先同理他的失落，一起區分「這一張考卷的分數」與「我這個人值不值得被愛」。",
+        "gradeDifferences": {
+          "low": "低年級：淡化分數比較，肯定平時練習與讀題的專心度。",
+          "mid": "中年級：把錯題當成「抓漏小偵探」，找出哪裡需要多練習。",
+          "high": "高年級：陪伴調整讀書策略與考前步調，避免全盤自我否定。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "losing-game",
+          "prompt": "面對挫折常覺得自己什麼都做不好"
+        },
+        {
+          "scenarioId": "worry-compare-others",
+          "prompt": "大人自己也常忍不住擔心孩子跟不上別人"
+        }
+      ]
+    },
+    {
+      "id": "always-comparing",
+      "title": "孩子總是和別人比較",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "friendship-harbor",
+        "parent-energy"
+      ],
+      "keywords": [
+        "比較",
+        "忌妒",
+        "不如人",
+        "別人比較厲害",
+        "自卑"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）引導孩子從「跟別人比」轉回「跟昨天的自己比」，看見屬於自己的獨特步調。",
+      "generalGuide": {
+        "overview": "比較心往往源自渴望被肯定。先接住他羨慕或沮喪的心情，再帶他看見自己獨有的亮點與累積的進步。",
+        "gradeDifferences": {
+          "low": "低年級：具體點出每個人擅長的事不同，就像群島每座島都有自己的特色。",
+          "mid": "中年級：練習把羨慕轉化成「我也想學學看他的好方法」。",
+          "high": "高年級：覺察社群與同儕比較帶來的壓力，建立內在自我評價標準。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "worry-compare-others",
+          "prompt": "其實大人心裡也常會擔心孩子比不上別人"
+        },
+        {
+          "scenarioId": "losing-game",
+          "prompt": "比賽只要不是第一名就很難接受"
+        }
+      ]
+    },
+    {
+      "id": "always-ask-adult",
+      "title": "孩子遇到問題只想請大人幫忙",
+      "primaryIsland": "courage-island",
+      "relatedIslands": [
+        "safe-bay",
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "依賴",
+        "請大人幫忙",
+        "不敢自己做",
+        "幫我用",
+        "問題解決"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）從「替他做」退一步到「陪他試」，運用鷹架式提問讓孩子長出自己解決問題的信心。",
+      "generalGuide": {
+        "overview": "立刻出手代勞雖然省時，卻容易不小心傳達「你做不到」的訊息。試著改說「你先試第一步，我在旁邊看，有需要我再接手」。",
+        "gradeDifferences": {
+          "low": "低年級：示範一次後，把最後一個有趣步驟留給孩子完成。",
+          "mid": "中年級：習慣先反問「你覺得可以先試哪一種方法？」再一起討論。",
+          "high": "高年級：鼓勵自己查資料、列選項並評估風險，大人當安心的後盾。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-courage-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "give-up-easily",
+          "prompt": "一卡住就說不會想直接放棄"
+        },
+        {
+          "scenarioId": "separation-anxiety",
+          "prompt": "在沒有大人陪的時候會特別不安"
+        }
+      ]
+    },
+    {
+      "id": "refusing-school",
+      "title": "孩子早上哭著不想上學",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "friendship-harbor",
+        "courage-island",
+        "parent-energy"
+      ],
+      "keywords": [
+        "不想上學",
+        "拒學",
+        "抗拒上學",
+        "不肯上學",
+        "不去學校",
+        "每天早上哭",
+        "不敢進教室",
+        "肚子痛",
+        "上學焦慮"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "早上出門前哭鬧、喊肚子痛或緊抱著家長不肯進校門時，先穩住焦慮情緒、不硬拉指責，並溫和了解背後的壓力線索與親師合作。",
+      "generalGuide": {
+        "overview": "孩子不想上學很少只是「偷懶」，背後可能藏著分離不安、同儕困擾、課業壓力或對環境的不確定感。早上時間緊迫時先穩住安全感，放學後再平靜了解原因，並及早與班級導師及輔導室保持合作。",
+        "gradeDifferences": {
+          "low": "低年級（1–2）：常見分離焦慮與生活作息適應，需要溫暖但清楚的道別儀式與安心小物。",
+          "mid": "中年級（3–4）：可能與同儕互動、分班適應或課業難度有關，需溫和拆解擔心點並縮小起步門檻。",
+          "high": "高年級（5–6）：常涉及人際壓力、自我要求或身心疲憊，首重傾聽信任，不貼標籤並及早連結學校輔導資源。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "早上七點半要出門上學，低年級的孩子還沒穿好制服就眼淚汪汪，緊抱著大人的腰喊著：「我肚子痛痛，我不要去學校，我要在家陪你！」時鐘一分一秒逼近上班打卡時間，大人既心疼又著急，進退兩難。",
+          "comicFrames": [
+            "格 1：早晨客廳裡孩子緊抱大人衣角，眼眶泛紅喊肚子痛",
+            "格 2：大人先蹲下來輕抱呼吸，接住捨不得分開的不安",
+            "格 3：一起完成「手心畫愛心」安心道別儀式，與老師溫柔交接",
+            "格 4：放學準時微笑重逢，肯定孩子今天跨出的一大步"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先蹲下來輕抱 30 秒，穩住身體緊繃",
+              "action": "先不說「不要裝病」，因為焦慮真的會讓肚子緊緊不舒服；溫柔拍背陪他深呼吸三下。",
+              "say": "「要跟大人分開、進教室真的會覺得心裡怕怕的、肚子緊緊的對不對？我們先一起吸氣吐氣三下。」"
+            },
+            {
+              "title": "用簡短固定的「安心道別儀式」交接",
+              "action": "在校門口約好清楚的接送時間，做完固定小儀式（例如手心畫隱形愛心、擊掌）後請老師接手，道別後溫柔離開、不反覆回頭拉扯。",
+              "say": "「我在你手心畫一顆加油愛心，想我的時候摸摸這裡。下午四點我會準時在校門口接你！」"
+            },
+            {
+              "title": "放學後先肯定勇氣，再輕鬆了解學校片刻",
+              "action": "不把焦點停在早上哭了多久，先肯定他跨進教室的努力，再問具體小事了解安心感來源。",
+              "say": "「早上雖然很緊張，你還是勇敢走進教室了耶！今天在學校哪一段時間覺得比較安心？」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子仍在適應離開主要照顧者與陌生團體作息，心裡的不安有時候會真實轉化成肚子痛或想吐，並不是故意找藉口。",
+            "deepDive": [
+              "對低年級而言，「可預測性」就是安全感——清楚知道幾點誰來接、書包裡有熟悉的小連結，能大幅降低分離焦慮。",
+              "可以先觀察不舒服是不是集中在週一早上、連假後，或特定課程前後；同時留意是否真的有腸胃或發燒等生理狀況。",
+              "切忌趁孩子不注意偷偷溜走，那可能會讓孩子下次抓得更緊、更擔心大人突然消失。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "不要再裝肚子痛了！你看別的小朋友都自己進去了，怎麼這麼愛哭！",
+              "alternative": "緊張的時候肚子真的會緊緊的不舒服。你現在好想待在身邊對不對？我們在手心畫愛心，請老師陪你進教室，下午我準時來接你。"
+            },
+            {
+              "habitual": "快點啦我上班要遲到了！你這樣每天哭我要怎麼辦？",
+              "alternative": "我知道你今天心裡特別不安，大人也要趕去上班有點急。我們現在一起做安心擊掌，老師在前面等我們了，走吧！"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「安心小口袋」睡前準備儀式",
+            "gradeLabel": "低年級（1–2 年級）",
+            "prep": "一張小紙卡（可畫上笑臉或全家福小圖）",
+            "steps": [
+              "前一晚睡前一起整理書包與隔天衣服，減少早晨趕時間的緊繃感。",
+              "在安心小卡上畫一個彼此約定的暗號（例如愛心或星星），放進書包側袋或鉛筆盒。",
+              "一起在日曆上指出「明天幾點放學回家一起吃點心」，讓重逢畫面具體可預期。"
+            ],
+            "discussionQuestions": [
+              "明天到學校如果覺得有點緊張，摸到這張小卡時可以做哪一個動作？",
+              "在學校裡，哪一位老師或同學讓你覺得比較親切安心？"
+            ],
+            "interactiveHint": "預留安心小卡模板與早晨流程圖展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・低年級害怕焦慮與安全感建立相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "認識害怕與緊張的身體感受，學習尋求安全依靠與使用安心小策略面對分離。",
+            "schoolSkills": [
+              "說出「我現在有點怕怕的」",
+              "練習尋找教室裡安心的大人與角落",
+              "運用深呼吸穩定緊繃身體"
+            ],
+            "homeExtension": "提前與導師約定校門口溫和接應的方式，讓家與學校形成同一張安全網。",
+            "relatedActivity": "搭配「安心小口袋準備儀式」，把安全感具體放進書包裡陪伴孩子。",
+            "videoMaterialId": "mat-ref-video-mindful-1",
+            "worksheetMaterialId": "mat-draft-safebay-all"
+          },
+          "parentReminder": "早上要上班又要安撫大哭的孩子，心裡又急又心疼真的非常煎熬。請記得提早通知老師接應是很好的親師合作，你不必把所有壓力都獨自扛在肩上。",
+          "helpGuide": {
+            "observableSigns": [
+              "先確認排除發燒、腸胃炎等實際生理不適。",
+              "連續兩週以上每天強烈哭鬧抗拒，或半夜頻繁做惡夢、食慾明顯下降。"
+            ],
+            "whenToSeek": "單次不想上學並不等於心理疾病，但若持續多週影響生活，建議盡早與班級導師及學校輔導室合作討論漸進適應策略，或洽詢家庭教育中心 412-8185。",
+            "safetyNote": "若孩子出現嚴重身體不適請先就醫；若有立即安全疑慮請撥打 110、119 或 113。"
+          }
+        },
+        "mid": {
+          "story": "原本能自己走進校門的中年級孩子，這週連續三天早上賴在床上說頭暈、不想吃早餐，紅著眼眶問：「今天可不可以請假？我真的不想去學校。」問他發生什麼事卻又搖頭說不知道，讓大人心裡七上八下。",
+          "comicFrames": [
+            "格 1：早上孩子縮在被窩裡眉頭深鎖，小聲問可不可以請假",
+            "格 2：大人先收住催促，坐下來喝口溫水溫和傾聽",
+            "格 3：用具體選項幫孩子說出擔心的是某堂課或同學相處",
+            "格 4：聯繫導師建立校內安心角落，把上學拆成一小步前進"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先穩住語氣，不急著說教「不能隨便請假」",
+              "action": "先讓孩子知道你看見他的辛苦，避免早上立刻演變成拉扯衝突。",
+              "say": "「你平常都會去上學，這幾天這麼不想去一定有讓你覺得很辛苦的事，先喝口溫水跟我說好嗎？」"
+            },
+            {
+              "title": "用具體選擇題幫孩子說出擔心點",
+              "action": "孩子說「不知道」常是因為壓力混在一起理不清，給幾個溫和選項降低開口門檻。",
+              "say": "「如果一時說不清楚沒關係，是比較擔心某堂課、同學相處，還是覺得這陣子太累了？」"
+            },
+            {
+              "title": "主動聯繫導師，幫孩子在學校設一個「安心點」",
+              "action": "私下請導師多留意並約定不舒服時可以去保健室或輔導室喘口氣，縮小踏進校門的門檻。",
+              "say": "「我們一起告訴老師你最近有點緊張，如果早上覺得撐不住，可以先去輔導室休息十分鐘，不用一個人硬撐。」"
+            }
+          ],
+          "understanding": {
+            "summary": "中年級原本能正常上學卻突然抗拒，背後有時候藏著具體的壓力事件——可能是分班適應、某堂課聽不懂、怕被點名，或是和同學發生沒說出口的小摩擦。",
+            "deepDive": [
+              "這個年紀的孩子開始懂得藏住丟臉或委屈，因此焦慮常以「說不清楚、頭暈肚子痛」的方式出現。",
+              "可以先觀察抗拒是否集中在特定星期幾（例如有特定科目或社團的那一天），這常是很有幫助的線索。",
+              "在釐清學校是否發生同儕排擠或學習卡關前，先保持好奇與支持，能讓孩子更敢把實話告訴你。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "小孩的責任就是上學！今天請假明天就更不想去了！",
+              "alternative": "我看得出你今天真的很焦慮。我們先不要急著吵要不要去，你告訴我學校裡哪一件事讓你最擔心，我們一起想辦法也請老師幫忙。"
+            },
+            {
+              "habitual": "沒發生什麼事幹嘛不想去？不要亂想就好了！",
+              "alternative": "有時候擔心混在一起真的會說不清楚，沒關係我們慢慢找。如果把今天去學校的壓力分成 1 到 10 分，哪一節課分數最高？"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「擔心拆解小紙條」",
+            "gradeLabel": "中年級（3–4 年級）",
+            "prep": "幾張便條紙、筆",
+            "steps": [
+              "在晚上平靜時，把腦中擔心的事一條一條寫在便條紙上（例如怕被點名、下課沒人玩）。",
+              "在每張紙條背面一起寫下一個「真的發生時的救星辦法」（例如舉手請老師提示、去圖書館看書）。",
+              "把寫好的救星小卡折起來收進鉛筆盒，讓孩子知道自己手上握有應對錦囊。"
+            ],
+            "discussionQuestions": [
+              "把擔心寫下來之後，有沒有覺得心裡稍微清楚一點？",
+              "在學校裡如果遇到狀況，你最想先找哪一位大人幫忙？"
+            ],
+            "interactiveHint": "預留擔心拆解單與安心呼吸引導展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・中年級焦慮覺察與壓力調適相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "練習辨識焦慮與身體訊號的關聯，把模糊的害怕拆解成具體可求助的小步驟。",
+            "schoolSkills": [
+              "覺察緊張時的想法與身體感受",
+              "幫壓力強度評分",
+              "主動向信任的大人表達求助需求"
+            ],
+            "homeExtension": "和導師保持溫和透明的雙向聯繫，共同替孩子設計循序漸進的安全感支持。",
+            "relatedActivity": "搭配「擔心拆解小紙條」，把一大團恐懼變成可處理的具體小錦囊。",
+            "videoMaterialId": "mat-ref-video-mindful-1",
+            "worksheetMaterialId": "mat-draft-safebay-all"
+          },
+          "parentReminder": "孩子突然不想上學時，家長很容易陷入自責或恐慌。請深呼吸提醒自己：提早看見訊號、把老師與輔導室拉進隊伍，正是陪孩子安穩度過關卡的開始。",
+          "helpGuide": {
+            "observableSigns": [
+              "連續多次請假、強烈逃避到校，或伴隨明顯失眠與食慾下降。",
+              "透露在校遭遇同儕排擠、取笑或極度害怕特定課程與情境。"
+            ],
+            "whenToSeek": "請及早與班級導師及學校輔導室聯繫討論校內支持方案，亦可撥打 412-8185 家庭教育諮詢專線；單一行為不能直接判定心理疾病，專業評估能帶來更安心的方向。",
+            "safetyNote": "若發現校園霸凌、自我傷害念頭或立即危險，請立刻聯繫校方並撥打 1925、113 或 110。"
+          }
+        },
+        "high": {
+          "story": "高年級的孩子昨晚翻來覆去睡不好，早上拉開窗簾時低著頭悶在書桌前，沉默好久才說：「我覺得去學校好痛苦、好累，我今天真的撐不下去了。」看到平常懂事的孩子說出這句話，大人心裡既震撼又不知所措。",
+          "comicFrames": [
+            "格 1：早晨房裡孩子沉默坐著，神情疲憊說覺得去學校很痛苦",
+            "格 2：大人先放下催促，平靜坐下來陪伴並肯定他願意說真話",
+            "格 3：尊重孩子步調了解壓力源，不貼標籤也不獨自硬扛",
+            "格 4：取得孩子同意後，共同連結學校輔導老師規劃減壓支持"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先守住信任，接住他「說出口的勇氣」",
+              "action": "放下手邊催促與責備，先坐下來平靜陪伴，讓孩子確認家裡是安全的避風港。",
+              "say": "「謝謝你誠實告訴我你撐得很辛苦。現在先不吵要不要去，我們先一起把快喘不過氣的感覺穩下來。」"
+            },
+            {
+              "title": "溫和了解身心狀態，不急著一次追問到底",
+              "action": "先關心睡眠、飲食與眼前最耗力的事，不貼上「逃避、抗壓性差」的標籤。",
+              "say": "「你不用現在就全部想清楚，等你喝口水舒服一點，願意跟我說說最近哪一塊壓力最重嗎？」"
+            },
+            {
+              "title": "與孩子商量啟動學校輔導與專業支持",
+              "action": "在尊重的前提下向孩子說明：我們找老師與輔導室一起減壓，不是去告狀。",
+              "say": "「這件事不用你一個人硬撐，我想先跟導師還有輔導老師聊聊，幫你在學校留一個喘息空間，你覺得我們怎麼講比較讓你安心？」"
+            }
+          ],
+          "understanding": {
+            "summary": "五、六年級孩子說出「去學校很痛苦」之前，往往已經默默忍耐了一段時間。背後可能同時交織著同儕壓力、課業期待、自我要求過高或長期睡眠不足。",
+            "deepDive": [
+              "高年級孩子非常害怕讓家人失望，因此當他願意承認撐不住時，代表信任度與求助訊號都非常重要。",
+              "可以先觀察他的睡眠作息、手機群組互動、情緒起伏與身體疲憊程度，避免用沒收所有物品或威脅斷絕互動的方式逼迫到校。",
+              "及早讓學校輔導室與專業人員加入，能同時照顧孩子的情緒安全，也幫家長分擔沉重的孤單與焦慮。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "再這樣不去學校，以後上國中怎麼辦？不要整天想太多！",
+              "alternative": "聽你說去學校這麼痛苦，我真的很心疼。你不是一個人在面對，今天先讓自己穩下來，我們再一起跟輔導老師討論怎麼調整步調。"
+            },
+            {
+              "habitual": "是不是都在偷滑手機才不想去？把手機交出來！",
+              "alternative": "我看得出你最近晚上睡得不好，白天真的沒力氣。我不想用沒收的方式跟你對立，我們先一起把作息跟壓力整理一下好嗎？"
+            }
+          ],
+          "familyActivity": {
+            "name": "5 分鐘「今天的一件穩心小事」生活節奏練習",
+            "gradeLabel": "高年級（5–6 年級）",
+            "prep": "無須特別道具，選擇孩子覺得輕鬆的時段",
+            "steps": [
+              "在壓力過載期間，暫時縮小目標，每天只約定一件讓身體恢復能量的小事（曬 10 分鐘太陽、散步一圈、一起吃頓熱飯）。",
+              "並肩做完這件小事後，只簡單問「剛才身體有沒有稍微鬆一點？」，不趁機審問課業。",
+              "一起把接下來一週需要老師或輔導室協助的地方寫成 2 點備忘，讓孩子對未來恢復一點掌控感。"
+            ],
+            "discussionQuestions": [
+              "這陣子你覺得什麼時候心裡會稍微輕鬆一點？",
+              "如果需要大人陪你跟學校溝通，你最希望我們幫你守住哪一件事？"
+            ],
+            "interactiveHint": "預留高年級安心減壓練習單與校內支持流程圖區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級壓力調節與求助資源相關單元（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "覺察長期累積的身心壓力訊號，練習主動求助並認識校內外支持網絡。",
+            "schoolSkills": [
+              "辨識過度焦慮與身心過載訊號",
+              "向信任的大人坦誠求助",
+              "參與共同討論階段性適應計畫"
+            ],
+            "homeExtension": "以「保護信任＋專業合作」取代單打獨鬥，陪孩子一步步找回安全感與節奏。",
+            "relatedActivity": "搭配「今天的一件穩心小事」，先從穩住基本作息與關係開始。",
+            "videoMaterialId": "mat-ref-video-mindful-1",
+            "worksheetMaterialId": "mat-draft-safebay-all"
+          },
+          "parentReminder": "陪伴抗拒上學的高年級孩子，對任何照顧者都是非常沉重的考驗。請務必同時照顧好自己的情緒，主動尋求學校與專業支援，你完全不需要獨自承受這一切。",
+          "helpGuide": {
+            "observableSigns": [
+              "連續多日拒學或頻繁請假，並伴隨長期失眠、明顯情緒低落或食慾驟變。",
+              "孩子出現強烈無助感、過度自責，或表達不想活了、自我傷害的想法。"
+            ],
+            "whenToSeek": "請及早聯繫學校輔導室（專任輔導教師／駐校心理師）、新北市家庭教育中心或撥打 412-8185；若需要專業醫療評估亦可諮詢兒童青少年心智科。",
+            "safetyNote": "若孩子出現任何自我傷害風險或立即安全危機，請務必留在身旁陪伴，並立即撥打 24 小時安心專線 1925、119 或 110。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-1",
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "擔心孩子是因為在學校交不到朋友或被排擠"
+        },
+        {
+          "scenarioId": "separation-anxiety",
+          "prompt": "孩子主要是離開爸媽時特別不安"
+        },
+        {
+          "scenarioId": "where-to-get-help",
+          "prompt": "想了解學校輔導室與專業人員可以怎麼協助"
+        }
+      ],
+      "hasEightBlocks": true
+    },
+    {
+      "id": "separation-anxiety",
+      "title": "孩子離開家長就很不安",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "courage-island",
+        "parent-energy"
+      ],
+      "keywords": [
+        "分離焦慮",
+        "黏人",
+        "離不開",
+        "怕黑",
+        "一個人睡",
+        "不安",
+        "安全感"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）透過可預測的道別與重逢承諾、循序練習短暫分離，幫助孩子把安全感內化到心裡。",
+      "generalGuide": {
+        "overview": "離開照顧者的不安代表孩子很重視與你的連結。給予清楚可預測的時間表與安心小儀式，比突然消失或責備「太黏人」更能建立長久安全感。",
+        "gradeDifferences": {
+          "low": "低年級：善用固定道別動作、安心小物與準時接送的守信承諾。",
+          "mid": "中年級：在安親班、營隊或外宿前先一起預演流程，降低未知恐懼。",
+          "high": "高年級：留意突發性的高度黏人是否反映近期壓力事件，溫和傾聽並提供穩定支持。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "早上到校門口特別難分開"
+        },
+        {
+          "scenarioId": "new-environment",
+          "prompt": "只要換到新環境就會特別緊張"
+        }
+      ]
+    },
+    {
+      "id": "fear-test-stage",
+      "title": "孩子非常害怕考試或上台",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "courage-island",
+        "calm-station"
+      ],
+      "keywords": [
+        "考試",
+        "上台",
+        "緊張",
+        "怯場",
+        "怕忘詞",
+        "表現焦慮",
+        "手心冒汗"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）區分「適度緊張」與「過度擔心」，用呼吸練習與在家模擬彩排降低上台與考試壓力。",
+      "generalGuide": {
+        "overview": "緊張其實是大腦在提醒「我很重視這件事」。教孩子在緊張時先放鬆身體（深呼吸、動動腳趾），並在家裡輕鬆演練前 30 秒，能大幅減少怯場感。",
+        "gradeDifferences": {
+          "low": "低年級：把上台練習變成客廳小小表演會，只給鼓勵掌聲不挑毛病。",
+          "mid": "中年級：練習考前 3 次深呼吸與「緊張時怎麼繼續往下說」的小卡提示。",
+          "high": "高年級：協助調整對完美表現的過度預期，練習面對偶爾忘詞也能微笑接續。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-1",
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "fear-of-mistakes",
+          "prompt": "孩子非常害怕出錯被大家笑"
+        },
+        {
+          "scenarioId": "poor-grade-self-doubt",
+          "prompt": "考完如果不理想很容易自我否定"
+        }
+      ]
+    },
+    {
+      "id": "worry-future",
+      "title": "孩子總是擔心還沒發生的事情",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "courage-island",
+        "parent-energy"
+      ],
+      "keywords": [
+        "擔心",
+        "想太多",
+        "焦慮",
+        "萬一",
+        "怕地震",
+        "怕生病",
+        "睡不著",
+        "杞人憂天"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）不急著否定「別想那麼多」，改用「把擔心畫出來、區分我能控制的事」幫大腦安心著陸。",
+      "generalGuide": {
+        "overview": "對焦慮的孩子說「不要想就好」通常沒用。陪他把腦中的「萬一」具象化，一起確認「現在此刻我是安全的」以及「真的遇到時有哪些大人會幫忙」。",
+        "gradeDifferences": {
+          "low": "低年級：運用「擔心小怪獸盒子」，睡前把擔心畫下來暫時收進盒子裡明天再看。",
+          "mid": "中年級：一起畫「我可以控制的圈圈」與「交給大人處理的圈圈」。",
+          "high": "高年級：練習覺察災難化想法，檢查事實證據並回到當下的五感放鬆練習。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-1",
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "因為一直擔心學校可能發生的事而不敢去"
+        },
+        {
+          "scenarioId": "fear-test-stage",
+          "prompt": "特別容易擔心考試或上台出糗"
+        }
+      ]
+    },
+    {
+      "id": "new-environment",
+      "title": "孩子不容易適應新環境",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "courage-island",
+        "friendship-harbor"
+      ],
+      "keywords": [
+        "新環境",
+        "開學",
+        "分班",
+        "轉學",
+        "慢熟",
+        "害羞",
+        "怕生"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）理解「慢熟」是孩子的氣質而非缺點，透過事前預告、提早暖身與小步驟接觸幫助安心融入。",
+      "generalGuide": {
+        "overview": "慢熟的孩子需要先在安全距離觀察清楚，才會慢慢踏出下一步。事前帶他看環境照片、預告流程、允許他先觀察不急著表現，是最溫柔的支持。",
+        "gradeDifferences": {
+          "low": "低年級：開學前先走一遍上學路線、認識教室與廁所位置，增加熟悉感。",
+          "mid": "中年級：分班或新社團前先聊好「開學第一週的安心小目標」（例如認識一位坐旁邊的同學）。",
+          "high": "高年級：尊重孩子的社交步調，不催促立刻打成一片，肯定他用自己方式適應。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "separation-anxiety",
+          "prompt": "到陌生地方就會緊抓著大人不放"
+        },
+        {
+          "scenarioId": "no-one-to-play",
+          "prompt": "擔心在新班級交不到朋友"
+        }
+      ]
+    },
+    {
+      "id": "withdrawn-quiet",
+      "title": "孩子最近變得退縮或沉默",
+      "primaryIsland": "safe-bay",
+      "relatedIslands": [
+        "dialogue-studio",
+        "friendship-harbor",
+        "parent-energy"
+      ],
+      "keywords": [
+        "退縮",
+        "沉默",
+        "安靜",
+        "不太說話",
+        "心情不好",
+        "沒精神",
+        "鬱悶"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）放慢步調、減少盤問，透過安靜陪伴與日常共做小事讓孩子感到安全，必要時主動與導師及輔導室聯繫。",
+      "generalGuide": {
+        "overview": "孩子突然變安靜，可能是累了、受委屈或正在消化複雜情緒。不要急著逼他交代所有事，保持穩定溫和的陪伴與生活觀察，並注意睡眠、食慾與上學意願的變化。",
+        "gradeDifferences": {
+          "low": "低年級：透過一起畫畫、玩偶遊戲或睡前共讀繪本，自然開啟情緒話題。",
+          "mid": "中年級：在散步或吃點心時輕鬆表達「最近感覺你比較安靜，不管發生什麼事我都在」。",
+          "high": "高年級：尊重隱私同時明確傳達支持，若持續超過兩週或明顯影響日常，建議聯繫學校輔導老師。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-safebay-all"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "伴隨著不太願意去上學的狀況"
+        },
+        {
+          "scenarioId": "where-to-get-help",
+          "prompt": "想確認什麼時候需要找輔導室或專業人員討論"
+        }
+      ]
+    },
+    {
+      "id": "cant-stop-yelling",
+      "title": "我明明知道不能吼孩子，卻還是忍不住",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "calm-station",
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "吼小孩",
+        "忍不住",
+        "發脾氣",
+        "理智斷線",
+        "暴走",
+        "家長生氣",
+        "喘息",
+        "撐不住"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "demo",
+      "summary": "知道要溫柔卻在疲憊瞬間破功大吼時，先辨識自己的情緒地雷、練習 30 秒急救暫停，並學會不帶過度自責的親子修復。",
+      "generalGuide": {
+        "overview": "會忍不住吼出來，通常是因為照顧者的內在電量已經見底（同時背負工作、家務與擔憂），而不是你不愛孩子。給自己按下暫停的權利，並在大吼之後真誠修復，就是最真實也最有力量的親職示範。",
+        "gradeDifferences": {
+          "low": "低年級家長（1–2）：高頻率生活照料最耗精力，重點在建立「大人先離場 1 分鐘」的安全暫停習慣。",
+          "mid": "中年級家長（3–4）：常在功課與生活拖拉時破功，練習辨識焦慮來源並把部分標準先放低。",
+          "high": "高年級家長（5–6）：常被冷淡或頂嘴勾起無力與怒火，練習穩住自身錨點並在平靜後平等修復。"
+        }
+      },
+      "grades": {
+        "low": {
+          "story": "忙了一整天下班還要張羅晚餐、盯聯絡簿，到了睡前孩子還在浴室玩水拖拉，叫了五遍沒動靜。明明心裡想著今天要溫柔，卻突然理智斷線大吼了一聲，孩子嚇得僵住大哭，大人的心也跟著滿滿自責。",
+          "comicFrames": [
+            "格 1：傍晚到睡前忙得像陀螺，大人的內在電量只剩最後一格",
+            "格 2：提醒好幾遍沒動靜，一時忍不住大聲吼了出來",
+            "格 3：先停下來深呼吸 30 秒，不再往下連珠炮責罵",
+            "格 4：蹲下來輕輕擁抱並真誠道歉，一起把關係暖回來"
+          ],
+          "immediateSteps": [
+            {
+              "title": "吼出口的那一秒，先按暫停不再往下罵",
+              "action": "發覺音量爆掉了就立刻停住，轉身喝一口水或深吐氣 3 次，先保護自己也保護孩子。",
+              "say": "「大人現在太累、火氣太高了，我先去客廳深呼吸一分鐘再回來。」"
+            },
+            {
+              "title": "等聲音穩了，給孩子一個簡短真誠的修復",
+              "action": "蹲下來輕輕抱抱孩子，不推責說「都是你害我生氣」，只誠實為自己的大聲道歉。",
+              "say": "「剛才聲音太大聲嚇到你了，對不起。我還是很愛你，等一下我們一起把洗澡快快收尾好嗎？」"
+            },
+            {
+              "title": "今晚把一項非緊急家務先放掉",
+              "action": "碗晚一點洗、地板明天再掃，先替見底的自己留出 10 分鐘真正的休息。",
+              "say": "（對自己說）「今天我已經盡力了，我不需要當一百分的完美大人。」"
+            }
+          ],
+          "understanding": {
+            "summary": "低年級孩子注意力容易飄移，而照顧者在傍晚到睡前往往精力歸零。忍不住大吼有時候並不是你不愛孩子，而是你的身心電量已經亮紅燈。",
+            "deepDive": [
+              "心理學研究一再提醒我們：對孩子安全感影響最大的不是「從不犯錯」，而是「失控之後有沒有好好修復」。",
+              "可以先觀察自己最容易破功的時段（通常是早上趕出門、傍晚煮飯或睡前催洗澡），提前把那個時段的標準稍微放寬。",
+              "把家務簡化、或與其他家人分工接手 15 分鐘，都是照顧孩子前很實際的自我保護。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "都是你每次都拖拖拉拉，害我變成愛發脾氣的壞大人！",
+              "alternative": "剛才我太累又著急，用吼的嚇到你，對不起。我很在乎你準時睡覺，明天我們試試看放一首歌計時洗澡好不好？"
+            },
+            {
+              "habitual": "我真的是個很糟糕的爸媽，又對小孩失控了……",
+              "alternative": "（對自己說）剛才我真的撐到極限了，失控讓人很難受，但等一下我可以去抱抱孩子好好修復，明天也能再調整節奏。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「大人先充電＋親子晚安修復」",
+            "gradeLabel": "低年級家長（1–2 年級）",
+            "prep": "一杯溫開水或溫茶",
+            "steps": [
+              "孩子睡前或衝突後，大人先獨自做 5 次「吸氣 4 秒、吐氣 6 秒」的慢呼吸，把緊繃的肩膀放下來。",
+              "睡前花 1 分鐘和孩子交換「今天一個小擁抱＋明天一件小期待」。",
+              "把今晚願意放過自己的一件家務寫在心裡，允許自己早點休息。"
+            ],
+            "discussionQuestions": [
+              "（問自己）今天我最消耗電量的是哪一個時段？明天能不能減掉其中一件小事？",
+              "（和孩子聊）大人覺得太累快變大恐龍時，我們可以約定哪一個暗號先休息一分鐘？"
+            ],
+            "interactiveHint": "預留照顧者 3 分鐘呼吸音檔與自我照顧小卡區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・家長情緒覺察與親子修復延伸專區（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "低年級（1–2 年級）",
+            "learningFocus": "大人示範覺察疲憊、暫停降溫與真誠道歉，本身就是孩子最生動的情緒教育課。",
+            "schoolSkills": [
+              "覺察身體緊繃訊號",
+              "在失控後練習說對不起與修復",
+              "學習照顧自己的基本需要"
+            ],
+            "homeExtension": "和孩子分享「大人也在練習好好控制脾氣」，能讓孩子覺得學習情緒管理並不孤單。",
+            "relatedActivity": "搭配「大人先充電＋親子晚安修復」，把自我照顧放進每天睡前流程。",
+            "videoMaterialId": "mat-ref-video-mindful-1",
+            "worksheetMaterialId": "mat-draft-energy-low"
+          },
+          "parentReminder": "你已經在滿滿的生活瑣事裡撐起好多事了。會為吼出聲而難過，正說明你有多在乎孩子。先幫自己倒一杯溫水、深呼吸一下，你隨時都值得被溫柔對待。",
+          "helpGuide": {
+            "observableSigns": [
+              "照顧者連續多週感到極度疲憊、易怒、睡不好或失去生活動力。",
+              "擔心自己快控制不住情緒，害怕不小心傷害到孩子或自己。"
+            ],
+            "whenToSeek": "請不要獨自硬撐！歡迎撥打免費且保密的全國家庭教育諮詢專線 412-8185、衛福部 24 小時安心專線 1925，或與學校輔導室聊聊尋求喘息支援。",
+            "safetyNote": "若感覺當下快失去控制或有立即安全風險，請立刻暫離房間、請親友接手，或撥打 1925／113 保護專線尋求即時協助。"
+          }
+        },
+        "mid": {
+          "story": "盯中年級孩子寫功課又催他收書桌，看他一邊晃椅子一邊頂嘴，心裡的焦慮瞬間炸開，忍不住提高音量數落了一大串。罵完後房間一片安靜，孩子低著頭不說話，大人也覺得胸口悶悶的、好疲累。",
+          "comicFrames": [
+            "格 1：看見作業沒寫完又頂嘴，焦慮與疲憊一口氣湧上來",
+            "格 2：忍不住大聲數落，雙方都陷入緊繃沉默",
+            "格 3：大人先區分「眼前的事」與「對未來的過度擔心」",
+            "格 4：用平靜的「我訊息」和孩子修復關係，約定下次暫停暗號"
+          ],
+          "immediateSteps": [
+            {
+              "title": "感覺喉嚨緊起來時，先默數 5 秒暫離",
+              "action": "把「現在要立刻糾正完」的念頭先放下，走出房間洗把臉或喝口水，避免越講越重。",
+              "say": "「我現在真的太焦急又太累，再講下去我怕會兇你，我們先各自休息十分鐘。」"
+            },
+            {
+              "title": "把「此刻的小事」和「未來的恐慌」分開",
+              "action": "提醒自己：今天忘記收書桌，不代表他長大就會不負責任；降低腦中災難感，怒氣就會消一半。",
+              "say": "（對自己說）「這只是今天的一件生活小事，先保住關係比立刻贏更重要。」"
+            },
+            {
+              "title": "平靜後用 2 分鐘溫和修復",
+              "action": "主動遞出橄欖枝，肯定界線的同時為自己的大聲道歉，示範成熟溝通。",
+              "say": "「剛才我太急了，用吼的方式講話不好聽，對不起。功課還是要寫，但我們用好好說的可以嗎？」"
+            }
+          ],
+          "understanding": {
+            "summary": "中年級照顧者的怒火背後，有時候藏著很深的擔心——怕孩子落後、怕他沒養成好習慣、怕別人說自己沒教好。當焦慮太滿時，很容易透過高音量表現出來。",
+            "deepDive": [
+              "可以先觀察每次最容易破功的主題，是不是剛好踩在自己最焦慮的點上（例如成績、時間或整齊）。",
+              "給自己每週留一段不被打擾的 30 分鐘獨處時間，並和伴侶或家人分工，能有效幫內在電量回血。",
+              "中年級孩子非常能體會大人的真誠——看到你願意承認「剛才我太急了」，他反而更願意放下防備配合規則。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "我講到喉嚨痛你還這種態度，以後我不管你了！",
+              "alternative": "我剛才吼出來是因為我太擔心你寫不完、也累壞了，那樣說話很傷人，對不起。我們先休息十分鐘，再平心靜氣看怎麼處理。"
+            },
+            {
+              "habitual": "別人家的小孩都能自己做好，為什麼只有我每天氣成這樣？",
+              "alternative": "（對自己說）每個家庭和孩子都有不同的步調，我看見別人的時候只是看見其中一格畫面。今天我先專心照顧好我們母子／父子之間的溫度。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「情緒卸載＋每週減壓清單」",
+            "gradeLabel": "中年級家長（3–4 年級）",
+            "prep": "一張便利貼或手機記事本",
+            "steps": [
+              "寫下最近最常讓你理智斷線的 1 個場景，並在旁邊寫下「背後我其實在擔心什麼？」。",
+              "挑一件這週可以「先放寬到 70 分就好」的家務或要求，幫自己騰出呼吸空間。",
+              "和孩子一起約定一個雙方都能喊的「10 分鐘冷靜暫停暗號」。"
+            ],
+            "discussionQuestions": [
+              "（問自己）如果有一位好朋友也像我這樣自責，我會怎麼溫柔安慰他？",
+              "（和家人聊）這週我們怎麼分工，能讓每個大人都留出 30 分鐘的喘息空檔？"
+            ],
+            "interactiveHint": "預留照顧者減壓手冊與正念呼吸影音區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・家長自我照顧與親子界線延伸專區（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "中年級（3–4 年級）",
+            "learningFocus": "辨識教養壓力背後的焦慮，練習區分情緒接納與行為界線，並示範衝突後的修復。",
+            "schoolSkills": [
+              "覺察自身情緒警訊",
+              "運用暫停鍵避免口出傷人之語",
+              "練習真誠道歉與重新協商"
+            ],
+            "homeExtension": "讓孩子看見「大人也在練習照顧情緒」，會成為他運用情緒調節工具最棒的榜樣。",
+            "relatedActivity": "搭配「情緒卸載＋每週減壓清單」，把照顧自己也排進家庭行事曆。",
+            "videoMaterialId": "mat-ref-video-mindful-2",
+            "worksheetMaterialId": "mat-draft-energy-mid"
+          },
+          "parentReminder": "你不需要把每件事都撐到滿分。當你願意先停下來照顧疲憊的自己，家裡的空氣自然就會跟著鬆一口氣。",
+          "helpGuide": {
+            "observableSigns": [
+              "長期失眠、莫名想哭、對育兒與生活感到極度無力或麻木。",
+              "親子衝突頻繁升級，讓大人與孩子都長期處於緊繃恐懼中。"
+            ],
+            "whenToSeek": "請善用免費支持資源：全國家庭教育諮詢專線 412-8185、新北市家庭教育中心親職課程、學校輔導室親職晤談，或 24 小時安心專線 1925。",
+            "safetyNote": "若感覺情緒快失控或有立即安全風險，請立刻暫離現場並撥打 1925 或 113 尋求即時支持。"
+          }
+        },
+        "high": {
+          "story": "高年級的孩子冷淡敷衍又甩門回房，大人心裡一陣委屈與無力，忍不住在門外脫口說了重話。說完的瞬間就後悔了，整晚兩個人誰也不跟誰講話，心裡又痛又孤單。",
+          "comicFrames": [
+            "格 1：面對孩子冷淡與關門，大人心裡湧起不被理解的委屈",
+            "格 2：衝動說出重話後陷入漫長冷戰，雙方都很不好受",
+            "格 3：大人先做三分鐘呼吸安頓自己被刺痛的感受",
+            "格 4：用一張簡短紙條或一杯溫飲自然破冰，成熟修復關係"
+          ],
+          "immediateSteps": [
+            {
+              "title": "先安頓自己被刺痛的感覺，不陷入冷戰競賽",
+              "action": "找安靜處坐下做 3 分鐘呼吸，承認「被孩子冷淡對待真的會難過」，先同理自己。",
+              "say": "（對自己說）「被頂回來心裡受傷是很正常的，我先把自己穩住，再決定怎麼回應。」"
+            },
+            {
+              "title": "主動但不卑微地遞出修復的橄欖枝",
+              "action": "高年級孩子常拉不下臉先低頭，由大人平靜為自己的重話負責，能瞬間融化冰牆。",
+              "say": "「我還是堅持手機時間的約定，但剛才情緒上來講了重話，對不起。我們冷靜後再好好談可以嗎？」"
+            },
+            {
+              "title": "如果當面開口太尷尬，善用溫柔小紙條或訊息",
+              "action": "傳一則簡短不帶說教的訊息或放一杯飲料在書桌旁，留給彼此緩衝台階。",
+              "say": "「剛才我都太激動了，這杯溫奶茶放桌上，等你準備好聊的時候隨時跟我說。」"
+            }
+          ],
+          "understanding": {
+            "summary": "陪高年級孩子進入青春期前奏，大人心裡常同時經歷「擔心他走偏」與「感覺孩子漸漸拉開距離」的失落。當這些感受沒地方出口時，就很容易化作生氣與重話。",
+            "deepDive": [
+              "有時候我們吼出來，不是想傷害孩子，而是太想把逐漸失去的掌控感拉回來。",
+              "可以先觀察自己是不是把所有注意力都放在孩子身上，忘了替自己留住朋友、興趣與情緒出口。",
+              "能坦然對高年級孩子說「剛才我失控了，對不起」，其實是在身教最重要的成熟力量：為自己的情緒負責。"
+            ]
+          },
+          "dialoguePairs": [
+            {
+              "habitual": "你現在翅膀硬了覺得爸媽很煩是不是？那以後都隨便你！",
+              "alternative": "剛才我被你的語氣刺到，一時衝動講了重話，對不起。我還是很在乎你的作息，等我們都平靜下來再平等討論好嗎？"
+            },
+            {
+              "habitual": "（心裡想）他不先道歉，我也絕對不先跟他說話！",
+              "alternative": "（對自己說）由我先破冰不是認輸，而是示範「就算我們意見不同、吵過架，我對你的愛和尊重還是穩穩在這裡」。"
+            }
+          ],
+          "familyActivity": {
+            "name": "3 分鐘「照顧者內在錨點」靜心練習",
+            "gradeLabel": "高年級家長（5–6 年級）",
+            "prep": "一張舒適的椅子，3 分鐘安靜空檔",
+            "steps": [
+              "雙腳平穩踩在地面，感受椅背與地板的支撐，慢慢做 5 次深長的腹式呼吸。",
+              "在心裡默念：「我能照顧好的是我的平靜與界線，我不需要控制孩子的每一個表情與反應。」",
+              "聯絡一位信任的朋友或家長同溫層聊聊天，提醒自己教養路上有人同行。"
+            ],
+            "discussionQuestions": [
+              "（問自己）最近這一個月，我有沒有為自己做一件純粹讓自己開心的事？",
+              "（問自己）當親子氣氛緊繃時，哪一種方式最能幫我快速回到平穩狀態？"
+            ],
+            "interactiveHint": "預留高年級家長自我關懷音檔與學習單展示區（待正式教材上架後掛載）"
+          },
+          "schoolLink": {
+            "unitName": "《當我們童在一起》第二版・高年級家長自我關懷與關係修復延伸專區（正式單元名稱待編輯團隊填入）",
+            "gradeLabel": "高年級（5–6 年級）",
+            "learningFocus": "接住照顧者面對孩子成長獨立時的複雜感受，練習以尊重與修復維繫長期親子連結。",
+            "schoolSkills": [
+              "覺察衝突背後的擔心與失落",
+              "練習以成熟界線取代情緒重話",
+              "建立照顧者的外部支持網絡"
+            ],
+            "homeExtension": "穩住大人的內在力量，讓家成為孩子無論多大都願意回頭傾訴的避風港。",
+            "relatedActivity": "搭配「照顧者內在錨點靜心練習」，每天替自己保留三分鐘的靜心空檔。",
+            "videoMaterialId": "mat-ref-video-mindful-1",
+            "worksheetMaterialId": "mat-draft-energy-high"
+          },
+          "parentReminder": "陪伴孩子走向獨立本來就不容易，感到無力或受傷並不代表你做得不好。允許自己休息、也允許關係有重新修復的機會，你已經是一位很努力也很在乎孩子的大人了。",
+          "helpGuide": {
+            "observableSigns": [
+              "照顧者長期陷入深度自責、焦慮、失眠或情緒低落。",
+              "親子冷戰或激烈衝突持續數週無法緩解。"
+            ],
+            "whenToSeek": "請善用免費且保密的支持管道：全國家庭教育諮詢專線 412-8185、衛福部 24 小時安心專線 1925、新北市家庭教育中心或學校輔導室親職諮詢。",
+            "safetyNote": "若當下有立即自我傷害或家庭安全風險，請立刻撥打 1925、113 或 110／119。"
+          }
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-2",
+        "mat-draft-energy-low",
+        "mat-draft-energy-mid",
+        "mat-draft-energy-high"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "talking-back",
+          "prompt": "最常在孩子頂嘴時忍不住破功"
+        },
+        {
+          "scenarioId": "homework-meltdown",
+          "prompt": "陪寫功課的拉扯最消耗我的耐心"
+        },
+        {
+          "scenarioId": "where-to-get-help",
+          "prompt": "想看看有哪些免費的親職諮詢與支持管道"
+        }
+      ],
+      "hasEightBlocks": true
+    },
+    {
+      "id": "exhausted-parenting",
+      "title": "我每天都覺得教養孩子好累",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "好累",
+        "疲累",
+        "撐不住",
+        "耗竭",
+        "喘息",
+        "沒時間",
+        "崩潰"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）看見長期照顧帶來的身心耗竭，練習把「必須完美」減重，替自己找回每天 10 分鐘的喘息空檔。",
+      "generalGuide": {
+        "overview": "教養是一場馬拉松而不是百米衝刺。當你每天醒來就覺得累，這不是脆弱，而是提醒你需要減法生活、分工支援與好好休息。",
+        "gradeDifferences": {
+          "low": "低年級家長：檢視哪些家務與細節可以先簡化，優先保住睡眠與基本喘息。",
+          "mid": "中年級家長：逐步將部分生活自理交還給孩子，減少大人事必躬親。",
+          "high": "高年級家長：練習把焦點從「緊盯孩子」慢慢分回一部分給自己的生活與興趣。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-1",
+        "mat-draft-energy-mid"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "累到極限時更容易對孩子發脾氣"
+        },
+        {
+          "scenarioId": "where-to-get-help",
+          "prompt": "想尋找可以聊聊的免費支持資源"
+        }
+      ]
+    },
+    {
+      "id": "partner-different-style",
+      "title": "我和另一半的教養方式不同",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "dialogue-studio"
+      ],
+      "keywords": [
+        "另一半",
+        "夫妻",
+        "教養不同",
+        "黑臉白臉",
+        "長輩",
+        "隔代教養",
+        "管教衝突"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）避開在孩子面前互相否定，私下對齊「共同底線」並尊重彼此不同的陪伴風格。",
+      "generalGuide": {
+        "overview": "兩位照顧者本來就來自不同成長背景，做法不必 100% 相同。只要先在私下對齊少數幾項「核心安全與尊重底線」，其餘風格差異反而能讓孩子看見多元互動。",
+        "gradeDifferences": {
+          "low": "低年級：先對齊作息與安全原則，避免當著孩子面推翻另一方剛說的話。",
+          "mid": "中年級：用「我訊息」和伴侶討論各自的擔心，而非爭論誰的做法才對。",
+          "high": "高年級：適度分工角色（一人負責原則提醒、一人負責輕鬆傾聽），讓孩子永遠有出口。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-imsg"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "exhausted-parenting",
+          "prompt": "覺得教養壓力都落在自己身上好累"
+        },
+        {
+          "scenarioId": "where-to-get-help",
+          "prompt": "想透過家庭教育諮詢聊聊伴侶教養溝通"
+        }
+      ]
+    },
+    {
+      "id": "worry-compare-others",
+      "title": "我很擔心孩子比不上其他人",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "courage-island",
+        "safe-bay"
+      ],
+      "keywords": [
+        "比不上",
+        "焦慮",
+        "落後",
+        "別人家的孩子",
+        "才藝",
+        "成績壓力",
+        "比較"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）溫柔覺察來自社會與群組的教養焦慮，把目光拉回眼前孩子獨特的成長節奏。",
+      "generalGuide": {
+        "overview": "當我們滑社群、聽別的家長聊進度時，很容易升起恐慌感。提醒自己：每個孩子的花期不同，穩定溫暖的家庭關係才是走得長遠的底氣。",
+        "gradeDifferences": {
+          "low": "低年級：比起超前學習，穩定作息、好奇心與安全感更為重要。",
+          "mid": "中年級：看見孩子在課業之外的亮點（善良、創意、幽默、體貼）。",
+          "high": "高年級：區分「孩子的真實需要」與「大人的焦慮投影」，給孩子空間長出內在動機。"
+        }
+      },
+      "materialIds": [
+        "mat-draft-energy-mid"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "always-comparing",
+          "prompt": "孩子自己也常常愛跟同學比較"
+        },
+        {
+          "scenarioId": "poor-grade-self-doubt",
+          "prompt": "擔心分數不好影響孩子的自信"
+        }
+      ]
+    },
+    {
+      "id": "guilt-after-anger",
+      "title": "我對孩子發脾氣後感到很自責",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "dialogue-studio",
+        "calm-station"
+      ],
+      "keywords": [
+        "自責",
+        "愧疚",
+        "後悔",
+        "罵完小孩",
+        "壞爸媽",
+        "自我原諒"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）放下「我毀了孩子」的過度自責，把後悔轉化成一個溫暖的擁抱與真誠的關係修復。",
+      "generalGuide": {
+        "overview": "會感到自責，正代表你非常在乎孩子。心理學上重要的從來不是「零失誤」，而是「失控後的修復」；先對自己溫柔，你才有力氣好好跟孩子和好。",
+        "gradeDifferences": {
+          "low": "低年級：睡前抱抱孩子輕聲說對不起，讓孩子帶著被愛的感覺入睡。",
+          "mid": "中年級：簡短誠實道歉，並約定下次彼此快爆炸時的暫停手勢。",
+          "high": "高年級：用平等坦誠的態度為自己的語氣道歉，孩子會深刻記住這份尊重。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-2",
+        "mat-draft-energy-low"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "cant-stop-yelling",
+          "prompt": "想練習在快吼出來前按暫停的方法"
+        },
+        {
+          "scenarioId": "reconcile-after-fight",
+          "prompt": "吵完架後不知道怎麼自然開口和好"
+        }
+      ]
+    },
+    {
+      "id": "where-to-get-help",
+      "title": "我不知道可以找誰幫忙",
+      "primaryIsland": "parent-energy",
+      "relatedIslands": [
+        "safe-bay",
+        "friendship-harbor"
+      ],
+      "keywords": [
+        "找誰幫忙",
+        "求助",
+        "輔導室",
+        "諮商",
+        "專線",
+        "資源",
+        "專業人員",
+        "家庭教育中心"
+      ],
+      "applicableGrades": [
+        "low",
+        "mid",
+        "high"
+      ],
+      "status": "draft",
+      "summary": "（草稿／待補充正式教材）整理學校導師、輔導室、新北市家庭教育中心與免費諮詢專線，讓家長知道自己永遠不必孤單面對。",
+      "generalGuide": {
+        "overview": "主動尋求協助不是失敗，而是愛孩子也愛自己的表現。無論是日常教養困惑、孩子情緒與適應問題，或是照顧者自身的壓力，都有免費且保密的專業管道願意陪您一起討論。",
+        "gradeDifferences": {
+          "low": "低年級：可優先與班級導師及學校輔導室分享家中觀察，及早建立親師默契。",
+          "mid": "中年級：善用學校輔導室親職諮詢與 412-8185 家庭教育諮詢專線討論教養策略。",
+          "high": "高年級：若孩子有明顯情緒困擾或拒學壓力，可聯繫輔導老師討論個別晤談與外部專業資源。"
+        }
+      },
+      "materialIds": [
+        "mat-ref-video-mindful-1"
+      ],
+      "relatedScenarios": [
+        {
+          "scenarioId": "refusing-school",
+          "prompt": "孩子最近抗拒上學需要親師一起協助"
+        },
+        {
+          "scenarioId": "exhausted-parenting",
+          "prompt": "照顧者自己也快撐不住需要喘息資源"
         }
       ]
     }

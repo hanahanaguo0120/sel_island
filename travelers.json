@@ -1,0 +1,122 @@
+{
+  "defaultNickname": "小島旅人",
+  "travelers": [
+    {
+      "id": "forest",
+      "name": "森林旅人",
+      "description": "嫩綠色外套、吊帶褲、小背包。",
+      "accentColor": "#86B97D",
+      "appearance": {
+        "skinColor": "#FFE2C8",
+        "hairColor": "#5E4332",
+        "hairStyle": "shortWave",
+        "hatType": "none",
+        "topColor": "#8EC284",
+        "bottomColor": "#7B9070",
+        "outfitStyle": "overalls",
+        "shoeColor": "#73533D",
+        "accessory": "backpack",
+        "accessoryColor": "#D7A26B",
+        "glasses": false
+      }
+    },
+    {
+      "id": "sunny",
+      "name": "暖陽旅人",
+      "description": "奶油黃色針織外套、圓框眼鏡、側背包。",
+      "accentColor": "#E5B95C",
+      "appearance": {
+        "skinColor": "#FFE3C9",
+        "hairColor": "#6A4935",
+        "hairStyle": "partedBob",
+        "hatType": "none",
+        "topColor": "#F3D388",
+        "bottomColor": "#8F7C68",
+        "outfitStyle": "cardigan",
+        "shoeColor": "#7F5B42",
+        "accessory": "crossbody",
+        "accessoryColor": "#C9855B",
+        "glasses": true
+      }
+    },
+    {
+      "id": "blossom",
+      "name": "花間旅人",
+      "description": "櫻花粉上衣、花朵髮飾、帆布袋。",
+      "accentColor": "#E899A7",
+      "appearance": {
+        "skinColor": "#FFE4CE",
+        "hairColor": "#5A3F32",
+        "hairStyle": "softLong",
+        "hatType": "flowerClip",
+        "topColor": "#F3B6C1",
+        "bottomColor": "#E8DFD1",
+        "outfitStyle": "tunic",
+        "shoeColor": "#8C6450",
+        "accessory": "toteBag",
+        "accessoryColor": "#FAF4E6",
+        "glasses": false
+      }
+    },
+    {
+      "id": "breeze",
+      "name": "海風旅人",
+      "description": "天空藍襯衫、休閒長褲、相機。",
+      "accentColor": "#75AACD",
+      "appearance": {
+        "skinColor": "#FCE0C4",
+        "hairColor": "#4D3B32",
+        "hairStyle": "cropped",
+        "hatType": "cap",
+        "hatColor": "#8EC0DB",
+        "topColor": "#8FC1E0",
+        "bottomColor": "#637C91",
+        "outfitStyle": "shirt",
+        "shoeColor": "#5F5249",
+        "accessory": "camera",
+        "accessoryColor": "#4B4744",
+        "glasses": false
+      }
+    },
+    {
+      "id": "starlight",
+      "name": "星光旅人",
+      "description": "薰衣草色帽T、星星背包。",
+      "accentColor": "#A89AD8",
+      "appearance": {
+        "skinColor": "#FFE4CD",
+        "hairColor": "#53425E",
+        "hairStyle": "fluffy",
+        "hatType": "none",
+        "topColor": "#B7A9E2",
+        "bottomColor": "#746F88",
+        "outfitStyle": "hoodie",
+        "shoeColor": "#675B75",
+        "accessory": "starBackpack",
+        "accessoryColor": "#F6DB7D",
+        "glasses": false
+      }
+    },
+    {
+      "id": "autumn",
+      "name": "秋日旅人",
+      "description": "焦糖棕色毛衣、圍巾、短靴。",
+      "accentColor": "#C6865A",
+      "appearance": {
+        "skinColor": "#FDE0C6",
+        "hairColor": "#4E3629",
+        "hairStyle": "neatPart",
+        "hatType": "beret",
+        "hatColor": "#9C6544",
+        "topColor": "#C98B5E",
+        "bottomColor": "#6E5647",
+        "outfitStyle": "sweaterScarf",
+        "scarfColor": "#F2DFC4",
+        "shoeColor": "#5E3F2C",
+        "accessory": "none",
+        "accessoryColor": "#E4C9A4",
+        "glasses": false
+      }
+    }
+  ]
+}
