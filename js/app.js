@@ -2953,7 +2953,12 @@ function openExplorerModal(mode) {
       btn.addEventListener('click', () => {
         closeExplorerModal();
         if (state.isListMode && state.webglAvailable) setListMode(false);
-        enterBuildingRoom(rm.roomId, { autoTalkNpc: false });
+        if (state.webglAvailable && !state.inInterior) {
+          if (rm.islandId === '__center_dock__') visitWelcomeHouse3D();
+          else visitIslandBuilding3D(rm.islandId);
+        } else {
+          enterBuildingRoom(rm.roomId, { autoTalkNpc: false });
+        }
       });
       list.appendChild(btn);
     });
@@ -3362,7 +3367,7 @@ async function initializeApp(config, { travelers = [], npcs = [], dialogues = {}
 
   // 動態載入 3D 場景模組（附 9 秒逾時保護，確保 CDN 封鎖或 WebGL 失效時絕不卡死）
   try {
-    const loadPromise = import('./scene3d.js?v=3.7').then((mod) =>
+    const loadPromise = import('./scene3d.js?v=3.8').then((mod) =>
       mod.createArchipelago3D({
         canvas: dom.canvas,
         labelsLayer: dom.labelsLayer,

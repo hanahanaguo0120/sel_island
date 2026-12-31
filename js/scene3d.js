@@ -2119,8 +2119,10 @@ export async function createArchipelago3D({
     moveMode: 'bridge',
     waypoints: [],
     elapsed: 0,
-    duration: 1.4,
+    duration: 2.0,
     arrivalYaw: 0.45,
+    followCamera: false,
+    pendingFinalCam: null, // { target, camPos }
     onArriveCallback: null
   };
 
@@ -2195,6 +2197,8 @@ export async function createArchipelago3D({
     player.doorPromptIslandId = islandId;
     if (!islandId) {
       player.doorPromptEl.classList.remove('is-visible');
+      player.doorPromptEl.style.opacity = '0';
+      player.doorPromptEl.style.pointerEvents = 'none';
       return;
     }
     const npc = npcByIslandId.get(islandId);
@@ -2206,7 +2210,46 @@ export async function createArchipelago3D({
     player.doorPromptEl.classList.add('is-visible');
   }
 
-  function movePlayerToLocation(targetId, { onArrive = null, showPromptOnArrive = true } = {}) {
+  // 沿圓形木甲板／島嶼草地外圍平滑繞行，絕不穿越建築物或瞬間跳躍
+  function appendCircularArc(pts, cx, cz, radius, yStart, yEnd, fromPt, toPt, steps = 6) {
+    const a1 = Math.atan2(fromPt.z - cz, fromPt.x - cx);
+    const a2 = Math.atan2(toPt.z - cz, toPt.x - cx);
+    let diff = a2 - a1;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    // 若跨幅很小，直接平順銜接即可
+    if (Math.abs(diff) < 0.35) return;
+    for (let i = 1; i < steps; i++) {
+      const u = i / steps;
+      const a = a1 + diff * u;
+      const y = THREE.MathUtils.lerp(yStart, yEnd, u);
+      pts.push(new THREE.Vector3(cx + Math.cos(a) * radius, y, cz + Math.sin(a) * radius));
+    }
+  }
+
+  function appendIslandPerimeterWalk(pts, islandId, fromPt, toPt) {
+    const vis = islandVisuals.get(islandId);
+    if (!vis) return;
+    const cx = vis.root.position.x;
+    const cz = vis.root.position.z;
+    const walkR = Math.min((vis.radius || 4.0) * 0.68, 2.65);
+    appendCircularArc(pts, cx, cz, walkR, fromPt.y, toPt.y, fromPt, toPt, 6);
+  }
+
+  function appendCenterDockWalk(pts, fromPt, toPt) {
+    // 中央圓形木甲板半徑 1.98，沿外環半徑 1.78 繞過小花老師的小屋
+    appendCircularArc(pts, 0, 0, 1.78, 0.74, 0.74, fromPt, toPt, 6);
+  }
+
+  function computePolylineLength(points) {
+    let total = 0;
+    for (let i = 0; i < points.length - 1; i++) {
+      total += points[i].distanceTo(points[i + 1]);
+    }
+    return total;
+  }
+
+  function movePlayerToLocation(targetId, { onArrive = null, showPromptOnArrive = true, followCam = true, finalCam = null } = {}) {
     const fromId = engineState.currentPlayerLocation;
     const isTargetDock = targetId === '__center_dock__';
     const targetVisual = isTargetDock ? null : islandVisuals.get(targetId);
@@ -2221,20 +2264,29 @@ export async function createArchipelago3D({
       onTravelerArrived?.(targetId);
     };
 
-    if (engineState.reducedMotion || engineState.animPaused) {
+    // 只有當使用者主動按「⏸ 暫停動態」時才不播放移動動畫；即使減少動畫模式仍保有沿橋行走，避免瞬間移動！
+    if (engineState.animPaused) {
       player.isMoving = false;
+      player.followCamera = false;
       if (player.sailBoat) player.sailBoat.visible = false;
       player.root.position.copy(endPos);
       player.root.rotation.y = arrivalYaw;
+      if (finalCam) flyCameraTo(finalCam.target, finalCam.camPos, 0.6, 0);
       const cb = player.onArriveCallback;
       player.onArriveCallback = null;
       cb?.();
       return;
     }
 
-    if (fromId === targetId) {
+    if (fromId === targetId && player.isMoving) {
+      return;
+    }
+
+    if (fromId === targetId && !player.isMoving) {
       if (player.ctrl) player.ctrl.waveTimer = 1.4;
       player.arrivalYaw = arrivalYaw;
+      player.followCamera = false;
+      if (finalCam) flyCameraTo(finalCam.target, finalCam.camPos, 0.85, 0.4);
       const cb = player.onArriveCallback;
       player.onArriveCallback = null;
       cb?.();
@@ -2242,47 +2294,69 @@ export async function createArchipelago3D({
     }
 
     showDoorwayPrompt(null);
-    const pts = [player.root.position.clone()];
+    if (player.sailBoat) player.sailBoat.visible = false;
+
+    const startPos = player.root.position.clone();
+    const pts = [startPos];
+
+    // 全程嚴格沿著真實木造拱橋與島嶼步道行走（絕不橫越海面或穿牆瞬移！）
     if (fromId === '__center_dock__' && bridgeMap.has(targetId)) {
-      const bridge = bridgeMap.get(targetId);
-      for (let i = 0; i <= 10; i++) pts.push(bridge.samplePoint(i / 10));
+      const bridgeB = bridgeMap.get(targetId);
+      const bStart = bridgeB.samplePoint(0);
+      const bEnd = bridgeB.samplePoint(1);
+      appendCenterDockWalk(pts, startPos, bStart);
+      for (let i = 0; i <= 16; i++) pts.push(bridgeB.samplePoint(i / 16));
+      appendIslandPerimeterWalk(pts, targetId, bEnd, endPos);
       pts.push(endPos);
-      player.moveMode = 'bridge';
-      player.duration = 1.45;
-      if (player.sailBoat) player.sailBoat.visible = false;
     } else if (isTargetDock && bridgeMap.has(fromId)) {
-      const bridge = bridgeMap.get(fromId);
-      for (let i = 10; i >= 0; i--) pts.push(bridge.samplePoint(i / 10));
+      const bridgeA = bridgeMap.get(fromId);
+      const aEnd = bridgeA.samplePoint(1);
+      const aStart = bridgeA.samplePoint(0);
+      appendIslandPerimeterWalk(pts, fromId, startPos, aEnd);
+      for (let i = 16; i >= 0; i--) pts.push(bridgeA.samplePoint(i / 16));
+      appendCenterDockWalk(pts, aStart, endPos);
       pts.push(endPos);
-      player.moveMode = 'bridge';
-      player.duration = 1.45;
-      if (player.sailBoat) player.sailBoat.visible = false;
+    } else if (bridgeMap.has(fromId) && bridgeMap.has(targetId)) {
+      // 跨島移動：原島步道 → 原島木橋回中央廣場 → 繞行中央圓形木甲板 → 走過目標木橋 → 目標島步道！
+      const bridgeA = bridgeMap.get(fromId);
+      const bridgeB = bridgeMap.get(targetId);
+      const aEnd = bridgeA.samplePoint(1);
+      const aStart = bridgeA.samplePoint(0);
+      const bStart = bridgeB.samplePoint(0);
+      const bEnd = bridgeB.samplePoint(1);
+
+      appendIslandPerimeterWalk(pts, fromId, startPos, aEnd);
+      for (let i = 16; i >= 0; i--) pts.push(bridgeA.samplePoint(i / 16));
+      appendCenterDockWalk(pts, aStart, bStart);
+      for (let i = 0; i <= 16; i++) pts.push(bridgeB.samplePoint(i / 16));
+      appendIslandPerimeterWalk(pts, targetId, bEnd, endPos);
+      pts.push(endPos);
     } else {
-      const fromPos = player.root.position.clone();
-      const mid = fromPos.clone().add(endPos).multiplyScalar(0.5);
-      const midDist = Math.hypot(mid.x, mid.z);
-      const outwardScale = midDist < 7.5 ? 1.52 : 1.18;
-      const waterArcMid = new THREE.Vector3(
-        (midDist > 0.1 ? mid.x : endPos.x) * outwardScale,
-        0.2,
-        (midDist > 0.1 ? mid.z : endPos.z) * outwardScale
-      );
-      const launchWater = fromPos.clone().lerp(waterArcMid, 0.34);
-      launchWater.y = 0.2;
-      const landWater = endPos.clone().lerp(waterArcMid, 0.34);
-      landWater.y = 0.2;
-      const curve = new THREE.QuadraticBezierCurve3(launchWater, waterArcMid, landWater);
-      pts.push(...curve.getPoints(14));
+      // 防禦性備援：若中途點擊另一座島，先回到最近的中央甲板入口再過目標橋
+      const bridgeB = bridgeMap.get(targetId);
+      if (bridgeB) {
+        const bStart = bridgeB.samplePoint(0);
+        const bEnd = bridgeB.samplePoint(1);
+        pts.push(new THREE.Vector3(bStart.x, 0.74, bStart.z));
+        for (let i = 0; i <= 16; i++) pts.push(bridgeB.samplePoint(i / 16));
+        appendIslandPerimeterWalk(pts, targetId, bEnd, endPos);
+      }
       pts.push(endPos);
-      player.moveMode = 'boat';
-      player.duration = 1.75;
-      if (player.sailBoat) player.sailBoat.visible = true;
     }
 
+    const totalLen = computePolylineLength(pts);
+    // 均勻自然的步行速度（約每秒 6.4 單位）：單橋約 2.1 秒、跨兩橋約 3.8 秒，讓家長清楚看見角色一步步走過木橋！
+    player.moveMode = 'bridge';
     player.waypoints = pts;
+    player.duration = THREE.MathUtils.clamp(totalLen / 6.4, 1.35, 4.4);
     player.isMoving = true;
     player.elapsed = 0;
     player.arrivalYaw = arrivalYaw;
+    player.followCamera = Boolean(followCam);
+    player.pendingFinalCam = finalCam;
+    if (player.followCamera) {
+      cameraAnim.active = false;
+    }
   }
 
   function moveTeacherToLocation(targetId) {
@@ -2373,28 +2447,12 @@ export async function createArchipelago3D({
     const visual = islandVisuals.get(islandId);
     if (!visual) return;
 
-    const switchingIsland = Boolean(engineState.activeIslandId && engineState.activeIslandId !== islandId);
     engineState.panelOpen = panelOpen;
     updateRouteHighlights(islandId, extraRouteIds);
     moveTeacherToLocation(islandId);
-    movePlayerToLocation(islandId, {
-      showPromptOnArrive: true,
-      onArrive: autoEnterRoom
-        ? () => {
-            const npc = npcByIslandId.get(islandId);
-            const roomId = npc?.roomId || 'calm-room';
-            setTimeout(() => {
-              if (engineState.viewMode === 'exterior') {
-                onEnterRoom?.(roomId, islandId);
-              }
-            }, engineState.reducedMotion ? 60 : 480);
-          }
-        : null
-    });
 
     const vw = window.innerWidth;
     const isMobile = vw < 768;
-    // 聚焦於建築與小花老師的視覺重心，確保兩者皆不被面板遮擋
     const focusCenter = visual.root.position.clone().lerp(visual.landingWorld, 0.22);
     const front = visual.frontDir.clone().normalize();
     const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), front).normalize();
@@ -2406,7 +2464,6 @@ export async function createArchipelago3D({
     const camPos = new THREE.Vector3(focusCenter.x + front.x * camDist, camHeight, focusCenter.z + front.z * camDist);
 
     if (panelOpen && !isMobile) {
-      // 根據右側面板實際比例精準偏移，使目標島嶼自然落於左側剩餘可視區正中央
       const panelPx = Math.min(465, vw * 0.43) + 16;
       const panelRatio = panelPx / vw;
       const worldHalfWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camDist * camera.aspect;
@@ -2415,29 +2472,32 @@ export async function createArchipelago3D({
       target.add(shiftVec);
       camPos.add(shiftVec);
     } else if (panelOpen && isMobile) {
-      // 手機直式底部彈出面板（佔下方 ~60%）：將視線焦點往下偏移，使整座島與小花老師完整呈現於上方 38% 可視區
       target.y -= 1.65;
     }
 
-    flyCameraTo(target, camPos, switchingIsland ? 1.2 : 1.05, switchingIsland ? 2.4 : 0.8);
+    // 讓鏡頭先平滑跟著旅人走過真實木橋，抵達門口後再聚焦建築並進門（絕不提前飛走造成瞬移錯覺！）
+    movePlayerToLocation(islandId, {
+      showPromptOnArrive: true,
+      followCam: true,
+      finalCam: { target, camPos },
+      onArrive: autoEnterRoom
+        ? () => {
+            const npc = npcByIslandId.get(islandId);
+            const roomId = npc?.roomId || 'calm-room';
+            setTimeout(() => {
+              if (engineState.viewMode === 'exterior') {
+                onEnterRoom?.(roomId, islandId);
+              }
+            }, 520);
+          }
+        : null
+    });
   }
 
   function focusCenterDock(openPanelOffset = true, { autoEnterRoom = false } = {}) {
     engineState.panelOpen = openPanelOffset;
     updateRouteHighlights(null, []);
     moveTeacherToLocation('__center_dock__');
-    movePlayerToLocation('__center_dock__', {
-      showPromptOnArrive: true,
-      onArrive: autoEnterRoom
-        ? () => {
-            setTimeout(() => {
-              if (engineState.viewMode === 'exterior') {
-                onEnterRoom?.('welcome-room', '__center_dock__');
-              }
-            }, engineState.reducedMotion ? 60 : 420);
-          }
-        : null
-    });
     showTeacherSpeech('');
 
     const vw = window.innerWidth;
@@ -2445,7 +2505,21 @@ export async function createArchipelago3D({
     const shiftX = openPanelOffset && !isMobile ? 2.5 : 0;
     const target = new THREE.Vector3(shiftX, isMobile ? -0.35 : 1.15, 0);
     const camPos = new THREE.Vector3(shiftX, isMobile ? 9.8 : 8.2, isMobile ? 14.2 : 12.6);
-    flyCameraTo(target, camPos, 1.0, 1.0);
+
+    movePlayerToLocation('__center_dock__', {
+      showPromptOnArrive: true,
+      followCam: true,
+      finalCam: { target, camPos },
+      onArrive: autoEnterRoom
+        ? () => {
+            setTimeout(() => {
+              if (engineState.viewMode === 'exterior') {
+                onEnterRoom?.('welcome-room', '__center_dock__');
+              }
+            }, 460);
+          }
+        : null
+    });
   }
 
   function returnToOverview(moveHome = false) {
@@ -2926,36 +3000,58 @@ export async function createArchipelago3D({
       teacher.root.rotation.y = lerpAngle(teacher.root.rotation.y, teacher.arrivalYaw, Math.min(1, dt * 4.5));
     }
 
-    // 玩家旅人角色移動（沿木橋行走或乘帆船）與待機呼吸／眨眼
+    // 玩家旅人角色全程沿真實木橋與島嶼步道實走（鏡頭柔和跟隨，絕不瞬間移動！）
     if (player.ctrl) {
       if (player.isMoving) {
         player.elapsed += dt;
         const rawT = Math.min(1, player.elapsed / player.duration);
-        const eased = easeInOutCubic(rawT);
-        const pos = samplePolyline(player.waypoints, eased);
-        const ahead = samplePolyline(player.waypoints, Math.min(1, eased + 0.03));
+        // 起步與收尾柔和加減速，中段保持均勻穩定的步行節奏
+        const smoothT = rawT < 0.08
+          ? (rawT / 0.08) * (rawT / 0.08) * 0.08
+          : rawT > 0.92
+            ? 1 - ((1 - rawT) / 0.08) * ((1 - rawT) / 0.08) * 0.08
+            : rawT;
+        const pos = samplePolyline(player.waypoints, smoothT);
+        const ahead = samplePolyline(player.waypoints, Math.min(1, smoothT + 0.025));
 
         player.root.position.copy(pos);
-        const onWater = player.moveMode === 'boat' && rawT > 0.1 && rawT < 0.9;
-        if (player.sailBoat) player.sailBoat.visible = onWater;
-        if (player.ctrl.shadowCircle) player.ctrl.shadowCircle.material.opacity = onWater ? 0 : 0.2;
+        if (player.sailBoat) player.sailBoat.visible = false;
+        if (player.ctrl.shadowCircle) player.ctrl.shadowCircle.material.opacity = 0.22;
 
-        updateCharacterAnimation(player.ctrl, dt, t, { isMoving: !onWater, motionScale });
-        if (onWater) {
-          player.ctrl.bodyPivot.position.y = 0.12 + Math.sin(t * 3.2) * 0.035;
+        updateCharacterAnimation(player.ctrl, dt, t, { isMoving: true, motionScale: Math.max(motionScale, 0.75) });
+
+        // 鏡頭溫柔跟隨正在過橋的旅人，讓使用者完整看見旅人一步一步走過木橋！
+        if (player.followCamera) {
+          const followTarget = new THREE.Vector3(pos.x, pos.y + 0.85, pos.z);
+          const isMobile = window.innerWidth < 768;
+          const desiredCam = new THREE.Vector3(
+            pos.x,
+            isMobile ? 15.5 : 13.0,
+            pos.z + (isMobile ? 21.0 : 17.5)
+          );
+          const followLerp = Math.min(1, dt * 3.6);
+          controls.target.lerp(followTarget, followLerp);
+          camera.position.lerp(desiredCam, followLerp * 0.85);
         }
 
-        const travelYaw = Math.atan2(ahead.x - pos.x, ahead.z - pos.z);
-        const desiredYaw = rawT > 0.84 ? player.arrivalYaw : travelYaw;
-        player.root.rotation.y = lerpAngle(player.root.rotation.y, desiredYaw, Math.min(1, dt * 10));
+        const stepDx = ahead.x - pos.x;
+        const stepDz = ahead.z - pos.z;
+        const travelYaw = Math.hypot(stepDx, stepDz) > 0.001 ? Math.atan2(stepDx, stepDz) : player.arrivalYaw;
+        const desiredYaw = rawT > 0.92 ? player.arrivalYaw : travelYaw;
+        player.root.rotation.y = lerpAngle(player.root.rotation.y, desiredYaw, Math.min(1, dt * 11));
 
         if (rawT >= 1) {
           player.isMoving = false;
+          player.followCamera = false;
           if (player.sailBoat) player.sailBoat.visible = false;
           player.root.position.copy(player.waypoints[player.waypoints.length - 1]);
           player.root.rotation.y = player.arrivalYaw;
-          if (player.ctrl.shadowCircle) player.ctrl.shadowCircle.material.opacity = 0.2;
+          if (player.ctrl.shadowCircle) player.ctrl.shadowCircle.material.opacity = 0.22;
           player.ctrl.waveTimer = 1.5;
+          if (player.pendingFinalCam) {
+            flyCameraTo(player.pendingFinalCam.target, player.pendingFinalCam.camPos, 0.65, 0.2);
+            player.pendingFinalCam = null;
+          }
           const cb = player.onArriveCallback;
           player.onArriveCallback = null;
           cb?.();

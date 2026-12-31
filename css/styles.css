@@ -4974,3 +4974,11 @@ html, body {
   color: #2E4859;
   font-weight: 600;
 }
+
+
+/* 確保隱藏中的首頁雙入口按鈕完全不攔截 3D 室內出口點擊 */
+.home-entry-dock.is-hidden,
+.home-entry-dock.is-hidden * {
+  display: none !important;
+  pointer-events: none !important;
+}

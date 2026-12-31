@@ -44,8 +44,6 @@ export class StorageManager {
       const legacyMotion = localStorage.getItem(LEGACY_MOTION_KEY);
       if (legacyMotion === '1' || legacyMotion === '0') {
         merged.reducedMotion = legacyMotion === '1';
-      } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        merged.reducedMotion = true;
       }
 
       const raw = localStorage.getItem(STORAGE_KEY);
